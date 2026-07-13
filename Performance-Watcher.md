@@ -7,13 +7,13 @@ under ignored `benchmark-output/`.
 Windows:
 
 ```sh
-python scripts/perf_watch.py --binary build/windows/rayomd.exe --platform windows --suite watch --label local
+python tools/benchmark.py run -- --binary build/windows/rayomd.exe --platform windows --suite watch --label local
 ```
 
 Linux/WSL:
 
 ```sh
-python3 scripts/perf_watch.py --binary build/linux/rayomd --platform linux-wsl --suite watch --label local
+python3 tools/benchmark.py run -- --binary build/linux/rayomd --platform linux-wsl --suite watch --label local
 ```
 
 Suites are `quick`, `watch`, and `full`. For a deterministic pass/fail check,
@@ -24,7 +24,7 @@ python3 scripts/perf_watch.py \
   --binary build/linux/rayomd \
   --platform linux-wsl \
   --suite watch \
-  --baseline-record docs/benchmarks/versions/v1.1.5/linux-wsl-watch-modern-normal-local.json \
+  --baseline-record docs/benchmarks/releases/v1.1.5/linux-wsl-watch-modern-normal-local.json \
   --fail-on-slower-pct 10
 ```
 
@@ -36,7 +36,7 @@ python3 scripts/perf_watch.py \
   --platform linux-wsl \
   --suite watch \
   --label release \
-  --version-log-dir docs/benchmarks/versions \
+  --version-log-dir docs/benchmarks/releases \
   --storage-note "WSL ext4"
 ```
 

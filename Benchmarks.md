@@ -5,14 +5,15 @@ fonts, compiler, tool versions, and document shape all affect results.
 
 ## Published reports
 
-- [[Markdown-to-PDF Speed Comparison 2026-07-11]] — RayoMD, Pandoc/XeLaTeX,
-  and Node `md-to-pdf` on three Windows workloads
-- [[RayoMD vs Pandoc 2026-06-18]] — focused local Windows export comparison
-- [[Commercial Benchmark Campaign 2026-06-06]] — large synthetic runs,
-  batching, serve mode, and memory notes
-- [[Optimization Progress]] — accepted and rejected native-path experiments
-- [[Optimization Research Notes]] — research sources and follow-up candidates
-
+- [[Markdown-to-PDF Speed Comparison 2026-07-13]] - current three-tool Windows comparison
+- [[RayoMD 2.2.0 Optimization Audit 2026-07-13]] - profiling, concurrency, LTO/PGO, and release evidence
+- [[Reversible PDF Feature Benchmark 2026-07-13]] - embedding, recovery, limits, workflows, and memory
+- [[Markdown-to-PDF Speed Comparison 2026-07-11]] - earlier three-tool comparison
+- [[RayoMD vs Pandoc 2026-06-18]] - focused local Windows export comparison
+- [[Commercial Benchmark Campaign 2026-06-06]] - large synthetic runs, batching, and serve mode
+- [[Optimization Progress]] - accepted and rejected native-path experiments
+- [[Optimization Research Notes]] - research sources and follow-up candidates
+- [[Issue 20 Completion Matrix]] - archived reversible-PDF completion evidence
 ## Reading the numbers
 
 - Warm `--bench` timing measures repeated in-process PDF byte generation.
@@ -25,5 +26,5 @@ fonts, compiler, tool versions, and document shape all affect results.
 
 Use [[Performance Watcher]] for current before/after measurements. Compact
 version records remain in
-[`docs/benchmarks/versions`](https://github.com/Butterski/rayomd/tree/master/docs/benchmarks/versions)
+[`docs/benchmarks/releases`](https://github.com/Butterski/rayomd/tree/master/docs/benchmarks/releases)
 because scripts consume them and they belong to source history.

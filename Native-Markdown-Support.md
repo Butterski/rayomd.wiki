@@ -16,6 +16,7 @@
 | Unicode | Embedded subset system font when needed |
 | YAML front matter | Ignored |
 | Common status emoji | Normalized fallback text |
+| Exact source recovery | Optional reversible PDF profile; disabled by default |
 
 ## Deliberate boundaries
 

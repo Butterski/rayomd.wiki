@@ -5,6 +5,7 @@
 - [[CLI Reference]]
 - [[Native Markdown Support]]
 - [[C++ API]]
+- [[Reversible PDFs]]
 - [[Benchmarks]]
   - [[Performance Watcher]]
   - [[Optimization Progress]]

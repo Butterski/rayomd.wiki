@@ -9,7 +9,9 @@ PDF bytes directly from C++17 without requiring a browser, Pandoc, or LaTeX.
 - [[Getting Started]] — install, build, and make a first PDF
 - [[CLI Reference]] — export, batch, stdin, serve, and benchmark modes
 - [[Native Markdown Support]] — the supported subset and its boundaries
+- [[C++ API]]
 - [[C++ API]] — embed the native exporter
+- [[Reversible PDFs]] — opt-in exact Markdown recovery
 - [[Benchmarks]] — dated results, methodology, and reproduction notes
 - [[Performance Watcher]] — check a change for regressions
 - [[Brand Assets]] — mascot and icon contribution guidance

@@ -14,6 +14,7 @@ options.style = TinyPdf::PdfStyle::Modern;
 options.margin = TinyPdf::PdfMargin::Normal();
 options.sourcePath = "input.md";
 options.enableUrlImages = false;
+options.embedSource = false;  // opt in only for exact source recovery
 
 TinyPdf::BuildResult result = TinyPdf::BuildPdf(markdownText, options, pdfBytes);
 if (!result) {

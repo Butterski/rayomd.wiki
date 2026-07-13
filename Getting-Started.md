@@ -47,11 +47,16 @@ cmake -S . -B build/linux-curl -DCMAKE_BUILD_TYPE=Release -DRAYOMD_USE_CURL=ON
 cmake --build build/linux-curl --config Release
 ```
 
-Verify a Linux build with `sh scripts/verify-linux.sh`.
+Verify a Linux build with:
+
+```sh
+python3 tests/verify_cli.py --binary build/linux/rayomd
+```
 
 ## First CLI export
 
 ```sh
+./rayomd --doctor
 ./rayomd --export input.md output.pdf
 ```
 
