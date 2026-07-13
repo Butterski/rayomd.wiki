@@ -8,6 +8,7 @@
 - [[Reversible PDFs]]
 - [[Benchmarks]]
   - [[Performance Watcher]]
+- [[Packaging and Releases]]
   - [[Optimization Progress]]
   - [[Optimization Research Notes]]
 - [[Brand Assets]]

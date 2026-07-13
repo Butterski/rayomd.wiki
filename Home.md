@@ -13,7 +13,8 @@ PDF bytes directly from C++17 without requiring a browser, Pandoc, or LaTeX.
 - [[C++ API]] — embed the native exporter
 - [[Reversible PDFs]] — opt-in exact Markdown recovery
 - [[Benchmarks]] — dated results, methodology, and reproduction notes
-- [[Performance Watcher]] — check a change for regressions
+- [[Performance Watcher]] — verification, benchmarks, and regression gates
+- [[Packaging and Releases]] — artifacts and lightweight-package boundaries
 - [[Brand Assets]] — mascot and icon contribution guidance
 
 The [main repository](https://github.com/Butterski/rayomd) remains authoritative
