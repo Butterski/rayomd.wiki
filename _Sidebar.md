@@ -7,6 +7,7 @@
 - [[C++ API]]
 - [[Reversible PDFs]]
 - [[Benchmarks]]
+  - [[RayoMD tester.md Warm Benchmark 2026-07-17]]
   - [[Performance Watcher]]
 - [[Packaging and Releases]]
   - [[Optimization Progress]]

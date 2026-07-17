@@ -5,6 +5,7 @@ fonts, compiler, tool versions, and document shape all affect results.
 
 ## Published reports
 
+- [[RayoMD tester.md Warm Benchmark 2026-07-17]] - sub-10 ms warm `tester.md` optimization record
 - [[Markdown-to-PDF Speed Comparison 2026-07-13]] - current three-tool Windows comparison
 - [[RayoMD 2.2.0 Optimization Audit 2026-07-13]] - profiling, concurrency, LTO/PGO, and release evidence
 - [[Reversible PDF Feature Benchmark 2026-07-13]] - embedding, recovery, limits, workflows, and memory
