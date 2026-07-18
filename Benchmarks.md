@@ -5,11 +5,11 @@ fonts, compiler, tool versions, and document shape all affect results.
 
 ## Current release
 
-- [[RayoMD 2.6.0 Performance Snapshot]] - the current Windows fresh-process
-  2.5 to 2.6 comparison, including hashes, correctness checks, and the strict
-  acceptance caveat.
+- [[RayoMD 2.6.0 Performance Snapshot]] - the current `tester.md` image matrix
+  on Windows and WSL plus the Windows fresh-process 2.5 to 2.6 comparison,
+  including hashes, correctness checks, storage scope, and acceptance caveats.
 
-The README intentionally carries only this compact release-to-release result.
+The README intentionally carries only the compact current matrix and headline.
 Cross-tool comparisons remain dated historical evidence because the tools have
 different rendering scope and their runtimes age independently.
 

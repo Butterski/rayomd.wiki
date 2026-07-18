@@ -5,7 +5,7 @@ small packaged binaries, and predictable deployment. Its native renderer writes
 PDF bytes directly from C++17 without requiring a browser, Pandoc, or LaTeX.
 
 The current release is **2.6.0**. See the [[RayoMD 2.6.0 Performance Snapshot]]
-for the scoped Windows startup result and measurement caveats.
+for the Windows/WSL image matrix, startup result, and measurement caveats.
 
 ## Start here
 
