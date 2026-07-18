@@ -13,6 +13,8 @@ compared directly.
 
 ## `tester.md` image matrix
 
+### Warm generation
+
 The current 2.6 Release builds used `modern normal`, URL-image fetching off,
 and ten order-balanced process pairs per platform.
 
@@ -26,6 +28,26 @@ calculated from `total_ms / iterations`, avoiding the CLI's coarser two-decimal
 `avg_ms` display. `--bench` performs an untimed warm-up and sample build, then
 times repeated in-memory PDF generation. It excludes process startup, source
 reading, and timed output writing.
+
+### Fresh-process (cold-start) export
+
+The existing Python `run_export` helper in `scripts/fresh_process_ab.py` timed
+32 order-balanced pairs after six preflights per case:
+
+| Platform/storage | Imageless p50 / p95 (range) | Image-bearing p50 / p95 (range) | Paired median overhead |
+|---|---:|---:|---:|
+| Windows 11 workspace | **`21.096 / 28.240 ms`** (`16.927-29.142`) | `98.387 / 128.508 ms` (`83.183-142.421`) | `+76.253 ms` (`+370.1%`) |
+| Linux WSL `/mnt/e` | **`25.450 / 31.839 ms`** (`21.347-83.876`) | `153.630 / 218.485 ms` (`136.102-236.001`) | `+125.297 ms` (`+521.9%`) |
+
+Timing begins immediately before Python launches RayoMD and ends after the
+process exits. It includes process startup, source reading, PDF generation,
+output writing, and shutdown. PDF validation happens after the timer. Each run
+uses a new process, but filesystem and OS caches may remain warm; "cold" here
+means process-cold, not a machine-wide cache drop.
+
+All measured outputs were stable and matched the warm-run hashes below. The
+image-bearing median stayed below `100 ms` on Windows and below `160 ms` on
+WSL's Windows-mounted workspace.
 
 ### Fixtures
 
@@ -74,6 +96,12 @@ they add `4.88740 ms`, or about 24.3 times the imageless time by paired median.
 That much larger gap is consistent with repeated path and image-file work on
 DrvFS. It is a Windows-mounted-storage result and must not be generalized to
 Linux-native/ext4 performance.
+
+The Windows cold image path also pays the deliberately deferred optional
+image-library load once per process; the warm table shows the steady-state
+generation cost after that startup work. On WSL, the `125.297 ms` paired cold
+delta includes process startup plus image access on DrvFS. Neither result
+includes remote-image network time.
 
 ### Reproduce the warm matrix
 

@@ -5,7 +5,7 @@ fonts, compiler, tool versions, and document shape all affect results.
 
 ## Current release
 
-- [[RayoMD 2.6.0 Performance Snapshot]] - the current `tester.md` image matrix
+- [[RayoMD 2.6.0 Performance Snapshot]] - the current warm/cold `tester.md` image matrix
   on Windows and WSL plus the Windows fresh-process 2.5 to 2.6 comparison,
   including hashes, correctness checks, storage scope, and acceptance caveats.
 
