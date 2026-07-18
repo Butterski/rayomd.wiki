@@ -23,9 +23,9 @@ Use `tools/benchmark.py`; generated corpora and reports stay under ignored
 
 ```sh
 python tools/benchmark.py run -- --binary build/windows/rayomd.exe --platform windows --suite watch --label local
-python3 tools/benchmark.py run -- --binary build/linux/rayomd --platform linux-wsl --suite watch --label local
+python3 tools/benchmark.py run -- --binary build/linux/rayomd --platform linux-native-ext4 --suite watch --label local
 python tools/benchmark.py compare -- --rayomd build/windows/rayomd.exe --root benchmark-output/pandoc --runs 5
-python tools/benchmark.py competitors -- --rayomd build/windows/rayomd.exe --root benchmark-output/competitors
+python tools/benchmark.py competitors -- --rayomd build/windows/rayomd.exe --node-modules benchmark-output/competitor-tooling/node_modules --root benchmark-output/competitors
 python3 tools/benchmark.py release -- --from-version 1.1.0 --suite quick
 ```
 
@@ -33,6 +33,25 @@ Suites are `quick`, `watch`, and `full`. Keep worker counts identical in batch
 comparisons. Linux release claims should run on native/ext4 storage; label
 `/mnt/*` WSL results because filesystem overhead can dominate batching and
 recovery.
+
+For Windows one-shot startup work, use the order-balanced fresh-process A/B
+harness. It validates the pinned image-free corpus, checks the frozen baseline
+hash, compares PDF hashes, and rejects noisy sessions whose baseline drifts too
+far from its reference:
+
+```powershell
+python scripts\fresh_process_ab.py `
+  --baseline benchmark-output\baselines\rayomd-2.5.0.exe `
+  --candidate build\windows\rayomd.exe `
+  --corpus benchmark-output\competitors\corpus `
+  --root benchmark-output\fresh-process-ab `
+  --runs 32 `
+  --preflights 6 `
+  --expected-baseline-sha256 <sha256>
+```
+
+Keep failed acceptance runs as diagnostics. Do not promote their absolute
+timings into cross-session or cross-tool claims.
 
 ## Regression gate
 

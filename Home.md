@@ -4,12 +4,14 @@ RayoMD is a tiny native Markdown-to-PDF converter focused on fast startup,
 small packaged binaries, and predictable deployment. Its native renderer writes
 PDF bytes directly from C++17 without requiring a browser, Pandoc, or LaTeX.
 
+The current release is **2.6.0**. See the [[RayoMD 2.6.0 Performance Snapshot]]
+for the scoped Windows startup result and measurement caveats.
+
 ## Start here
 
 - [[Getting Started]] — install, build, and make a first PDF
 - [[CLI Reference]] — export, batch, stdin, serve, and benchmark modes
 - [[Native Markdown Support]] — the supported subset and its boundaries
-- [[C++ API]]
 - [[C++ API]] — embed the native exporter
 - [[Reversible PDFs]] — opt-in exact Markdown recovery
 - [[Benchmarks]] — dated results, methodology, and reproduction notes
