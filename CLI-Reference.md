@@ -40,12 +40,14 @@ rayomd --bench input.md bench-output-folder 5000 modern normal
 Styles are `elegant`, `modern`, and `tech`. Margins are `compact`, `normal`,
 `wide`, `margin=0.75in`, or `margin=54pt`.
 
-## Resource and concurrency flags
+## Flags
 
 - `--allow-url-images` enables HTTP/HTTPS fetching with private/local network protections.
 - `--allow-unsafe-local-images` permits trusted documents to escape the source directory.
 - `--workers=N` sets the native folder/stdin-batch worker limit from 1 to 64.
 - `--embed-source` opts native workflows into exact Markdown recovery. See [[Reversible PDFs]].
+- `--page-numbers` writes "N / M" at the foot of every page, in every native export mode
+  (since 3.1).
 
 ## Exit codes
 
@@ -54,7 +56,7 @@ Styles are `elegant`, `modern`, and `tech`. Margins are `compact`, `normal`,
 | `0` | Success |
 | `2` | Missing or invalid arguments |
 | `3` | Input file or stdin could not be read |
-| `11` | Native exporter could not load a system font |
+| `11` | No longer returned since 3.1: without a usable system font, the document is drawn in the PDF standard fonts and a warning counts the characters they lack |
 | `12` | Native exporter could not write the PDF |
 | `14` | Embedded source exceeds 10 MiB |
 | `15` | Embedded source is not valid UTF-8 |
