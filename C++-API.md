@@ -34,5 +34,32 @@ for trusted documents.
 
 Since 3.1, a missing system font no longer fails the build: the document is drawn
 in the PDF standard fonts and `missingCharacters` counts what they could not show.
+`BuildResult` also reports `pages` and `failedImages` (images shown as their alt text).
+
+## Options after 3.1
+
+These `PdfOptions` fields are on `master`, not in the 3.1.0 release:
+
+| Field | Effect |
+|---|---|
+| `pageSize` | `PdfPageSize::A4()` (default), `A3()`, `A5()`, `Letter()`, `Legal()`, or any width and height in points |
+| `compress` | FlateDecode page content, fonts and CMaps |
+| `pdfa` | PDF/A-3b; see [[Archival and Accessible PDFs]] |
+| `pdfua` | Tagged PDF/UA-1 |
+| `highlightCode` | `true` (default) colours fenced code in a language GitHub knows |
+| `toc`, `tocDepth` | A table of contents first, listing `tocDepth` levels (1 to 6, default 3) |
+| `theme` | A `PdfTheme`; see [[Themes]] |
+
+`pdfa` and `pdfua` need a TrueType font: without one, `BuildPdf` fails with
+`BuildError::PdfaFontUnavailable`. A theme font that cannot be read fails with
+`BuildError::ThemeFontUnavailable`.
+
+## Books
+
+`BuildBookPdf(const Book&, const PdfOptions&, std::string&)` makes one PDF of several files
+(see [[Books]]). A `Book` has a `title`, a `directory` that local images must lie in, and
+`chapters`: each a `BookChapter` with the file's `markdown` and `path`, a `title` (a part's,
+or the file's from the book's list), the `depth` its bookmarks move down, and `part` for a
+part's title page. `sourcePath` and `embedSource` do not apply to books.
 
 The header in the source tag you build against is authoritative for that release.

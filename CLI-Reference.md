@@ -6,7 +6,8 @@ Only input and output paths are required for a normal export:
 rayomd --export input.md output.pdf
 ```
 
-Windows uses `rayomd.exe`; Linux and WSL commonly use `./rayomd`.
+Windows uses `rayomd.exe`; Linux and WSL commonly use `./rayomd`. This page describes
+`master`; options marked *(after 3.1)* are not in the 3.1.0 release.
 
 ## Commands
 
@@ -15,6 +16,7 @@ rayomd --version
 rayomd --doctor
 rayomd --export input.md output.pdf native elegant normal
 rayomd --export input.md reversible.pdf native elegant normal --embed-source
+rayomd --book docs/SUMMARY.md manual.pdf --toc
 rayomd --inspect-source reversible.pdf
 rayomd --recover-source reversible.pdf recovered.md
 rayomd --stdin output.pdf native elegant normal
@@ -31,8 +33,9 @@ rayomd --bench input.md bench-output-folder 5000 modern normal
 | `--inspect-source` | Validate and describe an embedded RayoMD source profile |
 | `--recover-source` | Recover byte-exact Markdown from a validated reversible PDF |
 | `--export` | Convert one Markdown file |
+| `--book` | One PDF of several Markdown files *(after 3.1)*; see [[Books]] |
 | `--stdin` | Read Markdown from stdin and create one PDF |
-| `--batch` | Convert every `.md` file in a folder |
+| `--batch` | Convert every `.md` file in a folder; see [[Batch Conversion]] |
 | `--stdin-batch` | Read Markdown file paths from stdin |
 | `--serve` | Keep one process warm and read paths from stdin |
 | `--bench` | Measure native PDF generation time and output size |
@@ -42,12 +45,39 @@ Styles are `elegant`, `modern`, and `tech`. Margins are `compact`, `normal`,
 
 ## Flags
 
+Resources:
+
 - `--allow-url-images` enables HTTP/HTTPS fetching with private/local network protections.
 - `--allow-unsafe-local-images` permits trusted documents to escape the source directory.
-- `--workers=N` sets the native folder/stdin-batch worker limit from 1 to 64.
 - `--embed-source` opts native workflows into exact Markdown recovery. See [[Reversible PDFs]].
-- `--page-numbers` writes "N / M" at the foot of every page, in every native export mode
-  (since 3.1).
+  Not with `--book` (exit code 2).
+
+Pages:
+
+- `--page-numbers` writes "N / M" at the foot of every page (since 3.1).
+- `--page-size=SIZE` *(after 3.1)*: `a4` (the default), `a3`, `a5`, `letter` or `legal`, each
+  also with `-landscape` (`a4-landscape`), or `WIDTHxHEIGHT` with a unit of `mm`, `cm`, `in`
+  or `pt` (`210x297mm`, `6x9in`). Each side is kept between 2 and 200 inches.
+
+Output *(after 3.1)*:
+
+- `--compress` writes page content, fonts and CMaps as FlateDecode streams with RayoMD's own
+  DEFLATE encoder: text-heavy PDFs come out two to five times smaller, at some export time.
+- `--toc` puts a table of contents first (after a title heading), with dot leaders, page
+  numbers and links; a `[TOC]` or `[[_TOC_]]` paragraph places one without the flag.
+  `--toc-depth=N` (1 to 6, default 3) sets how many heading levels it lists.
+- `--no-highlight` draws every code block in one colour; by default fenced code in one of 29
+  languages is coloured as on GitHub.
+- `--theme=FILE` applies a company look; see [[Themes]].
+- `--pdfa` writes PDF/A-3b and `--pdfua` tagged PDF/UA-1; see
+  [[Archival and Accessible PDFs]].
+
+Batches:
+
+- `--workers=N` sets the native folder/stdin-batch worker limit from 1 to 64 (automatic mode
+  uses at most 6).
+- `--recursive`, `--skip-unchanged` and `--report=FILE` *(after 3.1)*; see
+  [[Batch Conversion]].
 
 ## Exit codes
 
@@ -55,12 +85,14 @@ Styles are `elegant`, `modern`, and `tech`. Margins are `compact`, `normal`,
 |---:|---|
 | `0` | Success |
 | `2` | Missing or invalid arguments |
-| `3` | Input file or stdin could not be read |
+| `3` | Input file or stdin could not be read; with `--book`, a file the book lists is missing or listed twice |
 | `11` | No longer returned since 3.1: without a usable system font, the document is drawn in the PDF standard fonts and a warning counts the characters they lack |
-| `12` | Native exporter could not write the PDF |
+| `12` | Native exporter could not write the PDF (or a batch report) |
 | `14` | Embedded source exceeds 10 MiB |
 | `15` | Embedded source is not valid UTF-8 |
 | `16` | Reversible PDF would exceed the 256 MiB recovery limit |
+| `17` | The theme's font cannot be read or is no TrueType font *(after 3.1)* |
+| `18` | `--pdfa` or `--pdfua` without a TrueType font to embed (set `RAYOMD_FONT`) *(after 3.1)* |
 | `20` | Pandoc export failed or is unsupported |
 | `30` | PDF has no reversible RayoMD profile |
 | `31` | Reversible profile version is unsupported |
