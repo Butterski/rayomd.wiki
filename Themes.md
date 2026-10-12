@@ -1,6 +1,6 @@
 # Themes
 
-*(after 3.1)* A theme lays a company look over a style: your font, your colours, a header and
+*(since 3.2)* A theme lays a company look over a style: your font, your colours, a header and
 footer with your logo, and a cover page. It is a small text file:
 
 ```ini

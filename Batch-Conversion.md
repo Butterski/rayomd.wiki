@@ -11,9 +11,9 @@ rayomd --batch docs pdf-out --recursive --skip-unchanged --report=report.jsonl
 | Flag | Effect |
 |---|---|
 | `--workers=N` | 1 to 64 worker threads; automatic mode uses at most 6 |
-| `--recursive` *(after 3.1)* | Also converts subfolders, mirrored in the output folder |
-| `--skip-unchanged` *(after 3.1)* | Keeps a PDF that is newer than its Markdown file |
-| `--report=FILE` *(after 3.1)* | One JSON line per document; `-` writes to standard output |
+| `--recursive` *(since 3.2)* | Also converts subfolders, mirrored in the output folder |
+| `--skip-unchanged` *(since 3.2)* | Keeps a PDF that is newer than its Markdown file |
+| `--report=FILE` *(since 3.2)* | One JSON line per document; `-` writes to standard output |
 
 Every other export flag (style, margin, `--page-size`, `--compress`, `--theme`, `--pdfa`,
 `--pdfua`, ...) applies to each document.

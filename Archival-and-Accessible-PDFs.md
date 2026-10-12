@@ -1,6 +1,6 @@
 # Archival and Accessible PDFs
 
-*(after 3.1)* Two opt-in modes write PDFs that standards validators accept. Both embed every
+*(since 3.2)* Two opt-in modes write PDFs that standards validators accept. Both embed every
 font, so they need a TrueType font: a system font, or one named by `RAYOMD_FONT`; without one
 the export fails with exit code 18. Formulas then show their TeX source, as the math fonts
 are not embedded.

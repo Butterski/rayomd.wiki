@@ -1,6 +1,6 @@
 # Books
 
-*(after 3.1)* `--book` makes one PDF of several Markdown files:
+*(since 3.2)* `--book` makes one PDF of several Markdown files:
 
 ```sh
 rayomd --book docs/src/SUMMARY.md manual.pdf --toc

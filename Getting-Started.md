@@ -61,6 +61,5 @@ python3 tests/verify_cli.py --binary build/linux/rayomd
 ```
 
 Windows uses the same syntax with `rayomd.exe`. Defaults are `native`,
-`elegant`, and `normal`. See [[CLI Reference]] for the remaining modes, and, on
-`master`, [[Batch Conversion]], [[Books]], [[Themes]] and
-[[Archival and Accessible PDFs]].
+`elegant`, and `normal`. See [[CLI Reference]] for the remaining modes, and
+[[Batch Conversion]], [[Books]], [[Themes]] and [[Archival and Accessible PDFs]].

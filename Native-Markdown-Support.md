@@ -1,39 +1,39 @@
 # Native Markdown Support
 
 What the native renderer draws. It is a fast Markdown subset with GitHub's common
-extensions, not a full CommonMark or Pandoc implementation. This page describes `master`;
-entries marked *(after 3.1)* are not in the 3.1.0 release.
+extensions, not a full CommonMark or Pandoc implementation. Entries marked *(since 3.2)*
+are new in 3.2.0.
 
 | Feature | Native support |
 |---|---|
 | Headings and paragraphs | ATX and Setext headings. Headings become PDF bookmarks and the targets of `#anchor` links (GitHub's anchor rules); a heading never ends a page |
 | Bullet and numbered lists | Yes, nested; GitHub task lists (`- [ ]`, `- [x]`) show a checkbox |
 | Block quotes | Yes, nested; GitHub alerts (`> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`) get a coloured bar and title |
-| Code | Fenced and indented blocks, matching-run code spans. *(after 3.1)* Fenced code in one of 29 languages is coloured as on GitHub: shell and console, PowerShell, batch, JavaScript, TypeScript, Python, C, C++, C#, Java, Kotlin, Go, Rust, Swift, PHP, Ruby, SQL, HTML, XML, CSS, SCSS, JSON, YAML, TOML, INI, Dockerfile, diff; `--no-highlight` keeps one colour |
+| Code | Fenced and indented blocks, matching-run code spans. *(since 3.2)* Fenced code in one of 29 languages is coloured as on GitHub: shell and console, PowerShell, batch, JavaScript, TypeScript, Python, C, C++, C#, Java, Kotlin, Go, Rust, Swift, PHP, Ruby, SQL, HTML, XML, CSS, SCSS, JSON, YAML, TOML, INI, Dockerfile, diff; `--no-highlight` keeps one colour |
 | Pipe tables | Alignment and inline Markdown in cells; the header row repeats on every page a table reaches |
-| Footnotes *(after 3.1)* | As on GitHub: `[^label]` and `[^label]:` definitions (also in quotes and list items), numbered by first reference, set after the text with links both ways |
-| Table of contents *(after 3.1)* | At a `[TOC]` or `[[_TOC_]]` paragraph, or first with `--toc`; dot leaders, page numbers and links; `--toc-depth=N` |
+| Footnotes *(since 3.2)* | As on GitHub: `[^label]` and `[^label]:` definitions (also in quotes and list items), numbered by first reference, set after the text with links both ways |
+| Table of contents *(since 3.2)* | At a `[TOC]` or `[[_TOC_]]` paragraph, or first with `--toc`; dot leaders, page numbers and links; `--toc-depth=N` |
 | Horizontal rules | Yes |
 | Explicit page breaks | `\pagebreak`, `\newpage`, and `<!-- pagebreak -->` |
 | Inline emphasis | Bold, italic, strikethrough, code spans, and backslash escapes |
 | Links | Inline and reference-style (full, collapsed, and shortcut `[label]`), `<…>` autolinks, and bare `http://`, `https://` URLs and email addresses, as clickable PDF annotations |
-| Images | Local PNG and JPEG images; opt-in URL images; alt-text fallback. *(after 3.1)* SVG images drawn as vectors, see below |
+| Images | Local PNG and JPEG images; opt-in URL images; alt-text fallback. *(since 3.2)* SVG images drawn as vectors, see below |
 | Math | Natively typeset TeX subset: `$...$`, `$$...$$`, and fenced `math` blocks, in text, lists, quotes, headings, and table cells. See [`native_math.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_math.md) |
 | HTML | Comments are hidden, `<br>` breaks the line, character references (`&copy;`, `&#169;`, `&#xA9;`) show their character |
 | Unicode | Embedded subset of a system font when needed; Latin text stays on the PDF standard fonts. Without any usable font the text is drawn in the standard fonts and the CLI warns about the characters they lack |
-| Document metadata | The YAML front matter's `title:` (else the first heading), *(after 3.1)* `author:`, `subject:` (else `description:`), `keywords:` and `lang:` become the PDF's metadata; the front matter itself is not shown |
+| Document metadata | The YAML front matter's `title:` (else the first heading), *(since 3.2)* `author:`, `subject:` (else `description:`), `keywords:` and `lang:` become the PDF's metadata; the front matter itself is not shown |
 | Page numbers | Opt-in: "N / M" at the foot of every page (`--page-numbers`, `PdfOptions::pageNumbers`) |
-| Page sizes *(after 3.1)* | A4 by default; A3, A5, Letter, Legal, landscape, or any size (`--page-size`) |
-| Books *(after 3.1)* | One PDF of several files; see [[Books]] |
-| Themes *(after 3.1)* | Font, colours, header, footer, logo and cover; see [[Themes]] |
-| Compression *(after 3.1)* | Opt-in FlateDecode streams (`--compress`) |
-| PDF/A-3b and PDF/UA-1 *(after 3.1)* | See [[Archival and Accessible PDFs]] |
+| Page sizes *(since 3.2)* | A4 by default; A3, A5, Letter, Legal, landscape, or any size (`--page-size`) |
+| Books *(since 3.2)* | One PDF of several files; see [[Books]] |
+| Themes *(since 3.2)* | Font, colours, header, footer, logo and cover; see [[Themes]] |
+| Compression *(since 3.2)* | Opt-in FlateDecode streams (`--compress`) |
+| PDF/A-3b and PDF/UA-1 *(since 3.2)* | See [[Archival and Accessible PDFs]] |
 | Common status emoji | Normalized fallback text |
 | Exact source recovery | Optional reversible PDF profile; disabled by default |
 
 ## SVG images
 
-*(after 3.1)* An image whose file or URL holds SVG is drawn as vectors with RayoMD's own
+*(since 3.2)* An image whose file or URL holds SVG is drawn as vectors with RayoMD's own
 converter, no browser or library: paths, shapes, transforms, nested `svg`, `symbol` and `use`,
 clip paths, linear gradients, opacity, dashes, text (in the document's font) and embedded PNG
 and JPEG images. Style sheets of type, class and id selectors apply, as Illustrator writes

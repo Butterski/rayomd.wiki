@@ -36,9 +36,9 @@ Since 3.1, a missing system font no longer fails the build: the document is draw
 in the PDF standard fonts and `missingCharacters` counts what they could not show.
 `BuildResult` also reports `pages` and `failedImages` (images shown as their alt text).
 
-## Options after 3.1
+## Options since 3.2
 
-These `PdfOptions` fields are on `master`, not in the 3.1.0 release:
+These `PdfOptions` fields are new in 3.2.0:
 
 | Field | Effect |
 |---|---|
