@@ -25,6 +25,8 @@ different rendering scope and their runtimes age independently.
 
 ## Cross-tool archive
 
+- [[Markdown-to-PDF Speed Comparison 2026-10-12]] - RayoMD 4.0.0, glu, Pandoc + Typst,
+  `md-to-pdf` and Pandoc + XeLaTeX on `tester.md`, with and without its PNG, on Linux.
 - [[Markdown-to-PDF Speed Comparison 2026-07-13]] - RayoMD 2.2.0, Pandoc +
   XeLaTeX, and `md-to-pdf` on three synthetic Windows cases.
 - [[Markdown-to-PDF Speed Comparison 2026-07-11]] - earlier version of the
