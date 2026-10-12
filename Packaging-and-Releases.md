@@ -7,6 +7,7 @@ RayoMD's default packages keep the native path dependency-light.
 | `rayomd-<version>-windows-x64.zip` | Windows Dear ImGui app and CLI modes in `rayomd.exe` |
 | `rayomd-<version>-linux-x64.tar.gz` | Portable Linux CLI without a libcurl runtime dependency |
 | `rayomd-<version>-linux-x64-curl.tar.gz` | Linux CLI with HTTP/HTTPS image fetching through libcurl |
+| `rayomd-<version>-linux-x64-static.tar.gz` *(since 4.0)* | Fully static Linux CLI: no runtime dependency, starts about 0.3 ms sooner, about 0.9 MB larger |
 
 The release workflow publishes packages when `VERSION` changes on `master`, for
 a matching `v<VERSION>` tag, or through manual dispatch. Manual reruns replace
@@ -23,6 +24,11 @@ the release files for that version.
   the curl one on libcurl too. The GCC Runtime Library Exception allows this for
   Apache-2.0 code.
 - The curl build is separate so URL-image support remains an explicit choice.
+- The static edition (`-DRAYOMD_STATIC=ON`) links glibc and zlib in as well, for systems
+  without them or where every process start counts. It cannot take libcurl; the default
+  edition stays dynamically linked against glibc to keep the download small. glibc is
+  LGPL-2.1: `NOTICE` names its source, and RayoMD's public source lets anyone relink the
+  edition with a modified C library.
 - Reversible PDFs add no mandatory runtime dependency.
 
 Release contents, versioning rules, and verification commands are maintained in

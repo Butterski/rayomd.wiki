@@ -49,6 +49,14 @@ cmake -S . -B build/linux-curl -DCMAKE_BUILD_TYPE=Release -DRAYOMD_USE_CURL=ON
 cmake --build build/linux-curl --config Release
 ```
 
+A fully static binary *(since 4.0)*, glibc and zlib included, needs the static libraries
+(`zlib1g-dev` has `libz.a`) and cannot take curl:
+
+```sh
+cmake -S . -B build/linux-static -DCMAKE_BUILD_TYPE=Release -DRAYOMD_STATIC=ON
+cmake --build build/linux-static --config Release
+```
+
 Verify a Linux build with:
 
 ```sh
