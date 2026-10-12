@@ -18,6 +18,10 @@ the release files for that version.
 - Pandoc is an optional Windows compatibility path and has separate GPL
   licensing/deployment considerations.
 - The default Linux artifact avoids libcurl ABI and distro-baseline problems.
+- Linux artifacts link libstdc++ and libgcc statically (unused sections dropped, about
+  180 KB), as Windows already does: the default one depends only on libc, libm and libz,
+  the curl one on libcurl too. The GCC Runtime Library Exception allows this for
+  Apache-2.0 code.
 - The curl build is separate so URL-image support remains an explicit choice.
 - Reversible PDFs add no mandatory runtime dependency.
 
