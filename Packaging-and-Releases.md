@@ -21,9 +21,10 @@ the release files for that version.
 - The default Linux artifact avoids libcurl ABI and distro-baseline problems.
 - Linux artifacts link libstdc++ and libgcc statically (unused sections dropped, about
   180 KB), as Windows already does: the default one depends only on libc and libm (4.0.0
-  also on libz),
-  the curl one on libcurl too. The GCC Runtime Library Exception allows this for
-  Apache-2.0 code.
+  also on libz), the curl one on libcurl too. The GCC Runtime Library Exception allows this
+  for Apache-2.0 code.
+- Since 4.1 every package carries libdeflate's decompressor (MIT, about 20 KB of code) for
+  PNG transparency instead of zlib; `NOTICE` carries its licence.
 - The curl build is separate so URL-image support remains an explicit choice.
 - The static edition (`-DRAYOMD_STATIC=ON`) links glibc in as well (4.0.0 also zlib), for
   systems without it or where every process start counts. It cannot take libcurl; the default

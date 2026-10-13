@@ -28,8 +28,8 @@ The output is `build/windows/rayomd.exe`.
 ## Linux and WSL build
 
 Requirements: a C and C++17 compiler, CMake, and a system TrueType font such as
-DejaVu Sans. PNG transparency needs nothing else *(after 4.0.0: libdeflate's
-decompressor is vendored; 4.0.0 and earlier used zlib's headers, `zlib1g-dev`)*.
+DejaVu Sans. PNG transparency needs nothing else *(since 4.1, which vendors libdeflate's
+decompressor; 4.0.0 and earlier used zlib's headers, `zlib1g-dev`)*.
 
 ```sh
 sudo apt-get update
@@ -39,7 +39,7 @@ cmake --build build/linux --config Release
 ```
 
 The output is `build/linux/rayomd`. A Release build links the C++ runtime (libstdc++,
-libgcc) statically, so the binary needs only libc and libm (4.0.0 also libz); a fresh process starts
+libgcc) statically, so the binary needs only libc and libm (4.0.0: also libz); a fresh process starts
 about 0.6 ms sooner than with `libstdc++.so`.
 
 The default Linux build avoids a libcurl runtime dependency. To enable remote

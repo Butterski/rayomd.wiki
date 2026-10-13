@@ -87,3 +87,11 @@ MD_TO_PDF_CHROME_ARGS=--no-sandbox python3 tools/benchmark.py competitors -- \
 ```
 
 Run it again with `--document tester-local.md` for the PNG document.
+
+## RayoMD 4.1.0, 2026-10-13
+
+RayoMD alone was measured again in the same container a day later, beside 4.0.0, the other
+tools not re-run: `tester.md` with its PNG in 9.7 ms with `--no-image-cache` (4.0.0 30.9 ms
+that day), 2.6 ms once the image is in its cache; without images 1.37 ms (4.0.0 1.34 ms). The
+comparison script now passes `--no-image-cache` to RayoMD builds that have it, so every run
+converts the image as the other tools do. Details: [[RayoMD 4.1.0 Images 2026-10-13]].

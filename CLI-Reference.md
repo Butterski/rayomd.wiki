@@ -51,7 +51,7 @@ Resources:
 - `--allow-unsafe-local-images` permits trusted documents to escape the source directory.
 - `--embed-source` opts native workflows into exact Markdown recovery. See [[Reversible PDFs]].
   Not with `--book` (exit code 2).
-- `--no-image-cache` *(after 4.0.0)* keeps no re-encoded image. By default a PNG with
+- `--no-image-cache` *(since 4.1)* keeps no re-encoded image. By default a PNG with
   transparency of 32,768 pixels or more is re-encoded once and kept in the user cache
   directory (`$XDG_CACHE_HOME/rayomd/images`, else `~/.cache/rayomd/images`; on Windows
   `%LOCALAPPDATA%\RayoMD\cache\images`), named by the SHA-256 of the PNG, so a later export

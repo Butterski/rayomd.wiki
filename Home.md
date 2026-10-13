@@ -4,15 +4,18 @@ RayoMD is a tiny native Markdown-to-PDF converter focused on fast startup,
 small packaged binaries, and predictable deployment. Its native renderer writes
 PDF bytes directly from C++17 without requiring a browser, Pandoc, or LaTeX.
 
-The current release is **4.0.0**, the speed release: one-shot exports run 34 to 69 % faster
-than 3.2.0 and warm conversions 16 % faster, with byte-identical PDFs, and Linux gains a fully
-static edition (see [[Packaging and Releases]]). 3.2.0 added page sizes, batch reports with
+The current release is **4.1.0**, the image release: PNGs with transparency convert 1.6 to 3.6
+times faster than in 4.0.0, with the same pixels and smaller files, and an image converted
+before takes about 2 ms from a persistent image cache (see [[RayoMD 4.1.0 Images 2026-10-13]],
+with the memory the faster conversion costs). 4.0.0 was the speed release: one-shot exports 34
+to 69 % faster than 3.2.0, warm conversions 16 % faster, byte-identical PDFs, and a fully
+static Linux edition (see [[Packaging and Releases]]). 3.2.0 added page sizes, batch reports with
 `--recursive` and `--skip-unchanged` ([[Batch Conversion]]), opt-in compression, front-matter
 metadata, [[Themes]], PDF/A-3b and tagged PDF/UA-1 ([[Archival and Accessible PDFs]]),
 footnotes, code highlighting in 29 languages, tables of contents, [[Books]], and SVG images
 drawn as vectors to 3.1's task lists, alerts, bookmarks, page numbers and natively typeset
-TeX-subset math; see [[Native Markdown Support]]. The [[RayoMD 2.6.0 Performance Snapshot]]
-remains the latest dated snapshot; the
+TeX-subset math; see [[Native Markdown Support]]. [[RayoMD 4.1.0 Images 2026-10-13]] is the
+latest dated report; the
 [per-change measurements](https://github.com/Butterski/rayomd/blob/master/docs/development/performance.md)
 stay beside the code.
 

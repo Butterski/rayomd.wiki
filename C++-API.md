@@ -50,7 +50,7 @@ These `PdfOptions` fields are new in 3.2.0:
 | `toc`, `tocDepth` | A table of contents first, listing `tocDepth` levels (1 to 6, default 3) |
 | `theme` | A `PdfTheme`; see [[Themes]] |
 
-After 4.0.0, `imageCacheDirectory` (a UTF-8 path, empty by default) keeps re-encoded PNGs
+Since 4.1, `imageCacheDirectory` (a UTF-8 path, empty by default) keeps re-encoded PNGs
 with transparency between processes, named by the SHA-256 of the PNG: a later export of the
 same image reads the kept streams instead of decoding it, with the same PDF bytes. The library
 keeps nothing unless the field is set; the CLI and the Windows app set their user cache

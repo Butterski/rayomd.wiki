@@ -5,7 +5,10 @@ fonts, compiler, tool versions, and document shape all affect results.
 
 ## Current release
 
-- [[RayoMD 2.6.0 Performance Snapshot]] - the current warm/cold `tester.md` image matrix
+- [[RayoMD 4.1.0 Images 2026-10-13]] - PNG conversion against 4.0.0 on one and two cores, the
+  persistent image cache, peak memory, and RayoMD's re-measured time in the cross-tool
+  container.
+- [[RayoMD 2.6.0 Performance Snapshot]] - the warm/cold `tester.md` image matrix
   on Windows and WSL plus the Windows fresh-process 2.5 to 2.6 comparison,
   including hashes, correctness checks, storage scope, and acceptance caveats.
 
