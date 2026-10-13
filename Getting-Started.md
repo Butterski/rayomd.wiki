@@ -27,18 +27,19 @@ The output is `build/windows/rayomd.exe`.
 
 ## Linux and WSL build
 
-Requirements: a C++17 compiler, CMake, and a system TrueType font such as
-DejaVu Sans. zlib headers optionally enable PNG alpha support.
+Requirements: a C and C++17 compiler, CMake, and a system TrueType font such as
+DejaVu Sans. PNG transparency needs nothing else *(after 4.0.0: libdeflate's
+decompressor is vendored; 4.0.0 and earlier used zlib's headers, `zlib1g-dev`)*.
 
 ```sh
 sudo apt-get update
-sudo apt-get install -y g++ cmake fonts-dejavu-core zlib1g-dev
+sudo apt-get install -y g++ cmake fonts-dejavu-core
 cmake -S . -B build/linux -DCMAKE_BUILD_TYPE=Release
 cmake --build build/linux --config Release
 ```
 
 The output is `build/linux/rayomd`. A Release build links the C++ runtime (libstdc++,
-libgcc) statically, so the binary needs only libc, libm and libz; a fresh process starts
+libgcc) statically, so the binary needs only libc and libm (4.0.0 also libz); a fresh process starts
 about 0.6 ms sooner than with `libstdc++.so`.
 
 The default Linux build avoids a libcurl runtime dependency. To enable remote
@@ -49,8 +50,8 @@ cmake -S . -B build/linux-curl -DCMAKE_BUILD_TYPE=Release -DRAYOMD_USE_CURL=ON
 cmake --build build/linux-curl --config Release
 ```
 
-A fully static binary *(since 4.0)*, glibc and zlib included, needs the static libraries
-(`zlib1g-dev` has `libz.a`) and cannot take curl:
+A fully static binary *(since 4.0)*, glibc included, needs glibc's static library (4.0.0 also
+`libz.a` from `zlib1g-dev`) and cannot take curl:
 
 ```sh
 cmake -S . -B build/linux-static -DCMAKE_BUILD_TYPE=Release -DRAYOMD_STATIC=ON

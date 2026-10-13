@@ -20,12 +20,13 @@ the release files for that version.
   licensing/deployment considerations.
 - The default Linux artifact avoids libcurl ABI and distro-baseline problems.
 - Linux artifacts link libstdc++ and libgcc statically (unused sections dropped, about
-  180 KB), as Windows already does: the default one depends only on libc, libm and libz,
+  180 KB), as Windows already does: the default one depends only on libc and libm (4.0.0
+  also on libz),
   the curl one on libcurl too. The GCC Runtime Library Exception allows this for
   Apache-2.0 code.
 - The curl build is separate so URL-image support remains an explicit choice.
-- The static edition (`-DRAYOMD_STATIC=ON`) links glibc and zlib in as well, for systems
-  without them or where every process start counts. It cannot take libcurl; the default
+- The static edition (`-DRAYOMD_STATIC=ON`) links glibc in as well (4.0.0 also zlib), for
+  systems without it or where every process start counts. It cannot take libcurl; the default
   edition stays dynamically linked against glibc to keep the download small. glibc is
   LGPL-2.1: `NOTICE` names its source, and RayoMD's public source lets anyone relink the
   edition with a modified C library.
