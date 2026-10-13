@@ -5,6 +5,8 @@ fonts, compiler, tool versions, and document shape all affect results.
 
 ## Current release
 
+- [[RayoMD 4.2.0 Images 2026-10-13]] - PNG conversion against 4.1.0 on one, two and four
+  cores, RayoMD's own inflater against libdeflate, and peak memory.
 - [[RayoMD 4.1.0 Images 2026-10-13]] - PNG conversion against 4.0.0 on one and two cores, the
   persistent image cache, peak memory, and RayoMD's re-measured time in the cross-tool
   container.

@@ -28,8 +28,8 @@ The output is `build/windows/rayomd.exe`.
 ## Linux and WSL build
 
 Requirements: a C and C++17 compiler, CMake, and a system TrueType font such as
-DejaVu Sans. PNG transparency needs nothing else *(since 4.1, which vendors libdeflate's
-decompressor; 4.0.0 and earlier used zlib's headers, `zlib1g-dev`)*.
+DejaVu Sans. PNG transparency needs nothing else *(since 4.2 RayoMD inflates PNGs itself; 4.1
+vendored libdeflate's decompressor; 4.0.0 and earlier used zlib's headers, `zlib1g-dev`)*.
 
 ```sh
 sudo apt-get update
