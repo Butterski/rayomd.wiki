@@ -59,6 +59,9 @@ Resources:
   about 2 ms instead of 9 to 14. The PDF is the same either way. The directory holds at most
   about 256 MB, the least recently used images removed first; deleting it is always safe.
   `--bench` never uses it.
+- A process that converts several documents (`--serve`, `--batch`, `--stdin-batch`, the Windows
+  app) also keeps decoded images in memory for the next document. *(Since 4.2.2)* an image file
+  that changed on disk (another size, time or file) is read again.
 
 Pages:
 

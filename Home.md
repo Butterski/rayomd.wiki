@@ -4,8 +4,10 @@ RayoMD is a tiny native Markdown-to-PDF converter focused on fast startup,
 small packaged binaries, and predictable deployment. Its native renderer writes
 PDF bytes directly from C++17 without requiring a browser, Pandoc, or LaTeX.
 
-The current release is **4.2.1**: new PNG images convert up to 17 % faster than in 4.2.0 on one
-core and up to 29 % faster on two, with the same PDF bytes (see [[RayoMD 4.2.1 Images 2026-10-13]]).
+The current release is **4.2.2**: `--serve`, `--batch` and the app read an image file again when
+it changed on disk (see [[CLI Reference]]). 4.2.1 converts new PNG images up to 17 % faster than
+4.2.0 on one core and up to 29 % faster on two, with the same PDF bytes (see
+[[RayoMD 4.2.1 Images 2026-10-13]]).
 4.2.0 decoded PNGs with its own inflater a row at a time and compressed them on up to four
 cores: up to 14 % faster than 4.1.0 on one core, and a 2048×2048 image in 8.4 MiB instead of
 27.8 (see [[RayoMD 4.2.0 Images 2026-10-13]]). 4.1.0 was the image release: PNGs with
