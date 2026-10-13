@@ -4,10 +4,11 @@ RayoMD is a tiny native Markdown-to-PDF converter focused on fast startup,
 small packaged binaries, and predictable deployment. Its native renderer writes
 PDF bytes directly from C++17 without requiring a browser, Pandoc, or LaTeX.
 
-The current release is **4.2.0**: new PNG images convert up to 14 % faster than in 4.1.0 on one
-core and 10 to 28 % faster on two, and a 2048×2048 image needs 8.4 MiB instead of 27.8, as
-RayoMD decodes PNGs with its own inflater a row at a time and compresses them on up to four
-cores (see [[RayoMD 4.2.0 Images 2026-10-13]]). 4.1.0 was the image release: PNGs with
+The current release is **4.2.1**: new PNG images convert up to 17 % faster than in 4.2.0 on one
+core and up to 29 % faster on two, with the same PDF bytes (see [[RayoMD 4.2.1 Images 2026-10-13]]).
+4.2.0 decoded PNGs with its own inflater a row at a time and compressed them on up to four
+cores: up to 14 % faster than 4.1.0 on one core, and a 2048×2048 image in 8.4 MiB instead of
+27.8 (see [[RayoMD 4.2.0 Images 2026-10-13]]). 4.1.0 was the image release: PNGs with
 transparency 1.6 to 3.6 times faster than in 4.0.0, with the same pixels and smaller files, and
 an image converted before in about 2 ms from a persistent image cache (see
 [[RayoMD 4.1.0 Images 2026-10-13]]). 4.0.0 was the speed release: one-shot exports 34
@@ -17,7 +18,7 @@ static Linux edition (see [[Packaging and Releases]]). 3.2.0 added page sizes, b
 metadata, [[Themes]], PDF/A-3b and tagged PDF/UA-1 ([[Archival and Accessible PDFs]]),
 footnotes, code highlighting in 29 languages, tables of contents, [[Books]], and SVG images
 drawn as vectors to 3.1's task lists, alerts, bookmarks, page numbers and natively typeset
-TeX-subset math; see [[Native Markdown Support]]. [[RayoMD 4.2.0 Images 2026-10-13]] is the
+TeX-subset math; see [[Native Markdown Support]]. [[RayoMD 4.2.1 Images 2026-10-13]] is the
 latest dated report; the
 [per-change measurements](https://github.com/Butterski/rayomd/blob/master/docs/development/performance.md)
 stay beside the code.
