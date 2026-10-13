@@ -93,6 +93,14 @@ image no longer needs 120 MiB of decode buffers: a window, a few rows and at mos
 segment buffers. A `--batch` of 48 mascot documents, six workers: 58.5 MiB in 4.1.0, 60.3 MiB
 in 4.2.0; a batch keeps every document's streams, which dominate.
 
+## In the cross-tool container
+
+In the Debian 12 container of [[Markdown to PDF Speed Comparison 2026-10-12]], unpinned, with the
+release binaries, `tester.md` with its PNG and without the fallback lines, `--no-image-cache`,
+median of 20: 4.1.0 9.5 ms, 4.2.0 7.5 ms, and 2.8 ms with the image in the cache. Without
+images 4.1.0 1.61 ms, 4.2.0 1.62 ms. The release assets: `linux-x64` 642,635 bytes (4.1.0:
+634,949), `linux-x64-static` 1,039,080 (1,027,344), `windows-x64.zip` 1,479,691 (1,473,694).
+
 ## Caveats
 
 - The images are synthetic test PNGs and one mascot; real photos stored as PNG behave like the
