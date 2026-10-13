@@ -4,7 +4,9 @@ RayoMD is a tiny native Markdown-to-PDF converter focused on fast startup,
 small packaged binaries, and predictable deployment. Its native renderer writes
 PDF bytes directly from C++17 without requiring a browser, Pandoc, or LaTeX.
 
-The current release is **4.3.0**: Unicode text takes two bytes a character in the PDF instead of
+The current release is **4.3.1**: it loads and subsets the TrueType font with less work, so fresh
+exports of Unicode documents run up to 8 % faster than in 4.3.0, with the same bytes (see
+[[RayoMD 4.3.0 Text 2026-10-13]], section 4.3.1). 4.3.0: Unicode text takes two bytes a character in the PDF instead of
 four hex digits, so such documents come out up to 26 % smaller and export up to 12 % faster, and
 documents of plain code blocks export 34 to 42 % faster in a warm process (see
 [[RayoMD 4.3.0 Text 2026-10-13]]). 4.2.2 reads an image file again when it changed on disk

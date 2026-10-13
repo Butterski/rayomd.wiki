@@ -85,3 +85,26 @@ two `RenderCode`s changed size, and with `-falign-functions=64 -falign-loops=32`
 
 The default edition passed the CLI verification on Debian 12 and writes the same PDFs as the
 build measured above; the static edition runs on Alpine.
+
+## 4.3.1
+
+4.3.1 changes how the TrueType font is loaded and subset, not what it writes: every PDF is the
+same as with 4.3.0. The glyph table lives in memory that starts zeroed (a load cleared 128 KB);
+`hmtx` and `loca` are read with one bounds test per table; the subset is planned and then written
+once into its stream object, its kept tables read in place, its glyph list made once; its
+checksum takes one pass of word reads. One-shot export against 4.3.0 (one pinned core, median of
+41):
+
+| Document | 4.3.0 | 4.3.1 |
+|---|---:|---:|
+| short note in Polish | 1.40 ms | 1.28 ms (-8.4 %) |
+| `tester.md` without images | 1.89 ms | 1.75 ms (-7.1 %) |
+| 35 KB of C++ in code blocks, Polish comments | 2.07 ms | 1.91 ms (-7.8 %) |
+| `README.md` | 2.39 ms | 2.27 ms (-5.1 %) |
+| `docs/development/performance.md` | 4.86 ms | 4.69 ms (-3.6 %) |
+| short note in ASCII (standard fonts) | 0.96 ms | 0.95 ms |
+
+For the Polish note: 1.14 → 0.66 million user instructions and 187 → 156 page faults. Most of
+what remains of a fresh export is the kernel's: starting the process, faulting pages in, and
+loading libc, which the static edition skips. 2,100 mutated and truncated copies of DejaVu Sans
+as `RAYOMD_FONT` give the same PDF, or the same failure, as 4.3.0, with no ASan or UBSan report.
