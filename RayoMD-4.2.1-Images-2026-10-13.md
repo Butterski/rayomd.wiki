@@ -125,5 +125,6 @@ tests, single exports and batches with two, four and six workers; the Windows bu
 | `rayomd-<version>-linux-x64-curl.tar.gz` | 644,904 B | 647,134 B |
 | `rayomd-<version>-windows-x64.zip` (GUI and CLI) | 1,479,691 B | 1,482,064 B |
 
-The default and static editions passed the CLI verification on Debian 12 and Alpine; the
-image cache works in the static edition on Alpine.
+The default edition passed the CLI verification on Debian 12, where the curl edition runs once
+libcurl is installed; on Alpine the static edition runs and its image cache works. The default
+edition's PDFs of the six test documents are byte-identical to 4.2.0's.
