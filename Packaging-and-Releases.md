@@ -17,11 +17,11 @@ the release files for that version.
 
 - Do not bundle a browser, Node.js, LaTeX, or Pandoc into the native package.
 - The optional Windows Pandoc mode, with its separate GPL licensing and
-  deployment considerations, was removed after 4.3.1.
+  deployment considerations, was removed in 4.4.0.
 - The default Linux artifact avoids libcurl ABI and distro-baseline problems.
 - Linux artifacts link libstdc++ and libgcc statically (unused sections dropped, about
-  180 KB), as Windows already does: the default one depends only on libc and libm (4.0.0
-  also on libz), the curl one on libcurl too. The GCC Runtime Library Exception allows this
+  180 KB), as Windows already does: the default one depends only on libc (4.0.0 also on
+  libz, 4.0.0 to 4.3.1 on libm), the curl one on libcurl too. The GCC Runtime Library Exception allows this
   for Apache-2.0 code.
 - PNG transparency needs no library: since 4.2 RayoMD inflates PNGs with its own decoder.
   4.1 packages carried libdeflate's decompressor (MIT, about 20 KB of code) instead of zlib;

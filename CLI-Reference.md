@@ -44,7 +44,7 @@ Styles are `elegant`, `modern`, and `tech`. Margins are `compact`, `normal`,
 `wide`, `margin=0.75in`, or `margin=54pt`.
 
 The word `native` before the style is still accepted and changes nothing: RayoMD has one
-engine. Pandoc mode was removed after 4.3.1; `pandoc` in that place now fails with exit
+engine. Pandoc mode was removed in 4.4.0; `pandoc` in that place now fails with exit
 code `2`.
 
 ## Flags

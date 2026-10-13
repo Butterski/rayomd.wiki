@@ -113,3 +113,11 @@ That comparison ran on Debian 12 without pinning, with Pandoc 3.12.1's static bu
 Arch's Haskell library packages and takes 113 ms for `pandoc --version` alone, and `typst
 compile` took 203 ms on its own (median of 10). md-to-pdf went from 1,670 to 1,805 ms. RayoMD
 4.0.0 took 1.6 ms there; 4.3.1 takes 1.5 ms.
+
+## RayoMD 4.4.0
+
+The same day, the same container and harness, only RayoMD measured again with the 4.4.0 release
+binary (median of 20): without images 1.21 ms on four cores and 1.25 ms on one (4.3.1 measured
+1.39 and 1.45 ms in that run), with the PNG 7.47 and 10.99 ms; peak memory 3.4 MiB (4.3.1:
+3.9 MiB). Against the other tools' figures above, that is 45× faster than glu, 57× than Qt 6,
+286× than Pandoc + Typst and 1,733× than Pandoc + XeLaTeX without images.

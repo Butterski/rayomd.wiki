@@ -5,6 +5,9 @@ fonts, compiler, tool versions, and document shape all affect results.
 
 ## Current release
 
+- [[RayoMD 4.4.0 Speed 2026-10-13]] - one-shot and warm exports against 4.3.1: page faults,
+  the dynamic loader, `libm.so`, the output write, the text paths and allocations, with the
+  byte checks and what was measured and not taken.
 - [[RayoMD 4.3.0 Text 2026-10-13]] - Unicode text as two-byte strings and plain code blocks
   against 4.2.2: one-shot and warm times, PDF sizes, the text and pixel checks, and the one-byte
   PDF/A text that was measured and not taken.
