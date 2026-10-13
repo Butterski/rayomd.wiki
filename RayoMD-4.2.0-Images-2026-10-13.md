@@ -4,8 +4,7 @@
 several, in a fraction of the memory: it decodes them with its own inflater a row at a time
 and compresses them on up to four cores. This page has the release's numbers. How each was
 taken, the designs that were measured and lost, and the checks are in
-[`performance.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/performance.md),
-section *Image re-encoding, October 2026*.
+[[Performance History]], section *Image re-encoding, October 2026*.
 
 Setup: AMD Ryzen 5 PRO 4650GE, Linux x86-64 in Docker, g++ 13.3, files on the host's `/tmp`,
 one, two or four pinned CPU cores. A one-shot export is a fresh `rayomd --export` process,

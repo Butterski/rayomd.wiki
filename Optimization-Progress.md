@@ -66,7 +66,7 @@ Windows Release benchmarks using `build/windows-fix/rayomd.exe --bench ... elega
 
 - Full TTF glyph-ID remapping for `cmap`/`hmtx`/`name` subsetting: not implemented yet; needs correctness work because current subset preserves original glyph IDs.
 - Parser arena/streaming refactor: not implemented yet; requires changing `Block` ownership/lifetime or rendering directly from a scanner.
-- `simdutf`: vendored as an optional CMake experiment, but defaults OFF because stress benchmarks were slower.
+- `simdutf`: vendored at the time as an optional CMake experiment, defaulted OFF because stress benchmarks were slower; removed from the repository after 4.3.1.
 - StringZilla dependency: not added; external dependency and licensing/build integration need separate decision.
 - Knuth-Plass line breaking: skipped for this performance goal because it improves layout quality rather than conversion speed.
 
@@ -111,7 +111,7 @@ Windows verification:
 
 - Fresh Windows Release build succeeded in `build/windows-final2`.
 - Hidden Windows `--bench tester.md` smoke test: 100 iterations, 0.34 ms average, 100395 average PDF bytes.
-- `RAYOMD_USE_SIMDUTF=ON` Windows build was not verified because the escalation request hit the session usage limit; the option is OFF by default and Linux `ON` build was verified.
+- `RAYOMD_USE_SIMDUTF=ON` Windows build was not verified because the escalation request hit the session usage limit; the option was OFF by default and the Linux `ON` build was verified. The option and `third_party/simdutf` were removed after 4.3.1.
 
 ## Commercial Benchmark Campaign
 
@@ -218,7 +218,7 @@ Final post-revert stress sanity run:
 ### `todo_v3.md`
 
 - Streaming parser / incremental read+parse: deferred as larger architecture work; current gains came from low-risk parser/rendering changes.
-- `simdutf`: vendored as optional `RAYOMD_USE_SIMDUTF`; measured slower on stress benchmarks and left OFF by default.
+- `simdutf`: vendored at the time as optional `RAYOMD_USE_SIMDUTF`; measured slower on stress benchmarks and left OFF by default. Removed after 4.3.1.
 - Arena allocator: deferred with `todo.md` 1.4.
 - SIMD ascii/line scan: already present.
 - Knuth-Plass: skipped for speed goal because it is a quality/layout feature.

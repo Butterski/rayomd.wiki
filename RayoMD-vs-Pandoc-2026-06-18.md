@@ -37,7 +37,9 @@ subset is enough.
 | `nested_lists_code` | `30,685 bytes` | `20.21 ms` | `6504.84 ms` | `321.9x` | `123,612` | `91,043` |
 | `mixed_100kb` | `102,476 bytes` | `52.45 ms` | `10614.53 ms` | `202.4x` | `1,100,237` | `215,143` |
 
-## Reproduce
+## How it was measured
+
+At the time, with the `compare` workflow of `tools/benchmark.py` (removed after 4.3.1):
 
 ```powershell
 python tools/benchmark.py compare -- `
@@ -46,5 +48,6 @@ python tools/benchmark.py compare -- `
   --runs 5
 ```
 
-The script writes the generated corpus, raw outputs, JSON record, and Markdown
-summary under the ignored `benchmark-output/` tree.
+The script wrote the generated corpus, raw outputs, JSON record, and Markdown
+summary under the ignored `benchmark-output/` tree. Today
+`tools/benchmark.py competitors` compares RayoMD with Pandoc and the other tools.

@@ -4,8 +4,7 @@
 same pixels and smaller streams, and keeps converted images in a persistent cache. This page
 has the release's numbers, including the memory the faster conversion costs. How each was
 taken, every alternative that was measured and lost, and the checks are in
-[`performance.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/performance.md),
-section *Image re-encoding, October 2026*.
+[[Performance History]], section *Image re-encoding, October 2026*.
 
 Setup: AMD Ryzen 5 PRO 4650GE, Linux x86-64 in Docker, g++ 13.3, files on the host's `/tmp`,
 one or two pinned CPU cores. A one-shot export is a fresh `rayomd --export` process, start to

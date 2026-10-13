@@ -8,10 +8,9 @@ from source.
 
 1. Run `rayomd.exe`.
 2. Write or paste Markdown, or drag a `.md` file into the window.
-3. Choose the native engine or optional Pandoc mode.
-4. Choose a style and margin.
-5. Export with the button or `Ctrl+E`.
-6. Enable URL images only when the document should fetch remote resources.
+3. Choose a style and margin.
+4. Export with the button or `Ctrl+E`.
+5. Enable URL images only when the document should fetch remote resources.
 
 ## Windows build
 

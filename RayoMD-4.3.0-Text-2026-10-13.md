@@ -3,8 +3,7 @@
 4.3.0 changes how RayoMD writes text that the standard PDF fonts cannot show, and how it draws
 plain code blocks. Unicode PDFs come out up to 26 % smaller and export up to 12 % faster; text
 and pixels are unchanged. How each number was taken is in
-[`performance.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/performance.md),
-section *Text path, October 2026*.
+[[Performance History]], section *Text path, October 2026*.
 
 Setup: AMD Ryzen 5 PRO 4650GE, Linux x86-64 in Docker, g++ 13.3, files on the host's `/tmp`,
 one pinned CPU core. A one-shot export is a fresh `rayomd --export` process, start to exit,

@@ -13,6 +13,7 @@
 - [[Benchmarks]]
   - [[RayoMD 2.6.0 Performance Snapshot]]
   - [[Performance Watcher]]
+  - [[Performance History]]
 - [[Packaging and Releases]]
   - [[Optimization Progress]]
   - [[Optimization Research Notes]]

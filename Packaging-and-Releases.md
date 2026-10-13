@@ -16,8 +16,8 @@ the release files for that version.
 ## Lightweight-package boundary
 
 - Do not bundle a browser, Node.js, LaTeX, or Pandoc into the native package.
-- Pandoc is an optional Windows compatibility path and has separate GPL
-  licensing/deployment considerations.
+- The optional Windows Pandoc mode, with its separate GPL licensing and
+  deployment considerations, was removed after 4.3.1.
 - The default Linux artifact avoids libcurl ABI and distro-baseline problems.
 - Linux artifacts link libstdc++ and libgcc statically (unused sections dropped, about
   180 KB), as Windows already does: the default one depends only on libc and libm (4.0.0

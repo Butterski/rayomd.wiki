@@ -43,6 +43,10 @@ rayomd --bench input.md bench-output-folder 5000 modern normal
 Styles are `elegant`, `modern`, and `tech`. Margins are `compact`, `normal`,
 `wide`, `margin=0.75in`, or `margin=54pt`.
 
+The word `native` before the style is still accepted and changes nothing: RayoMD has one
+engine. Pandoc mode was removed after 4.3.1; `pandoc` in that place now fails with exit
+code `2`.
+
 ## Flags
 
 Resources:
@@ -104,7 +108,7 @@ Batches:
 | `16` | Reversible PDF would exceed the 256 MiB recovery limit |
 | `17` | The theme's font cannot be read or is no TrueType font *(since 3.2)* |
 | `18` | `--pdfa` or `--pdfua` without a TrueType font to embed (set `RAYOMD_FONT`) *(since 3.2)* |
-| `20` | Pandoc export failed or is unsupported |
+| `20` | Until 4.3.1: Pandoc export failed or was unsupported, and the Windows build's `--serve` ended with it after `quit` when a document had failed (since then it ends with the last error's code, as on Linux) |
 | `30` | PDF has no reversible RayoMD profile |
 | `31` | Reversible profile version is unsupported |
 | `32` | PDF/profile is corrupt, invalid UTF-8, or fails validation |

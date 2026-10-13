@@ -13,6 +13,8 @@ documents of plain code blocks export 34 to 42 % faster in a warm process (see
 during `--serve`, `--batch` or an app session (see [[CLI Reference]]). 4.2.1 converts new PNG
 images up to 17 % faster than 4.2.0 on one core and up to 29 % faster on two (see
 [[RayoMD 4.2.1 Images 2026-10-13]]).
+Against other Markdown-to-PDF tools on 4.3.1, Qt 6's printing included, see
+[[Markdown-to-PDF Comparison 2026-10-13]].
 4.2.0 decoded PNGs with its own inflater a row at a time and compressed them on up to four
 cores: up to 14 % faster than 4.1.0 on one core, and a 2048×2048 image in 8.4 MiB instead of
 27.8 (see [[RayoMD 4.2.0 Images 2026-10-13]]). 4.1.0 was the image release: PNGs with
@@ -26,9 +28,9 @@ metadata, [[Themes]], PDF/A-3b and tagged PDF/UA-1 ([[Archival and Accessible PD
 footnotes, code highlighting in 29 languages, tables of contents, [[Books]], and SVG images
 drawn as vectors to 3.1's task lists, alerts, bookmarks, page numbers and natively typeset
 TeX-subset math; see [[Native Markdown Support]]. [[RayoMD 4.3.0 Text 2026-10-13]] is the
-latest dated report; the
-[per-change measurements](https://github.com/Butterski/rayomd/blob/master/docs/development/performance.md)
-stay beside the code.
+latest dated report; [[Performance History]] keeps the per-change measurements, and
+[`performance.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/performance.md)
+beside the code says how to measure and what is left to gain.
 
 ## Start here
 
@@ -47,10 +49,10 @@ stay beside the code.
 - [[Brand Assets]] — mascot and icon contribution guidance
 
 The [main repository](https://github.com/Butterski/rayomd) remains authoritative
-for source code, release files, build scripts, CI fixtures, and version-specific
-benchmark records. This wiki contains the longer user and engineering guides.
+for source code, release files, build scripts, and CI fixtures. This wiki contains the
+longer user and engineering guides and the dated benchmark reports.
 
-## Choosing an engine
+## When to use another tool
 
 Use native RayoMD when the document is simple, speed matters, and the package
 must remain small. Use Pandoc, a browser renderer, or LaTeX when you need full

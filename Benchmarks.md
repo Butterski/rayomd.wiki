@@ -36,6 +36,9 @@ different rendering scope and their runtimes age independently.
 
 ## Cross-tool archive
 
+- [[Markdown-to-PDF Comparison 2026-10-13]] - RayoMD 4.3.1, glu, Qt 6's rich-text printing,
+  Pandoc + Typst, Pandoc + WeasyPrint, `md-to-pdf` and Pandoc + XeLaTeX on `tester.md`, with
+  and without its PNG, on one and four cores, with memory, install size and page renders.
 - [[Markdown-to-PDF Speed Comparison 2026-10-12]] - RayoMD 4.0.0, glu, Pandoc + Typst,
   `md-to-pdf` and Pandoc + XeLaTeX on `tester.md`, with and without its PNG, on Linux.
 - [[Markdown-to-PDF Speed Comparison 2026-07-13]] - RayoMD 2.2.0, Pandoc +
@@ -48,6 +51,8 @@ different rendering scope and their runtimes age independently.
 
 ## Engineering archive
 
+- [[Performance History]] - every performance change from the October 2026 engine pass to
+  4.3.1, dated, with its measurements, checks, and what was measured and not taken.
 - [[Optimization Progress]] - accepted and rejected native-path experiments.
 - [[Optimization Research Notes]] - research sources and follow-up candidates.
 - [[Issue 20 Completion Matrix]] - reversible-PDF completion evidence.
@@ -62,7 +67,6 @@ different rendering scope and their runtimes age independently.
 - Native RayoMD implements a narrower feature set than Pandoc and browser-based
   renderers. Speed comparisons are not claims of feature or visual equivalence.
 
-Use [[Performance Watcher]] for current before/after measurements. Compact
-version records remain in
-[`docs/benchmarks/releases`](https://github.com/Butterski/rayomd/tree/master/docs/benchmarks/releases)
-because scripts consume them and they belong to source history.
+Use [[Performance Watcher]] for current before/after measurements, and
+[[Performance History]] for what each change since the October 2026 engine pass
+gained.

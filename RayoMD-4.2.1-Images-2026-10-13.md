@@ -3,8 +3,8 @@
 4.2.1 converts new PNG images faster than 4.2.0, most of all those whose rows use the Paeth
 filter, with byte-for-byte the same PDFs. Images that 4.2.0 kept in its cache stay valid. This
 page has the release's numbers; how each was taken, and the designs that were measured and lost,
-are in [`performance.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/performance.md),
-section *Image re-encoding, October 2026*. The design of the 4.2 image path is in
+are in [[Performance History]], section *Image re-encoding, October 2026*. The design of the 4.2
+image path is in
 [[RayoMD 4.2.0 Images 2026-10-13]].
 
 Setup: AMD Ryzen 5 PRO 4650GE, Linux x86-64 in Docker, g++ 13.3, files on the host's `/tmp`,
