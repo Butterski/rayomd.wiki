@@ -4,10 +4,10 @@ RayoMD's default packages keep the native path dependency-light.
 
 | Artifact | Size (4.6.0) | Contents |
 |---|---:|---|
-| `rayomd-<version>-windows-x64.zip` | 1,582 KB | Windows Dear ImGui app and CLI modes in `rayomd.exe` |
-| `rayomd-<version>-linux-x64.tar.gz` | 769 KB | Portable Linux CLI without a libcurl runtime dependency |
-| `rayomd-<version>-linux-x64-curl.tar.gz` | 771 KB | Linux CLI with HTTP/HTTPS image fetching through libcurl |
-| `rayomd-<version>-linux-x64-static.tar.gz` *(since 4.0)* | 1,170 KB | Fully static Linux CLI: no runtime dependency, starts about 0.3 ms sooner |
+| `rayomd-<version>-windows-x64.zip` | 1,589 KB | Windows Dear ImGui app and CLI modes in `rayomd.exe` |
+| `rayomd-<version>-linux-x64.tar.gz` | 776 KB | Portable Linux CLI without a libcurl runtime dependency |
+| `rayomd-<version>-linux-x64-curl.tar.gz` | 778 KB | Linux CLI with HTTP/HTTPS image fetching through libcurl |
+| `rayomd-<version>-linux-x64-static.tar.gz` *(since 4.0)* | 1,175 KB | Fully static Linux CLI: no runtime dependency, starts about 0.3 ms sooner |
 
 The release workflow publishes packages when `VERSION` changes on `master`, for
 a matching `v<VERSION>` tag, or through manual dispatch. Manual reruns replace
