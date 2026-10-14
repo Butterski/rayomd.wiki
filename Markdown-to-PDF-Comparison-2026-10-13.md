@@ -121,3 +121,14 @@ binary (median of 20): without images 1.21 ms on four cores and 1.25 ms on one (
 1.39 and 1.45 ms in that run), with the PNG 7.47 and 10.99 ms; peak memory 3.4 MiB (4.3.1:
 3.9 MiB). Against the other tools' figures above, that is 45× faster than glu, 57× than Qt 6,
 286× than Pandoc + Typst and 1,733× than Pandoc + XeLaTeX without images.
+
+## RayoMD 4.6.0
+
+On 2026-10-14, the same machine, container and harness, only RayoMD measured again, the 4.6.0
+and 4.4.0 release binaries in one run (median of 20): without images 1.37 ms on four cores and
+1.39 ms on one (4.4.0: 1.27 and 1.30 ms in that run), with the PNG 7.64 and 11.24 ms (4.4.0:
+7.58 and 11.06 ms); peak memory 3.6 MiB (4.4.0: 3.4 MiB); a further export in a running process
+0.23 ms (4.4.0: 0.20 ms). 4.5 and 4.6 add work rather than remove it: formulas embed their fonts
+(the imageless PDF grows from 75 to 86 KB) and HTML is read. Against the other tools' figures
+above, that is 40× faster than glu, 51× than Qt 6, 252× than Pandoc + Typst and 1,530× than
+Pandoc + XeLaTeX without images.
