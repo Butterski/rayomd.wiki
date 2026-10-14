@@ -78,6 +78,11 @@ Output *(since 3.2)*:
 
 - `--compress` writes page content, fonts and CMaps as FlateDecode streams with RayoMD's own
   DEFLATE encoder: text-heavy PDFs come out two to five times smaller, at some export time.
+- `--fast-images` *(since 4.7)* re-encodes PNGs with transparency in a faster mode of the
+  encoder (one match candidate a position, incompressible data skipped sooner): their image
+  streams come out a few percent larger (0.6 to 2.6 % on seven RGBA screenshots) and decode to
+  the same pixels; a 1024x1024 PNG converts about 1 ms sooner on one CPU. Such streams are
+  cached apart from the default ones (`*.fast.rimg`).
 - `--toc` puts a table of contents first (after a title heading), with dot leaders, page
   numbers and links; a `[TOC]` or `[[_TOC_]]` paragraph places one without the flag.
   `--toc-depth=N` (1 to 6, default 3) sets how many heading levels it lists.

@@ -1843,3 +1843,49 @@ other characters break the runs, as simdutf did.
 **A static build against musl** (Alpine, 2026-10-12): 1,304,960 bytes, a short ASCII export
 41 % faster than the default build, but `single_01.md` 45 % and a PNG 8 % slower: musl's
 allocator. glibc's static build is the `-static` asset.
+
+## After 4.6.1, October 2026
+
+Five workstreams, each a commit gated on the byte check (2,875 PDFs identical, dynamic and
+static) and on warm instructions (`tools/benchmark.py ab`, every fixture at most +0.3 %),
+measured on 2026-10-14 with g++ 13.3 (Release), CPU 3 of an AMD Ryzen 5 PRO 4650GE, Docker,
+native ext4 storage. Each step is against the one before it.
+
+| Step | Gate fixture | Instructions | Other fixtures |
+| --- | --- | ---: | --- |
+| Formula fonts cached, built without `to_string` | `tester.md` without images, warm | -14.6 % (time -11.7 %) | code-heavy -1.4 %, others within +0.05 % |
+| Plain table cells in kept line buffers | 500 plain rows, warm | -3.6 % | notes -0.8 % |
+| Tables with formulas, cells kept from row to row | table-heavy, warm | -33.9 % (time -31 %) | within +0.06 % |
+| CFF glyphs into one raw buffer | `cjkmany.md` fresh, Noto Sans CJK | -22.0 % (time -13.8 %) | (CFF fonts only) |
+| Fallback font probed at the first missing character | `cjkmany.md` warm | time -28.5 % | Polish note +0.22 %, others within +0.1 % |
+| PNG from the cache without copies | the mascot from the cache, fresh | 446 → 306 faults, 1.56 → 1.22 ms | (images only) |
+| `CodeColor` as a `string_view` | code-heavy, warm | -0.6 % | none above 0 |
+| Highlighted code widened into a kept buffer | code-heavy in the Unicode renderer | -6.8 % | code-heavy (standard fonts) -6.9 %, through GCC's inlining |
+| A code line that fits drawn without the wrap loop | code-heavy in the Unicode renderer | -3.7 % | code-heavy -3.8 % |
+| `--fast-images` | the mascot, one CPU, no cache | 10.33 → 9.31 ms | image streams +0.6 to +2.6 % (seven RGBA screenshots) |
+| Static build: no `.eh_frame` registration (GCC 13) | notes, fresh, static | 0.678 → 0.259 M user instructions, 0.37 → 0.32 ms | Polish note 0.45 → 0.40 ms |
+| `src/hot.ld` regenerated | fresh exports | Polish note 118 → 112 faults, README 11.15 → 10.91 ms | warm builds +0.5 % (placement) |
+
+Against 4.6.1 as a whole, warm: `tester.md` without images -15.0 % instructions (-10.8 % time),
+table-heavy -34.2 % (-28.2 %), code-heavy -12.2 % (-8.4 %), the same in the Unicode renderer
+-12.1 % (-6.8 %), 500 plain rows -3.5 % (-1.4 %); README, essay, notes, the Polish note and the
+math notes -0.7 to +0.3 % instructions, -0.1 to +3.2 % time, the time from code placement.
+Fresh, dynamic and static: the Polish note 0.61 → 0.57 and 0.44 → 0.38 ms, the essay 1.04 →
+0.99 and 0.82 → 0.77 ms, `tester.md` without images 1.03 → 0.99 and 0.83 → 0.78 ms, the
+mascot from the image cache 1.55 → 1.22 and 1.37 → 0.98 ms, `cjkmany.md` with Noto Sans CJK
+17.36 → 14.23 and 16.23 → 13.87 ms.
+
+The fallback-font step took three designs. Guessing the fallback font from the source before
+every Unicode layout cost the Polish note 5.7 % of its instructions (8,100 a scan of 680
+bytes); stopping the system font's layout at the first missing character without a guess laid
+`tester.md` with CJK lines out three times (+43 %) when its `$` ruled the guess out. Kept:
+the layout stops only when the probe at that character finds a font, and the build in that font
+checks that the system font's choice could not have differed (characters that layout paints
+besides the text, `kLayoutChars`, in every font compared; no formula laid out; no SVG
+converted). Byte-checked on 24 CJK documents under five option sets with both fallback fonts,
+exported singly, as a batch and as a book. Left: an essay whose CJK lines come at its end is 2 %
+slower warm (the stopped layout is nearly whole, then the source is scanned).
+
+Two smaller lessons: a function added to the parser's translation unit moved GCC's inlining of
+`ClassifyLine` (+2 %); and in the `-Os` CFF code `memcpy` of a few bytes is `rep movsb`, which
+made the flattener 8 % slower with 25 % fewer instructions until a byte loop replaced it.

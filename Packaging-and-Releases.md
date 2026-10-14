@@ -2,12 +2,12 @@
 
 RayoMD's default packages keep the native path dependency-light.
 
-| Artifact | Size (4.6.0) | Contents |
+| Artifact | Size (4.7.0) | Contents |
 |---|---:|---|
-| `rayomd-<version>-windows-x64.zip` | 1,589 KB | Windows Dear ImGui app and CLI modes in `rayomd.exe` |
-| `rayomd-<version>-linux-x64.tar.gz` | 776 KB | Portable Linux CLI without a libcurl runtime dependency |
-| `rayomd-<version>-linux-x64-curl.tar.gz` | 778 KB | Linux CLI with HTTP/HTTPS image fetching through libcurl |
-| `rayomd-<version>-linux-x64-static.tar.gz` *(since 4.0)* | 1,175 KB | Fully static Linux CLI: no runtime dependency, starts about 0.3 ms sooner |
+| `rayomd-<version>-windows-x64.zip` | 1,598 KB | Windows Dear ImGui app and CLI modes in `rayomd.exe` |
+| `rayomd-<version>-linux-x64.tar.gz` | 787 KB | Portable Linux CLI without a libcurl runtime dependency |
+| `rayomd-<version>-linux-x64-curl.tar.gz` | 789 KB | Linux CLI with HTTP/HTTPS image fetching through libcurl |
+| `rayomd-<version>-linux-x64-static.tar.gz` *(since 4.0)* | 1,187 KB | Fully static Linux CLI: no runtime dependency, starts about 0.3 ms sooner |
 
 The release workflow publishes packages when `VERSION` changes on `master`, for
 a matching `v<VERSION>` tag, or through manual dispatch. Manual reruns replace
@@ -33,6 +33,14 @@ the release files for that version.
   edition stays dynamically linked against glibc to keep the download small. glibc is
   LGPL-2.1: `NOTICE` names its source, and RayoMD's public source lets anyone relink the
   edition with a modified C library.
+- Built with GCC 13 or newer, the static edition skips libgcc's registration of `.eh_frame` at
+  startup (it sorts every FDE then, about 0.4 M instructions a process): it links with
+  `--eh-frame-hdr` and wraps the two calls into no-ops, so exceptions unwind through
+  `PT_GNU_EH_FRAME` as in the dynamic build. The release runner (ubuntu-22.04, GCC 11)
+  registers frames lazily and is not affected.
+- The Arch Linux binary package `rayomd-bin` installs the static edition *(since 4.7.0)*: no
+  dependency, `Apache-2.0 LGPL-2.1-or-later`. The source package `rayomd` stays dynamic, as it
+  builds with libcurl.
 - Reversible PDFs add no mandatory runtime dependency.
 - Formula fonts are TeX Gyre Termes and TeX Gyre Termes Math outlines *(since 4.5)*, bundled
   in `third_party/tex-gyre` under the GUST Font License and named in `NOTICE`.

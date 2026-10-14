@@ -56,6 +56,10 @@ same image reads the kept streams instead of decoding it, with the same PDF byte
 keeps nothing unless the field is set; the CLI and the Windows app set their user cache
 directory (see [[CLI Reference]]). An entry that fails its checks is ignored and rewritten.
 
+Since 4.7, `fastImages` (default `false`) re-encodes those PNGs in a faster mode of the
+encoder, for image streams a few percent larger and the same pixels (`--fast-images`); its
+streams are cached under keys and files of their own.
+
 `pdfa` and `pdfua` need a TrueType or OpenType font: without one, `BuildPdf` fails with
 `BuildError::PdfaFontUnavailable`. A theme font that cannot be read (`fontPath`, or *since 4.5*
 `fontBoldPath`, `fontItalicPath`, `fontBoldItalicPath`) fails with

@@ -4,7 +4,12 @@ RayoMD is a tiny native Markdown-to-PDF converter focused on fast startup,
 small packaged binaries, and predictable deployment. Its native renderer writes
 PDF bytes directly from C++17 without requiring a browser, Pandoc, or LaTeX.
 
-The current release is **4.6.0**: HTML in Markdown as GitHub shows a README: inline tags
+The current release is **4.7.0**: the same PDFs as 4.6, sooner. In batches, `--serve` and the
+app, tables with formulas take about 28 % less time, documents with formulas 11 %, highlighted
+code 8 % and CJK text in a fallback font 28 %; one-shot exports of CJK text and of cached images
+15 to 28 % (see [[Performance History]]). `--fast-images` converts a new PNG with transparency
+about 10 % sooner, for image streams a few percent larger (see [[CLI Reference]]). 4.6.0: HTML
+in Markdown as GitHub shows a README: inline tags
 (`<kbd>`, `<sup>`, `<sub>`, `<mark>`, `<u>`, `<a href>` and more), aligned `<div>`s, `<p>`s and
 headings, `<img width height>` and rows of images, `<details>`, HTML lists, tables, quotes and
 `<pre>`, and `id` anchors as link targets (see [[Native Markdown Support]]). 4.5.0: OpenType
