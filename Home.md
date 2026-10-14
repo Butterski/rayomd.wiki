@@ -4,7 +4,12 @@ RayoMD is a tiny native Markdown-to-PDF converter focused on fast startup,
 small packaged binaries, and predictable deployment. Its native renderer writes
 PDF bytes directly from C++17 without requiring a browser, Pandoc, or LaTeX.
 
-The current release is **4.4.0**: a one-shot export takes 17 to 28 % less CPU than in 4.3.1 and
+The current release is **4.5.0**: OpenType fonts with PostScript (CFF) outlines load and embed
+(`.otf`, and `.ttc` collections of them, such as Noto Sans CJK); formulas are set in embedded
+fonts made from TeX Gyre, so they look the same in every viewer, and `--pdfa` typesets them;
+themes take real bold and italic faces (see [[Themes]]); bullets are drawn as markers by
+nesting depth; Hangul built from composite glyphs no longer overprints; embedded fonts carry
+their PostScript name with a subset tag. 4.4.0: a one-shot export takes 17 to 28 % less CPU than in 4.3.1 and
 exports in a running process are 12 % faster on average, with every PDF byte for byte the same
 (see [[RayoMD 4.4.0 Speed 2026-10-13]]); Pandoc mode is gone. 4.3.1 loaded and subset the
 TrueType font with less work (see [[RayoMD 4.3.0 Text 2026-10-13]], section 4.3.1). 4.3.0: Unicode text takes two bytes a character in the PDF instead of

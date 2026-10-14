@@ -83,7 +83,8 @@ Output *(since 3.2)*:
   `--toc-depth=N` (1 to 6, default 3) sets how many heading levels it lists.
 - `--no-highlight` draws every code block in one colour; by default fenced code in one of 29
   languages is coloured as on GitHub.
-- `--theme=FILE` applies a company look; see [[Themes]].
+- `--theme=FILE` applies a company look: font (`font`, and *since 4.5* `font-bold`,
+  `font-italic`, `font-bold-italic`), colours, header, footer, logo and cover; see [[Themes]].
 - `--pdfa` writes PDF/A-3b and `--pdfua` tagged PDF/UA-1; see
   [[Archival and Accessible PDFs]].
 
@@ -106,8 +107,8 @@ Batches:
 | `14` | Embedded source exceeds 10 MiB |
 | `15` | Embedded source is not valid UTF-8 |
 | `16` | Reversible PDF would exceed the 256 MiB recovery limit |
-| `17` | The theme's font cannot be read or is no TrueType font *(since 3.2)* |
-| `18` | `--pdfa` or `--pdfua` without a TrueType font to embed (set `RAYOMD_FONT`) *(since 3.2)* |
+| `17` | The theme's fonts cannot be read or are no TrueType or OpenType fonts; the message lists every font path of the theme *(since 3.2)* |
+| `18` | `--pdfa` or `--pdfua` without a TrueType or OpenType font to embed (set `RAYOMD_FONT`) *(since 3.2)* |
 | `20` | Until 4.3.1: Pandoc export failed or was unsupported, and the Windows build's `--serve` ended with it after `quit` when a document had failed (since then it ends with the last error's code, as on Linux) |
 | `30` | PDF has no reversible RayoMD profile |
 | `31` | Reversible profile version is unsupported |

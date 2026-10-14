@@ -1,9 +1,10 @@
 # Archival and Accessible PDFs
 
 *(since 3.2)* Two opt-in modes write PDFs that standards validators accept. Both embed every
-font, so they need a TrueType font: a system font, or one named by `RAYOMD_FONT`; without one
-the export fails with exit code 18. Formulas then show their TeX source, as the math fonts
-are not embedded.
+font, so they need a TrueType or OpenType font (`.ttf`, `.otf` or `.ttc`): a system font, or one
+named by `RAYOMD_FONT`; without one the export fails with exit code 18. Formulas are set in
+embedded fonts, so `--pdfa` typesets them *(since 4.5; before, it showed their TeX source)*;
+`--pdfua` still shows formulas as their TeX source.
 
 ```sh
 rayomd --export report.md archive.pdf --pdfa
@@ -28,7 +29,7 @@ fonts and formulas above, it adds a structure tree in reading order:
 |---|---|
 | Headings | `H1` to `H6`, never more than one level below the previous one (a document that starts at `##` starts at `H1`) |
 | Paragraphs | `P` |
-| Lists | `L`, `LI`, `Lbl` (the bullet or number) and `LBody`; nested lists inside their item; a task's checkbox is its label, read as ☐ or ☑ |
+| Lists | `L`, `LI`, `Lbl` (the bullet or number) and `LBody`; nested lists inside their item; a task's checkbox is its label, read as ☐ or ☑. *(since 4.5)* A drawn bullet is the label, with `ActualText` •, ◦ or ▪ by depth, and its list has `/ListNumbering` `/Disc`, `/Circle` or `/Square` |
 | Block quotes, alerts | `BlockQuote`; an alert is a `Div` whose title is its first paragraph |
 | Code blocks | `Code` |
 | Tables | `Table` with `THead` and `TBody`, `TR`, `TH` (scope: column) and `TD` |

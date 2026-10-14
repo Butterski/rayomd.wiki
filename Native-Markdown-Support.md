@@ -7,7 +7,7 @@ are new in 3.2.0.
 | Feature | Native support |
 |---|---|
 | Headings and paragraphs | ATX and Setext headings. Headings become PDF bookmarks and the targets of `#anchor` links (GitHub's anchor rules); a heading never ends a page |
-| Bullet and numbered lists | Yes, nested; GitHub task lists (`- [ ]`, `- [x]`) show a checkbox |
+| Bullet and numbered lists | Yes, nested; GitHub task lists (`- [ ]`, `- [x]`) show a checkbox. *(since 4.5)* Bullets are drawn as markers by depth (a filled disc, a circle one level in, filled squares deeper) with a hanging indent; numbered and task items and bullets inside block quotes keep text markers |
 | Block quotes | Yes, nested; GitHub alerts (`> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`) get a coloured bar and title |
 | Code | Fenced and indented blocks, matching-run code spans. *(since 3.2)* Fenced code in one of 29 languages is coloured as on GitHub: shell and console, PowerShell, batch, JavaScript, TypeScript, Python, C, C++, C#, Java, Kotlin, Go, Rust, Swift, PHP, Ruby, SQL, HTML, XML, CSS, SCSS, JSON, YAML, TOML, INI, Dockerfile, diff; `--no-highlight` keeps one colour |
 | Pipe tables | Alignment and inline Markdown in cells; the header row repeats on every page a table reaches |
@@ -18,9 +18,9 @@ are new in 3.2.0.
 | Inline emphasis | Bold, italic, strikethrough, code spans, and backslash escapes |
 | Links | Inline and reference-style (full, collapsed, and shortcut `[label]`), `<…>` autolinks, and bare `http://`, `https://` URLs and email addresses, as clickable PDF annotations |
 | Images | Local PNG and JPEG images; opt-in URL images; alt-text fallback. *(since 3.2)* SVG images drawn as vectors, see below |
-| Math | Natively typeset TeX subset: `$...$`, `$$...$$`, and fenced `math` blocks, in text, lists, quotes, headings, and table cells. See [`native_math.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_math.md) |
+| Math | Natively typeset TeX subset: `$...$`, `$$...$$`, and fenced `math` blocks, in text, lists, quotes, headings, and table cells. *(since 4.5)* Set in embedded fonts made from TeX Gyre Termes and Termes Math, subset per document, so formulas look the same in every viewer. See [`native_math.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_math.md) |
 | HTML | Comments are hidden, `<br>` breaks the line, character references (`&copy;`, `&#169;`, `&#xA9;`) show their character |
-| Unicode | Embedded subset of a system font when needed; Latin text stays on the PDF standard fonts. Without any usable font the text is drawn in the standard fonts and the CLI warns about the characters they lack |
+| Unicode | Embedded subset of a system font when needed: TrueType or *(since 4.5)* OpenType with CFF outlines (`.ttf`, `.otf`, `.ttc`; Noto Sans CJK is found where Arch, Debian/Ubuntu and Fedora install it), or one named by `RAYOMD_FONT` / `RAYOMD_FALLBACK_FONT`; Latin text stays on the PDF standard fonts. Without any usable font the text is drawn in the standard fonts and the CLI warns about the characters they lack |
 | Document metadata | The YAML front matter's `title:` (else the first heading), *(since 3.2)* `author:`, `subject:` (else `description:`), `keywords:` and `lang:` become the PDF's metadata; the front matter itself is not shown |
 | Page numbers | Opt-in: "N / M" at the foot of every page (`--page-numbers`, `PdfOptions::pageNumbers`) |
 | Page sizes *(since 3.2)* | A4 by default; A3, A5, Letter, Legal, landscape, or any size (`--page-size`) |
