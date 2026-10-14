@@ -19,7 +19,7 @@ are new in 3.2.0.
 | Links | Inline and reference-style (full, collapsed, and shortcut `[label]`), `<…>` autolinks, and bare `http://`, `https://` URLs and email addresses, as clickable PDF annotations |
 | Images | Local PNG and JPEG images; opt-in URL images; alt-text fallback. *(since 3.2)* SVG images drawn as vectors, see below |
 | Math | Natively typeset TeX subset: `$...$`, `$$...$$`, and fenced `math` blocks, in text, lists, quotes, headings, and table cells. *(since 4.5)* Set in embedded fonts made from TeX Gyre Termes and Termes Math, subset per document, so formulas look the same in every viewer. See [`native_math.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_math.md) |
-| HTML | Comments are hidden, `<br>` breaks the line, character references (`&copy;`, `&#169;`, `&#xA9;`) show their character |
+| HTML | Comments are hidden, `<br>` breaks the line, character references (`&copy;`, `&#169;`, `&#xA9;`) show their character. *(since 4.6)* Inline tags and HTML blocks as GitHub shows them, see below |
 | Unicode | Embedded subset of a system font when needed: TrueType or *(since 4.5)* OpenType with CFF outlines (`.ttf`, `.otf`, `.ttc`; Noto Sans CJK is found where Arch, Debian/Ubuntu and Fedora install it), or one named by `RAYOMD_FONT` / `RAYOMD_FALLBACK_FONT`; Latin text stays on the PDF standard fonts. Without any usable font the text is drawn in the standard fonts and the CLI warns about the characters they lack |
 | Document metadata | The YAML front matter's `title:` (else the first heading), *(since 3.2)* `author:`, `subject:` (else `description:`), `keywords:` and `lang:` become the PDF's metadata; the front matter itself is not shown |
 | Page numbers | Opt-in: "N / M" at the foot of every page (`--page-numbers`, `PdfOptions::pageNumbers`) |
@@ -45,12 +45,38 @@ markers, filters and masks are not drawn; italic text stands upright. An SVG tha
 script, HTML (`foreignObject`), or a style rule RayoMD cannot match (Mermaid's diagrams) shows
 its alt text instead, as do malformed files and files past the converter's safety limits.
 
+## HTML in Markdown
+
+*(since 4.6)* HTML is read as GitHub shows a README, without a browser or CSS:
+
+- **Inline tags**: `<b>`/`<strong>`, `<i>`/`<em>`, `<s>`/`<del>`, `<code>`/`<kbd>`/`<samp>`/`<tt>`,
+  `<u>`/`<ins>` (underlined), `<mark>` (highlighted), `<sup>` and `<sub>` (raised and lowered,
+  smaller), `<a href>`, `<q>` (quotation marks), `<br>`, and `<img>` as its alt text. Other
+  tags are removed and their text kept.
+- **HTML blocks**, as CommonMark ends them: `align="center"`/`"right"` (also on `<p>`, `<div>`,
+  headings and table cells) and `<center>` place text, headings and images; an element left
+  open aligns the Markdown up to its close tag (`<div align="center">`, Markdown, `</div>`);
+  `<h1>`-`<h6>`, `<hr>`, `<pre>`, `<blockquote>`, `<ul>`/`<ol start>`/`<li>`, `<dl>`, tables of
+  `<tr>`/`<th>`/`<td>`, `<details>` with its `<summary>` in bold, and `<figure>`/`<figcaption>`
+  become their Markdown counterparts. Markdown syntax inside an HTML block shows as written,
+  as on GitHub.
+- **Images**: `<img width height>` sizes an image (pixels at 0.75 point, or `%` of the text
+  width; one of them keeps the aspect ratio); a paragraph of only images, linked or not, shows
+  them side by side on as many lines as they need, 6 points apart; when one of them cannot be
+  shown, the row is a line of their alt texts.
+- **Anchors**: a block element's `id`, `<a id>` or `<a name>` is a target of `#links`, by its exact name,
+  also within a book's files.
+- **Left out**: `<script>`, `<style>`, `<template>`, `<textarea>`, `<iframe>` and the like with
+  their content; links and images with `javascript:` and similar URLs.
+
+Style attributes, classes and CSS are not read; colours and fonts come from the theme.
+
 ## Deliberate boundaries
 
 Native mode does not provide full CommonMark/Pandoc compatibility, complete LaTeX
 math (packages, macros, automatic numbering), highlighting for every language, citations,
 Pandoc filters/templates, right-to-left scripts (Arabic and Hebrew are drawn left to right,
-unshaped), complete SVG, or HTML/CSS layout fidelity.
+unshaped), complete SVG, or HTML/CSS layout fidelity (inline styles and CSS are not read).
 
 Missing or unsupported images degrade to useful fallback text instead of
 failing the conversion. Unknown or malformed math degrades to readable output.
