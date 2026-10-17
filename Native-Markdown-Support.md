@@ -14,7 +14,7 @@ are new in 3.2.0.
 | Footnotes *(since 3.2)* | As on GitHub: `[^label]` and `[^label]:` definitions (also in quotes and list items), numbered by first reference, set after the text with links both ways |
 | Table of contents *(since 3.2)* | At a `[TOC]` or `[[_TOC_]]` paragraph, or first with `--toc`; dot leaders, page numbers and links; `--toc-depth=N` |
 | Horizontal rules | Yes |
-| Explicit page breaks | `\pagebreak`, `\newpage`, and `<!-- pagebreak -->` |
+| Explicit page breaks | `\pagebreak`, `\newpage`, and `<!-- pagebreak -->`. *(since 5.1)* Also the HTML page breaks other tools are given: an element whose `style` forces one (`page-break-before`/`page-break-after: always`, `break-before`/`break-after: page`) or of class `page-break`, `pagebreak` or `new-page`; `--page-break-before=h1` (or `h2` … `h6`) starts a page before each heading of those levels |
 | Inline emphasis | Bold, italic, strikethrough, code spans, and backslash escapes |
 | Links | Inline and reference-style (full, collapsed, and shortcut `[label]`), `<…>` autolinks, and bare `http://`, `https://` URLs and email addresses, as clickable PDF annotations |
 | Images | Local PNG and JPEG images; opt-in URL images; alt-text fallback. *(since 3.2)* SVG images drawn as vectors, see below |
@@ -69,7 +69,8 @@ its alt text instead, as do malformed files and files past the converter's safet
 - **Left out**: `<script>`, `<style>`, `<template>`, `<textarea>`, `<iframe>` and the like with
   their content; links and images with `javascript:` and similar URLs.
 
-Style attributes, classes and CSS are not read; colours and fonts come from the theme.
+Style attributes, classes and CSS are not read, except *(since 5.1)* the page breaks above;
+colours and fonts come from the theme.
 
 ## Deliberate boundaries
 

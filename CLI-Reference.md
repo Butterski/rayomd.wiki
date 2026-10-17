@@ -73,6 +73,8 @@ Pages:
 - `--page-size=SIZE` *(since 3.2)*: `a4` (the default), `a3`, `a5`, `letter` or `legal`, each
   also with `-landscape` (`a4-landscape`), or `WIDTHxHEIGHT` with a unit of `mm`, `cm`, `in`
   or `pt` (`210x297mm`, `6x9in`). Each side is kept between 2 and 200 inches.
+- `--page-break-before=hN` *(since 5.1)* starts a new page before each heading of level 1 to N
+  (`h1`: every `#` heading, as chapters), except where the page is still empty.
 
 Output *(since 3.2)*:
 
