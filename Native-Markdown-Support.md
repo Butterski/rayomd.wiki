@@ -10,6 +10,7 @@ are new in 3.2.0.
 | Bullet and numbered lists | Yes, nested; GitHub task lists (`- [ ]`, `- [x]`) show a checkbox. *(since 4.5)* Bullets are drawn as markers by depth (a filled disc, a circle one level in, filled squares deeper) with a hanging indent; numbered and task items and bullets inside block quotes keep text markers |
 | Block quotes | Yes, nested; GitHub alerts (`> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`) get a coloured bar and title |
 | Code | Fenced and indented blocks, matching-run code spans. *(since 3.2)* Fenced code in one of 29 languages is coloured as on GitHub: shell and console, PowerShell, batch, JavaScript, TypeScript, Python, C, C++, C#, Java, Kotlin, Go, Rust, Swift, PHP, Ruby, SQL, HTML, XML, CSS, SCSS, JSON, YAML, TOML, INI, Dockerfile, diff; `--no-highlight` keeps one colour |
+| Mermaid diagrams *(since 5.1)* | A ` ```mermaid ` block is drawn as vector graphics, laid out natively in the document's font: flowcharts (`flowchart`/`graph`, all shapes and link types, subgraphs, `classDef`/`class`/`style`), sequence diagrams (participants, actors, messages, activations, notes, frames, `autonumber`) and pie charts. Other types (class, state, Gantt, `xychart-beta`, …), newer syntax and anything past the limits show their source as a code block, as all do with `--no-diagrams`. Contract: [`native_mermaid.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_mermaid.md) |
 | Pipe tables | Alignment and inline Markdown in cells; the header row repeats on every page a table reaches |
 | Footnotes *(since 3.2)* | As on GitHub: `[^label]` and `[^label]:` definitions (also in quotes and list items), numbered by first reference, set after the text with links both ways |
 | Table of contents *(since 3.2)* | At a `[TOC]` or `[[_TOC_]]` paragraph, or first with `--toc`; dot leaders, page numbers and links; `--toc-depth=N`. *(since 5.1)* `--number-headings[=N]` numbers the headings 1, 1.1, 1.1.1 in the text, the table and the bookmarks (a title heading and `#links` unchanged) |
@@ -43,8 +44,9 @@ shows them.
 
 A radial gradient paints its average colour and a pattern the colour of its first rectangle;
 markers, filters and masks are not drawn; italic text stands upright. An SVG that needs a
-script, HTML (`foreignObject`), or a style rule RayoMD cannot match (Mermaid's diagrams) shows
-its alt text instead, as do malformed files and files past the converter's safety limits.
+script, HTML (`foreignObject`), or a style rule RayoMD cannot match (the SVG files Mermaid writes)
+shows its alt text instead, as do malformed files and files past the converter's safety limits.
+*(since 5.1)* A Mermaid diagram written as a ` ```mermaid ` block is drawn natively, see above.
 
 ## HTML in Markdown
 
