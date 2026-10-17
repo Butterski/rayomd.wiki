@@ -92,6 +92,9 @@ Output *(since 3.2)*:
   6, default 3), in the text, the table of contents and the bookmarks. A document's title heading
   (its only level-1 heading, first) stays unnumbered, a skipped level shows 0 (1.0.1), and
   `#links` still go by the heading's own text. In a book the numbers run across the files.
+- `--dialect=obsidian` *(since 5.1)* reads Obsidian's Markdown: callouts with titles,
+  `==highlights==`, `%%comments%%`, `[[wiki links]]` and `![[embedded images]]`; see
+  [[Native Markdown Support]]. `--dialect=github`, the default, reads none of it.
 - `--no-highlight` draws every code block in one colour; by default fenced code in one of 29
   languages is coloured as on GitHub.
 - `--theme=FILE` applies a company look: font (`font`, and *since 4.5* `font-bold`,
