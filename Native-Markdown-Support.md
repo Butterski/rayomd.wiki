@@ -12,7 +12,7 @@ are new in 3.2.0.
 | Code | Fenced and indented blocks, matching-run code spans. *(since 3.2)* Fenced code in one of 29 languages is coloured as on GitHub: shell and console, PowerShell, batch, JavaScript, TypeScript, Python, C, C++, C#, Java, Kotlin, Go, Rust, Swift, PHP, Ruby, SQL, HTML, XML, CSS, SCSS, JSON, YAML, TOML, INI, Dockerfile, diff; `--no-highlight` keeps one colour |
 | Pipe tables | Alignment and inline Markdown in cells; the header row repeats on every page a table reaches |
 | Footnotes *(since 3.2)* | As on GitHub: `[^label]` and `[^label]:` definitions (also in quotes and list items), numbered by first reference, set after the text with links both ways |
-| Table of contents *(since 3.2)* | At a `[TOC]` or `[[_TOC_]]` paragraph, or first with `--toc`; dot leaders, page numbers and links; `--toc-depth=N` |
+| Table of contents *(since 3.2)* | At a `[TOC]` or `[[_TOC_]]` paragraph, or first with `--toc`; dot leaders, page numbers and links; `--toc-depth=N`. *(since 5.1)* `--number-headings[=N]` numbers the headings 1, 1.1, 1.1.1 in the text, the table and the bookmarks (a title heading and `#links` unchanged) |
 | Horizontal rules | Yes |
 | Explicit page breaks | `\pagebreak`, `\newpage`, and `<!-- pagebreak -->`. *(since 5.1)* Also the HTML page breaks other tools are given: an element whose `style` forces one (`page-break-before`/`page-break-after: always`, `break-before`/`break-after: page`) or of class `page-break`, `pagebreak` or `new-page`; `--page-break-before=h1` (or `h2` … `h6`) starts a page before each heading of those levels |
 | Inline emphasis | Bold, italic, strikethrough, code spans, and backslash escapes |

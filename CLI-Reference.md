@@ -88,6 +88,10 @@ Output *(since 3.2)*:
 - `--toc` puts a table of contents first (after a title heading), with dot leaders, page
   numbers and links; a `[TOC]` or `[[_TOC_]]` paragraph places one without the flag.
   `--toc-depth=N` (1 to 6, default 3) sets how many heading levels it lists.
+- `--number-headings[=N]` *(since 5.1)* numbers the headings 1, 1.1, 1.1.1, N levels deep (1 to
+  6, default 3), in the text, the table of contents and the bookmarks. A document's title heading
+  (its only level-1 heading, first) stays unnumbered, a skipped level shows 0 (1.0.1), and
+  `#links` still go by the heading's own text. In a book the numbers run across the files.
 - `--no-highlight` draws every code block in one colour; by default fenced code in one of 29
   languages is coloured as on GitHub.
 - `--theme=FILE` applies a company look: font (`font`, and *since 4.5* `font-bold`,
