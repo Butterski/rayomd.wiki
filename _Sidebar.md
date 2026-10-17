@@ -8,6 +8,7 @@
   - [[Themes]]
   - [[Archival and Accessible PDFs]]
 - [[Native Markdown Support]]
+  - [[Markdown-to-PDF Market Needs 2026-10-17]]
 - [[C++ API]]
 - [[Reversible PDFs]]
 - [[Benchmarks]]
