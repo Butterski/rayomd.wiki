@@ -73,8 +73,20 @@ Pages:
 - `--page-size=SIZE` *(since 3.2)*: `a4` (the default), `a3`, `a5`, `letter` or `legal`, each
   also with `-landscape` (`a4-landscape`), or `WIDTHxHEIGHT` with a unit of `mm`, `cm`, `in`
   or `pt` (`210x297mm`, `6x9in`). Each side is kept between 2 and 200 inches.
+  *(Since 5.2)* `WIDTHxauto` (`210mmxauto`, `8.5inxauto`; no preset, no `-landscape`) makes one
+  long page for reading on screen: no page breaks but the ones asked for (`\pagebreak`, HTML page
+  breaks, `--page-break-before`), each page ending just below its text. Images, diagrams and
+  formulas are still fitted to a page of the width × √2, as are a theme's cover and a book's title
+  pages. A document longer than 200 inches (about 900 lines) goes on in a second long page. Page
+  numbers and a theme's footer sit at the foot of each page; PDF/A and PDF/UA stay valid. The
+  desktop app shows such pages in strips.
 - `--page-break-before=hN` *(since 5.1)* starts a new page before each heading of level 1 to N
   (`h1`: every `#` heading, as chapters), except where the page is still empty.
+- `--footnotes=page` *(since 5.2)* sets each footnote at the foot of the page of its first
+  reference, below a short rule, as a book does; a line that leaves no room for its notes moves to
+  the next page with them, a note referenced only from another note goes with that one, and a note
+  too tall for a page with its line stays after the text. On a long page (`WIDTHxauto`) the notes
+  follow the page's text. `--footnotes=end`, the default, sets them after the text, as GitHub does.
 
 Output *(since 3.2)*:
 
@@ -93,8 +105,21 @@ Output *(since 3.2)*:
   (its only level-1 heading, first) stays unnumbered, a skipped level shows 0 (1.0.1), and
   `#links` still go by the heading's own text. In a book the numbers run across the files.
 - `--dialect=obsidian` *(since 5.1)* reads Obsidian's Markdown: callouts with titles,
-  `==highlights==`, `%%comments%%`, `[[wiki links]]` and `![[embedded images]]`; see
-  [[Native Markdown Support]]. `--dialect=github`, the default, reads none of it.
+  `==highlights==`, `%%comments%%`, `[[wiki links]]` and `![[embedded images]]`, and *(since
+  5.2)* prints the notes embedded on a line of their own (`![[Note]]`); see [[Obsidian Notes]].
+  `--dialect=github`, the default, reads none of it. With the Obsidian dialect *(since 5.2)*:
+  - `--vault=DIR`: the folder embedded and linked notes must lie in and are found in by name
+    (default: the input's folder); the note's local images may then lie anywhere in it.
+  - `--embeds=link`: embedded notes stay links (`--embeds=content`, the default, prints them).
+  - `--hide-tags`: Obsidian's `#tags` are left out.
+- `--follow-links[=N]` *(since 5.2, with `--export`)* makes one PDF of the note and the notes it
+  links to, N links deep (1 to 6, default 1), at most 1,000 notes; a warning on stderr says how
+  many were left out (exit code 0). Not with `--embed-source` or `--stdin` (exit code 2).
+- `--backlinks` *(since 5.2)*: in a book (`--book`, `--follow-links`) each file ends with "Linked
+  from:" and links to the files that link to it.
+- `--black-text` *(since 5.2)* is for black-and-white printers: text, links, code and bars in
+  black, fills and diagrams in light greys (the luminance of their colours); images keep their
+  colours.
 - `--no-diagrams` *(since 5.1)* shows ` ```mermaid ` blocks as their source in a code block; by
   default flowcharts, sequence diagrams and pie charts are drawn.
 - `--no-highlight` draws every code block in one colour; by default fenced code in one of 29

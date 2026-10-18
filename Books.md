@@ -20,6 +20,11 @@ The input is one of:
 A file that is missing or listed twice fails with exit code 3; `--embed-source` is refused
 (exit code 2), as a book is not reversible.
 
+*(since 5.2)* `--export note.md out.pdf --follow-links[=N]` makes a book of a note and the notes
+it links to, N links deep (1 to 6, default 1), breadth first, each once, at most 1,000; linked
+notes that do not begin with a heading get their file name as title. `--backlinks` ends each file
+of any book with "Linked from:" and links to the files that link to it. See [[Obsidian Notes]].
+
 ## What the PDF holds
 
 - Each file begins on a new page and is a document of its own, as Pandoc's `--file-scope`

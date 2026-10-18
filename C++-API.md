@@ -60,6 +60,22 @@ Since 4.7, `fastImages` (default `false`) re-encodes those PNGs in a faster mode
 encoder, for image streams a few percent larger and the same pixels (`--fast-images`); its
 streams are cached under keys and files of their own.
 
+Since 5.2:
+
+| Field | Effect |
+|---|---|
+| `pageSize.autoHeight` | One long page per document for screens: `pageSize.width` sets the width, `height` is not read (`--page-size=WIDTHxauto`) |
+| `footnotes` | `FootnotePlacement::End` (default, after the text) or `FootnotePlacement::Page` (at the foot of the page of the first reference) |
+| `blackText` | Black text, links and code, light grey fills and diagrams, for black-and-white printers |
+| `hideTags` | Obsidian's dialect: `#tags` left out |
+| `vaultRoot` | Obsidian's dialect: the folder (UTF-8) embedded notes must lie in and are found in by name; empty: the document's folder |
+| `embedsAsLinks` | Obsidian's dialect: `![[Note]]` stays a link instead of printing the note |
+| `backlinks` | `BuildBookPdf`: each file ends with "Linked from:" and links to the files linking to it |
+
+Note embeds read files only for builds with a `sourcePath`. The engine's `src/core/book.h` also
+has `RayoMd::Book::ReadLinkedBook` (what `--follow-links` uses) for front ends that link the
+engine's sources (`rayomd::engine`).
+
 `pdfa` and `pdfua` need a TrueType or OpenType font: without one, `BuildPdf` fails with
 `BuildError::PdfaFontUnavailable`. A theme font that cannot be read (`fontPath`, or *since 4.5*
 `fontBoldPath`, `fontItalicPath`, `fontBoldItalicPath`) fails with
