@@ -10,7 +10,7 @@ rayomd --batch docs pdf-out --recursive --skip-unchanged --report=report.jsonl
 
 | Flag | Effect |
 |---|---|
-| `--workers=N` | 1 to 64 worker threads; automatic mode uses at most 6 |
+| `--workers=N` | 1 to 64 worker threads; automatic mode uses one per CPU the process may run on (its affinity: `taskset`, a container's CPU set), at most 6 |
 | `--recursive` *(since 3.2)* | Also converts subfolders, mirrored in the output folder |
 | `--skip-unchanged` *(since 3.2)* | Keeps a PDF that is newer than its Markdown file |
 | `--report=FILE` *(since 3.2)* | One JSON line per document; `-` writes to standard output |

@@ -132,7 +132,7 @@ Output *(since 3.2)*:
 Batches:
 
 - `--workers=N` sets the native folder/stdin-batch worker limit from 1 to 64 (automatic mode
-  uses at most 6).
+  uses one per CPU the process may run on, at most 6).
 - `--recursive`, `--skip-unchanged` and `--report=FILE` *(since 3.2)*; see
   [[Batch Conversion]].
 
