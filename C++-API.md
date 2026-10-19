@@ -89,4 +89,25 @@ engine's sources (`rayomd::engine`).
 or the file's from the book's list), the `depth` its bookmarks move down, and `part` for a
 part's title page. `sourcePath` and `embedSource` do not apply to books.
 
+## Incremental builds *(since 5.2.5)*
+
+`BuildSession::Build(markdown, options, pdfBytes)` returns what `BuildPdf` returns for the same
+arguments, byte for byte, with `options.sourceMap` filled the same way. Consecutive builds of an
+edited document lay out only the top-level blocks the edit changed or moved and take the others
+from the session's last build: in 700 copies of `tester.md`, a typed letter takes about 2.5 times
+fewer cycles than `BuildPdf`. An editor's preview is the use; export with `BuildPdf`.
+
+```cpp
+TinyPdf::BuildSession preview;   // one per open document, used by one thread
+TinyPdf::BuildResult result = preview.Build(markdownText, options, pdfBytes);
+preview.Clear();                 // when the document closes: frees what it keeps
+```
+
+- A session keeps about the page content of its last build (25 MB for 3,500 pages).
+- Any option change other than `cancel` and `sourceMap`, or another font, starts it afresh.
+- Documents with footnotes, PDF/UA and empty documents are laid out whole; image and diagram
+  blocks are laid out again on every build (their files may have changed).
+- A cancelled or failed build leaves the last successful one in place.
+- Only the engine library (`rayomd::engine`) has it; the command lines are built without it.
+
 The header in the source tag you build against is authoritative for that release.
