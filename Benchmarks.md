@@ -39,6 +39,9 @@ different rendering scope and their runtimes age independently.
 
 ## Cross-tool archive
 
+- [[Markdown-to-PDF Comparison 2026-10-20]] - RayoMD 5.2.5 against the same six tools in one
+  session (`tester.md` with and without its PNG, one and four cores), RayoMD 4.6.0 against 5.2.5,
+  and the README's release-by-release table (3.2.0 to 5.2.5).
 - [[Markdown-to-PDF Comparison 2026-10-13]] - RayoMD 4.3.1, glu, Qt 6's rich-text printing,
   Pandoc + Typst, Pandoc + WeasyPrint, `md-to-pdf` and Pandoc + XeLaTeX on `tester.md`, with
   and without its PNG, on one and four cores, with memory, install size and page renders.
