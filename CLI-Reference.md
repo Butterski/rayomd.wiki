@@ -140,7 +140,7 @@ Batches:
 
 ## Serve protocol (`--serve --json`)
 
-*(After 5.2.5.)* Protocol 1, for front ends that drive one warm process request by request (editor
+*(Since 5.3.)* Protocol 1, for front ends that drive one warm process request by request (editor
 plugins, agent tools, scripts). A running process exports each further document in about 0.16 ms
 (tester.md, 2026-10-20), against 1.3 ms for a fresh one.
 

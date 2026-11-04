@@ -33,7 +33,7 @@ the release files for that version.
   edition stays dynamically linked against glibc to keep the download small. glibc is
   LGPL-2.1: `NOTICE` names its source, and RayoMD's public source lets anyone relink the
   edition with a modified C library.
-- `-DRAYOMD_SERVE_JSON=OFF` *(after 5.2.5)* builds without `--serve --json`, the protocol of the
+- `-DRAYOMD_SERVE_JSON=OFF` *(since 5.3)* builds without `--serve --json`, the protocol of the
   MCP server and editor plugins: 12 KB smaller on Linux (1,272,472 instead of 1,284,832 bytes),
   11 KB on Windows, the same PDFs. `--serve --json` then fails with exit code 2, and `--doctor`
   prints `serve_json=disabled`. The release artifacts keep it. The MCP server itself is a separate
