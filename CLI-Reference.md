@@ -23,6 +23,7 @@ rayomd --stdin output.pdf native elegant normal
 rayomd --batch input-folder output-folder native modern normal --workers=4
 rayomd --stdin-batch output-folder native modern normal
 rayomd --serve output-folder native modern normal
+rayomd --serve --json native modern normal
 rayomd --bench input.md bench-output-folder 5000 modern normal
 ```
 
@@ -38,6 +39,7 @@ rayomd --bench input.md bench-output-folder 5000 modern normal
 | `--batch` | Convert every `.md` file in a folder; see [[Batch Conversion]] |
 | `--stdin-batch` | Read Markdown file paths from stdin |
 | `--serve` | Keep one process warm and read paths from stdin |
+| `--serve --json` | Keep one process warm for a front end: one JSON request a line, each with its own input, output and flags; see [Serve protocol](#serve-protocol---serve---json) |
 | `--bench` | Measure native PDF generation time and output size |
 
 Styles are `elegant`, `modern`, and `tech`. Margins are `compact`, `normal`,
@@ -135,6 +137,62 @@ Batches:
   uses one per CPU the process may run on, at most 6).
 - `--recursive`, `--skip-unchanged` and `--report=FILE` *(since 3.2)*; see
   [[Batch Conversion]].
+
+## Serve protocol (`--serve --json`)
+
+*(After 5.2.5.)* Protocol 1, for front ends that drive one warm process request by request (editor
+plugins, agent tools, scripts). A running process exports each further document in about 0.16 ms
+(tester.md, 2026-10-20), against 1.3 ms for a fresh one.
+
+```sh
+rayomd --serve --json [style] [margin] [export flags]
+```
+
+- The first line on standard output is `{"rayomd":"<VERSION>","protocol":1}`. Standard output then
+  carries answers only; warnings (characters without a glyph) go to standard error.
+- Standard input: one request a line, a JSON object in UTF-8 (a `\r` before the line break is
+  ignored). An empty line gets no answer; a line `quit` or `exit`, or the end of the input, ends the
+  session with exit code 0 (12 when standard output could not be written).
+- A request has these fields and no other:
+
+  | Field | Value |
+  |---|---|
+  | `id` | Optional string or integer, sent back as it came |
+  | `input` | Path of a Markdown file |
+  | `markdown` | The Markdown text instead of `input` (exactly one of the two) |
+  | `source_path` | With `markdown`: the file the text stands for; relative images resolve from it, as for `--export` of that file |
+  | `output` | Path of the PDF; `.pdf` is appended when it does not end in it |
+  | `args` | Optional array of strings: the export flags of the command line, style and margin included |
+
+  ```json
+  {"id":"7","input":"notes/a.md","output":"out/a.pdf","args":["--toc","--page-size=a5"]}
+  {"id":"8","markdown":"# Title\n…","source_path":"notes/b.md","output":"out/b.pdf"}
+  ```
+- Each request starts from the options of the serve command line, then reads its `args` with the
+  same parser as the command line, so every export flag works in both. The batch flags
+  (`--report`, `--workers`, `--recursive`, `--skip-unchanged`) and `--follow-links` are refused, in a
+  request and on the serve command line (exit code 2). Books stay a one-shot `rayomd --book`.
+- One answer a request, in order: the `--report` record with the request's `id` first.
+
+  ```json
+  {"id":"7","input":"notes/a.md","output":"out/a.pdf","status":"ok","code":0,"pages":3,"bytes":41234,"ms":0.412,"missing_characters":0,"failed_images":0}
+  ```
+
+  `input` is the `input` path, or `source_path` (maybe empty) for `markdown`; `output` the path
+  written. A failed request has `"status":"error"`, the exit `code` the command line would give
+  (2 for a malformed request or a bad flag, 3 for an unreadable input, 10 and up for an export
+  error, 12 for an unwritable output) and `error`; the session goes on. The id is sent back when
+  it was read before the error.
+- A request line holds at most 32 MiB (33,554,432 bytes); a longer one is answered with an error,
+  without an id, and skipped without being held whole. Send larger documents by `input`.
+- The reader takes exactly this shape (one object of strings, integers and one array of strings;
+  `\u` escapes with surrogate pairs; valid UTF-8) and refuses anything else, including unknown
+  fields, duplicate fields, `null` and NUL characters in paths and flags.
+- The client that started the process is trusted with its flags (`--allow-url-images`,
+  `--allow-unsafe-local-images`, `--theme`): a front end that serves untrusted callers enforces
+  its own policy.
+- The PDFs are byte for byte those of `rayomd --export` with the same flags. `--serve` without
+  `--json` keeps its replies.
 
 ## Exit codes
 
