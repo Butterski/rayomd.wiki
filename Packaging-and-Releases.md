@@ -33,6 +33,11 @@ the release files for that version.
   edition stays dynamically linked against glibc to keep the download small. glibc is
   LGPL-2.1: `NOTICE` names its source, and RayoMD's public source lets anyone relink the
   edition with a modified C library.
+- `-DRAYOMD_SERVE_JSON=OFF` *(after 5.2.5)* builds without `--serve --json`, the protocol of the
+  MCP server and editor plugins: 12 KB smaller on Linux (1,272,472 instead of 1,284,832 bytes),
+  11 KB on Windows, the same PDFs. `--serve --json` then fails with exit code 2, and `--doctor`
+  prints `serve_json=disabled`. The release artifacts keep it. The MCP server itself is a separate
+  package (`rayomd-mcp`) and never part of the binary.
 - Built with GCC 13 or newer, the static edition skips libgcc's registration of `.eh_frame` at
   startup (it sorts every FDE then, about 0.4 M instructions a process): it links with
   `--eh-frame-hdr` and wraps the two calls into no-ops, so exceptions unwind through
