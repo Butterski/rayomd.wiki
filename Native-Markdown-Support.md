@@ -24,7 +24,7 @@ are new in 3.2.0.
 | HTML | Comments are hidden, `<br>` breaks the line, character references (`&copy;`, `&#169;`, `&#xA9;`) show their character. *(since 4.6)* Inline tags and HTML blocks as GitHub shows them, see below |
 | Unicode | Embedded subset of a system font when needed: TrueType or *(since 4.5)* OpenType with CFF outlines (`.ttf`, `.otf`, `.ttc`; Noto Sans CJK is found where Arch, Debian/Ubuntu and Fedora install it), or one named by `RAYOMD_FONT` / `RAYOMD_FALLBACK_FONT`; Latin text stays on the PDF standard fonts. Without any usable font the text is drawn in the standard fonts and the CLI warns about the characters they lack |
 | Document metadata | The YAML front matter's `title:` (else the first heading), *(since 3.2)* `author:`, `subject:` (else `description:`), `keywords:` and `lang:` become the PDF's metadata; the front matter itself is not shown |
-| Page numbers | Opt-in: "N / M" at the foot of every page (`--page-numbers`, `PdfOptions::pageNumbers`) |
+| Page numbers | Opt-in: "N" at the foot of every page (`--page-numbers`, `PdfOptions::pageNumbers`; "N / M" up to 5.3, now with a theme's `footer-center = {page} / {pages}`) |
 | Page sizes *(since 3.2)* | A4 by default; A3, A5, Letter, Legal, landscape, or any size (`--page-size`); *(since 5.2)* one long page per document for screens (`--page-size=210mmxauto`) |
 | Books *(since 3.2)* | One PDF of several files; see [[Books]] |
 | Themes *(since 3.2)* | Font, colours, header, footer, logo and cover; see [[Themes]] |

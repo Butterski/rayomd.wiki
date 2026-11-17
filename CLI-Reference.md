@@ -73,7 +73,8 @@ Resources:
 
 Pages:
 
-- `--page-numbers` writes "N / M" at the foot of every page (since 3.1).
+- `--page-numbers` writes "N" at the foot of every page (since 3.1; "N / M" up to 5.3). A
+  `--theme` with `footer-center = {page} / {pages}` gives "N / M".
 - `--page-size=SIZE` *(since 3.2)*: `a4` (the default), `a3`, `a5`, `letter` or `legal`, each
   also with `-landscape` (`a4-landscape`), or `WIDTHxHEIGHT` with a unit of `mm`, `cm`, `in`
   or `pt` (`210x297mm`, `6x9in`). Each side is kept between 2 and 200 inches.

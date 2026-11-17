@@ -15,7 +15,7 @@ options.margin = TinyPdf::PdfMargin::Normal();
 options.sourcePath = "input.md";
 options.enableUrlImages = false;
 options.embedSource = false;  // opt in only for exact source recovery
-options.pageNumbers = false;  // "N / M" at the foot of every page (since 3.1)
+options.pageNumbers = false;  // "N" at the foot of every page (since 3.1; "N / M" up to 5.3)
 
 TinyPdf::BuildResult result = TinyPdf::BuildPdf(markdownText, options, pdfBytes);
 if (!result) {

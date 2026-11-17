@@ -38,7 +38,8 @@ rayomd --export report.md report.pdf modern --theme=acme.theme --page-numbers
 Header and footer text can hold `{title}`, `{author}`, `{subject}`, `{date}` (from the YAML
 front matter; the title falls back to the first heading), `{page}` and `{pages}`. A field that
 is just `{logo}` shows the logo. With `--page-numbers` and no `footer-center`, the footer centre
-shows `{page} / {pages}`. With a cover, `{page}` and `{pages}` count the pages after it.
+shows `{page}` (`{page} / {pages}` up to 5.3; set `footer-center = {page} / {pages}` for that).
+With a cover, `{page}` and `{pages}` count the pages after it.
 
 Paths are relative to the theme file. Lines starting with `#` or `;` are comments, and values
 may be quoted. An unknown key, a malformed colour, an unreadable theme file, or `font-bold`,
