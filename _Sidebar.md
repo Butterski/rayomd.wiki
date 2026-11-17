@@ -12,6 +12,7 @@
   - [[Diagrams]]
   - [[Markdown-to-PDF Market Needs 2026-10-17]]
   - [[Markdown-to-PDF Requests Obsidian and Tools 2026-10-17]]
+  - [[CLI Quality Review 2026-11-17]]
 - [[C++ API]]
 - [[Reversible PDFs]]
 - [[Benchmarks]]
