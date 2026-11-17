@@ -45,7 +45,7 @@ rayomd --bench input.md bench-output-folder 5000 modern normal
 | `--bench` | Measure native PDF generation time and output size |
 
 Styles are `elegant`, `modern`, and `tech`. Margins are `compact`, `normal`,
-`wide`, `margin=0.75in`, or `margin=54pt`.
+`wide`, `margin=0.75in`, `margin=54pt`, or `margin=1.5cm` (cm and mm after 5.3).
 
 The word `native` before the style is still accepted and changes nothing: RayoMD has one
 engine. Pandoc mode was removed in 4.4.0; `pandoc` in that place now fails with exit
