@@ -1,9 +1,10 @@
 # CLI Reference
 
-Only input and output paths are required for a normal export:
+Only the input path is required for a normal export:
 
 ```sh
 rayomd --export input.md output.pdf
+rayomd --export input.md            # input.pdf beside it (after 5.3)
 ```
 
 Windows uses `rayomd.exe`; Linux and WSL commonly use `./rayomd`. Options marked
@@ -35,10 +36,10 @@ rayomd --bench input.md bench-output-folder 5000 modern normal
 | `--doctor` | Diagnose capabilities, fonts, temporary output, and a smoke export |
 | `--inspect-source` | Validate and describe an embedded RayoMD source profile |
 | `--recover-source` | Recover byte-exact Markdown from a validated reversible PDF |
-| `--export` | Convert one Markdown file |
+| `--export` | Convert one Markdown file; the output may be left out *(after 5.3)* |
 | `--book` | One PDF of several Markdown files *(since 3.2)*; see [[Books]] |
 | `--stdin` | Read Markdown from stdin and create one PDF |
-| `--batch` | Convert every `.md` file in a folder; see [[Batch Conversion]] |
+| `--batch` | Convert every `.md` file in a folder (and `.markdown`, in any letter case, after 5.3); see [[Batch Conversion]] |
 | `--stdin-batch` | Read Markdown file paths from stdin |
 | `--serve` | Keep one process warm and read paths from stdin |
 | `--serve --json` | Keep one process warm for a front end: one JSON request a line, each with its own input, output and flags; see [Serve protocol](#serve-protocol---serve---json) |
@@ -50,6 +51,43 @@ Styles are `elegant`, `modern`, and `tech`. Margins are `compact`, `normal`,
 The word `native` before the style is still accepted and changes nothing: RayoMD has one
 engine. Pandoc mode was removed in 4.4.0; `pandoc` in that place now fails with exit
 code `2`.
+
+## Paths, arguments and messages *(after 5.3)*
+
+Where `--export` writes:
+
+- No output, or an option, a style or a margin in its place: the input's name with `.pdf`, beside
+  the input (`--export notes.md --toc` writes `notes.pdf`; up to 5.3 it wrote `--toc.pdf`).
+- A folder (a name ending in a separator, or a folder that exists): the input's name with `.pdf`
+  in it (`--export notes.md pdfs/`).
+- `-`: the PDF on standard output, for `--export` and `--stdin` (`cat a.md | rayomd --stdin - | lp`);
+  refused with exit code 2 while standard output is a terminal.
+- Any other name: as given, `.pdf` added unless it ends in `.pdf` in any letter case.
+- An output that would be the input itself is refused with exit code 2; so is a folder as
+  `--stdin`'s output. A Markdown input whose bytes are a PDF's is refused with exit code 3.
+
+Arguments:
+
+- `--help` and `-h` anywhere print the help, `--version` the version (`-v` only first).
+- Options before the command are moved after it: `rayomd --toc --export a.md` is
+  `rayomd --export a.md --toc`.
+- The options that take a value take it after `=` or as the next argument (`--page-size a5`,
+  `--theme corp.theme`); a digit after `--number-headings` or `--follow-links` is their level.
+- An argument that is no option is answered with the nearest the help shows ("Did you mean
+  --page-numbers?"), the form of an option missing its value, or where an option or a file goes.
+- `--bench` refuses an iteration count that is no number from 1.
+
+Messages go to standard error on both command lines (`rayomd.exe` wrote its errors on standard
+output up to 5.3); standard output keeps what was asked for (`--serve`'s replies, `--doctor`,
+`--inspect-source`, a PDF to `-`). A file that cannot be read or written is named with the reason
+(`(No such file or directory)`, `(a folder, not a file)`, `(its folder does not exist)`). Warnings,
+the PDF written: characters no font has (naming a `RAYOMD_FONT` or `RAYOMD_FALLBACK_FONT` that
+cannot be read), images that could not be shown (with the flags that would admit them), empty
+standard input, a batch folder without Markdown files. `--stdin`, `--stdin-batch` and `--serve`
+say so when they read a terminal.
+
+Environment: `RAYOMD_FONT` names the font for text the standard PDF fonts cannot show and for
+`--pdfa` and `--pdfua`; `RAYOMD_FALLBACK_FONT` a font for the characters that one lacks.
 
 ## Flags
 
@@ -202,16 +240,17 @@ rayomd --serve --json [style] [margin] [export flags]
 | Code | Meaning |
 |---:|---|
 | `0` | Success |
-| `2` | Missing or invalid arguments |
-| `3` | Input file or stdin could not be read; with `--book`, a file the book lists is missing or listed twice |
+| `1` | `--doctor`: a check failed (`status=failed`) |
+| `2` | Missing or invalid arguments; *(after 5.3)* an output that would replace the input, or `-` while standard output is a terminal |
+| `3` | Input file or stdin could not be read; *(after 5.3)* a Markdown input that is a PDF; with `--book`, a file the book lists is missing or listed twice |
 | `11` | No longer returned since 3.1: without a usable system font, the document is drawn in the PDF standard fonts and a warning counts the characters they lack |
-| `12` | Native exporter could not write the PDF (or a batch report) |
+| `12` | Native exporter could not write the PDF (or a batch report); *(after 5.3)* a batch's second input of one PDF (`a.md`, `a.markdown`) |
 | `14` | Embedded source exceeds 10 MiB |
 | `15` | Embedded source is not valid UTF-8 |
 | `16` | Reversible PDF would exceed the 256 MiB recovery limit |
 | `17` | The theme's fonts cannot be read or are no TrueType or OpenType fonts; the message lists every font path of the theme *(since 3.2)* |
 | `18` | `--pdfa` or `--pdfua` without a TrueType or OpenType font to embed (set `RAYOMD_FONT`) *(since 3.2)* |
-| `20` | Until 4.3.1: Pandoc export failed or was unsupported, and the Windows build's `--serve` ended with it after `quit` when a document had failed (since then it ends with the last error's code, as on Linux) |
+| `20` | Until 4.3.1: Pandoc export failed or was unsupported, and the Windows build's `--serve` ended with it after `quit` when a document had failed (*after 5.3* it ends with the last failed document's code, as on Linux; until then with 10 and the last build error) |
 | `30` | PDF has no reversible RayoMD profile |
 | `31` | Reversible profile version is unsupported |
 | `32` | PDF/profile is corrupt, invalid UTF-8, or fails validation |

@@ -1,7 +1,9 @@
 # Batch Conversion
 
-`--batch` converts every `.md` file of a folder on several threads; `--stdin-batch` and
-`--serve` read Markdown paths from standard input.
+`--batch` converts every `.md` file of a folder on several threads (*after 5.3* also `.markdown`,
+in any letter case such as `README.MD`; two that would write one PDF fail the second with exit
+code 12, and a folder without any says so on standard error); `--stdin-batch` and `--serve` read
+Markdown paths from standard input.
 
 ```sh
 rayomd --batch docs pdf-out modern normal --workers=8
