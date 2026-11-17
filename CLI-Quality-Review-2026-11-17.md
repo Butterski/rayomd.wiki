@@ -64,6 +64,25 @@ that stay in `src/cli`, `src/win32` and the help text rank higher.
 | 15 | No man page | "Consider providing man pages" ([clig, Documentation](https://clig.dev/#documentation)) | The Arch package installs the binary, LICENSE, NOTICE and README only (`packaging/arch/rayomd/PKGBUILD:30-35`) | `help2man` at package time, from `--help` and `--version` | 3 | Packaging only; zero binary bytes |
 | 16 | `--` refused; `--bench` count unchecked | POSIX [Guideline 10](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html) (`--` ends options) | `--export a.md out.pdf --` → `unrecognized export option '--'`; `--bench a.md bout abc` runs 1 iteration, exit 0 (observed) | Accept a trailing `--`; refuse a non-number count | 6 | None; low value |
 
+## What was done
+
+Seven pull requests the same day, each on both command lines, each checked by a test of its own in
+`tests/verify_cli.py` (Linux, Windows in CI and under Wine for the MinGW build), PDFs unchanged:
+
+| # | Item | Pull request |
+|---:|---|---|
+| 4 | Windows: errors on stderr, a message for every failure, the glyph warning | [#48](https://github.com/Butterski/rayomd/pull/48) |
+| 3, 11 | The OS reason in file errors; a PDF given as the Markdown refused (exit 3) | [#49](https://github.com/Butterski/rayomd/pull/49) |
+| 2, 7, 10, 12 | The output beside the input when not named, an option never taken for it, a folder, `-` for standard output (never a terminal), `.PDF` kept; an output that would be the input refused (exit 2) | [#50](https://github.com/Butterski/rayomd/pull/50) |
+| 1, 8, 16 | `--help`, `-h`, `--version` anywhere; options before the command; `--name VALUE`; the nearest flag for a typo; `--bench`'s count checked | [#51](https://github.com/Butterski/rayomd/pull/51) |
+| 5, 9, 13 | Warnings: images not shown, an unreadable `RAYOMD_FONT`, empty standard input; a note at a terminal | [#52](https://github.com/Butterski/rayomd/pull/52) |
+| 6 | The help names the font variables, the exit status and the project page | [#53](https://github.com/Butterski/rayomd/pull/53) |
+| 14 | Batch: `.markdown` and any letter case, two inputs of one PDF refused, an empty folder said | [#54](https://github.com/Butterski/rayomd/pull/54) |
+
+Not done: item 15, the man page, a change to the Arch packages that only the release's `arch` job
+exercises; and item 16's `--`, since operands already take names that start with `-` and the
+options come after them.
+
 ## 1. `--help` and `-h` anywhere
 
 **Convention.** GNU §4.8.2: "Other options and arguments should be ignored once this is seen, and the
