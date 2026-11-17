@@ -12,6 +12,7 @@ Windows uses `rayomd.exe`; Linux and WSL commonly use `./rayomd`. Options marked
 ## Commands
 
 ```text
+rayomd --help
 rayomd --version
 rayomd --doctor
 rayomd --export input.md output.pdf native elegant normal
@@ -29,6 +30,7 @@ rayomd --bench input.md bench-output-folder 5000 modern normal
 
 | Mode | Use case |
 |---|---|
+| `--help`, `-h` | Print every command and option by topic on standard output *(after 5.3.0)*; without arguments the help goes to standard error with exit code `2`, and an argument error ends with a line pointing to `--help` |
 | `--version` | Print the compiled project version |
 | `--doctor` | Diagnose capabilities, fonts, temporary output, and a smoke export |
 | `--inspect-source` | Validate and describe an embedded RayoMD source profile |
