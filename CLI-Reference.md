@@ -164,7 +164,8 @@ Output *(since 3.2)*:
   black, fills and diagrams in light greys (the luminance of their colours); images keep their
   colours.
 - `--no-diagrams` *(since 5.1)* shows ` ```mermaid ` blocks as their source in a code block; by
-  default flowcharts, sequence diagrams and pie charts are drawn.
+  default the fifteen types of [[Diagrams]] are drawn (flowcharts, sequence diagrams and pie
+  charts before 5.4).
 - `--no-highlight` draws every code block in one colour; by default fenced code in one of 29
   languages is coloured as on GitHub.
 - `--theme=FILE` applies a company look: font (`font`, and *since 4.5* `font-bold`,
