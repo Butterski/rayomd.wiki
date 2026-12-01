@@ -22,11 +22,13 @@ flowchart LR
 | Sequence diagrams | participants and actors with aliases; the eight arrow types; messages to oneself; activations (`activate`, `+`/`-`); notes left of, right of and over; `loop`, `alt`/`else`, `opt`, `par`/`and`, `critical`/`option`, `break` and `rect` frames; `autonumber`; `title` |
 | Pie charts | slices with labels and values, `showData`, `title` |
 | State diagrams (`stateDiagram-v2`, `stateDiagram`) *(since 5.4)* | states with their descriptions; transitions with labels; `[*]` start and end; composite states (nested, with `direction`); `<<choice>>`, `<<fork>>` and `<<join>>`; notes left of and right of a state; `classDef`, `class` and `:::` |
-| Class diagrams (`classDiagram`) *(since 5.4)* | classes with attributes and methods (static ones underlined, abstract ones marked), generics (`~T~`), labels and `<<annotations>>`; inheritance, composition, aggregation, association, dependency, realization and links, with cardinalities and labels; namespaces; notes; `direction`; `style`, `classDef`, `cssClass` and `:::` |
+| Class diagrams (`classDiagram`) *(since 5.4)* | classes with attributes and methods (static ones underlined, abstract ones marked), generics (`~T~`), labels and `<<annotations>>`, the class name in bold; inheritance, composition, aggregation, association, dependency, realization and links, with cardinalities and labels; namespaces; notes; `direction`; `style`, `classDef`, `cssClass` and `:::` |
 | ER diagrams (`erDiagram`) *(since 5.4)* | entities with labels and attributes (type, name, `PK`/`FK`/`UK` keys, comment); identifying and non-identifying relationships with crow's-foot cardinalities at both ends; `direction`; `style`, `classDef`, `class` and `:::` |
 | XY charts (`xychart-beta`, `xychart`) *(since 5.4)* | bar and line series, named ones in a legend; categories or a number range on the x-axis, numbered values without one; a y-axis range; axis titles; `horizontal`; `title` |
 | Gantt charts (`gantt`) *(since 5.4)* | tasks in sections from dates, durations, the previous task or `after` other tasks; `done`, `active`, `crit` and milestones; `dateFormat`, `axisFormat`, `tickInterval`, `weekday`; `excludes` (weekends, day names, dates) and `inclusiveEndDates`; `title` |
 | Timelines (`timeline`) *(since 5.4)* | periods with their events, sections, `title` |
+| Quadrant charts (`quadrantChart`) *(since 5.4)* | the four quadrants' texts; x-axis and y-axis texts (the y-axis's turned); points from 0 to 1 with their own `radius`, `color`, `stroke-color` and `stroke-width`, or a `classDef` class's; `title` |
+| User journeys (`journey`) *(since 5.4)* | tasks with a score of 1 to 5, drawn as a face as high as the score, and the actors in them (a dot each, a legend); sections; `title` |
 | Mind maps (`mindmap`) *(since 5.4)* | the tree by indentation; plain, square, rounded, circle, bang, cloud and hexagon nodes; long text wrapped |
 | Git graphs (`gitGraph`) *(since 5.4)* | commits with ids, tags and the `NORMAL`, `REVERSE` and `HIGHLIGHT` types; branches (with `order:`), checkouts, merges and cherry-picks; `LR`, `TB` and `BT` |
 
@@ -34,8 +36,8 @@ flowchart LR
 
 ## What shows as code
 
-Other diagram types (`quadrantChart`, `journey`, `sankey-beta`, C4 diagrams, `requirementDiagram`,
-`block-beta`, `packet-beta`, `kanban`, `architecture-beta`, …), the newer syntax (`@{ shape: … }`,
+Other diagram types (`sankey-beta`, C4 diagrams, `requirementDiagram`, `block-beta`,
+`packet-beta`, `kanban`, `architecture-beta`, `radar-beta`, …), the newer syntax (`@{ shape: … }`,
 `create`, `box`), forms a type's subset leaves out, malformed diagrams and diagrams past the
 limits (128 KiB of source, 1,000 nodes, 2,000 edges, 64 participants, 64 slices, among others)
 show their source as a code block, exactly as before 5.1. `--no-diagrams` (`PdfOptions::diagrams =
