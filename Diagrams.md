@@ -21,23 +21,39 @@ flowchart LR
 | Flowcharts (`flowchart`, `graph`) | `TB`/`TD`/`BT`/`LR`/`RL`; the 12 classic shapes; every link type (`-->`, `---`, `-.->`, `==>`, `--x`, `--o`, `<-->`, `~~~`, longer links); labels `-- text -->` and `-->\|text\|`; chains and `&`; quoted labels and `<br>`; `subgraph … end` (nested, with `direction`); `classDef`, `class`, `:::` and `style` for fill, stroke, stroke width, text colour and dashes; `%%` comments |
 | Sequence diagrams | participants and actors with aliases; the eight arrow types; messages to oneself; activations (`activate`, `+`/`-`); notes left of, right of and over; `loop`, `alt`/`else`, `opt`, `par`/`and`, `critical`/`option`, `break` and `rect` frames; `autonumber`; `title` |
 | Pie charts | slices with labels and values, `showData`, `title` |
+| State diagrams (`stateDiagram-v2`, `stateDiagram`) *(since 5.4)* | states with their descriptions; transitions with labels; `[*]` start and end; composite states (nested, with `direction`); `<<choice>>`, `<<fork>>` and `<<join>>`; notes left of and right of a state; `classDef`, `class` and `:::` |
+| Class diagrams (`classDiagram`) *(since 5.4)* | classes with attributes and methods (static ones underlined, abstract ones marked), generics (`~T~`), labels and `<<annotations>>`; inheritance, composition, aggregation, association, dependency, realization and links, with cardinalities and labels; namespaces; notes; `direction`; `style`, `classDef`, `cssClass` and `:::` |
+| ER diagrams (`erDiagram`) *(since 5.4)* | entities with labels and attributes (type, name, `PK`/`FK`/`UK` keys, comment); identifying and non-identifying relationships with crow's-foot cardinalities at both ends; `direction`; `style`, `classDef`, `class` and `:::` |
+| XY charts (`xychart-beta`, `xychart`) *(since 5.4)* | bar and line series, named ones in a legend; categories or a number range on the x-axis, numbered values without one; a y-axis range; axis titles; `horizontal`; `title` |
+| Gantt charts (`gantt`) *(since 5.4)* | tasks in sections from dates, durations, the previous task or `after` other tasks; `done`, `active`, `crit` and milestones; `dateFormat`, `axisFormat`, `tickInterval`, `weekday`; `excludes` (weekends, day names, dates) and `inclusiveEndDates`; `title` |
+| Timelines (`timeline`) *(since 5.4)* | periods with their events, sections, `title` |
+| Mind maps (`mindmap`) *(since 5.4)* | the tree by indentation; plain, square, rounded, circle, bang, cloud and hexagon nodes; long text wrapped |
+| Git graphs (`gitGraph`) *(since 5.4)* | commits with ids, tags and the `NORMAL`, `REVERSE` and `HIGHLIGHT` types; branches (with `order:`), checkouts, merges and cherry-picks; `LR`, `TB` and `BT` |
 
 `linkStyle`, `click`, `accTitle`, `accDescr` and front matter are read and draw nothing.
 
 ## What shows as code
 
-Other diagram types (class, state, entity-relationship, Gantt, `xychart-beta`, mindmaps, …), the
-newer syntax (`@{ shape: … }`, `create`, `box`), malformed diagrams and diagrams past the limits
-(128 KiB of source, 1,000 nodes, 2,000 edges, 64 participants, 64 slices, among others) show
-their source as a code block, exactly as before 5.1. `--no-diagrams` (`PdfOptions::diagrams =
+Other diagram types (`quadrantChart`, `journey`, `sankey-beta`, C4 diagrams, `requirementDiagram`,
+`block-beta`, `packet-beta`, `kanban`, `architecture-beta`, …), the newer syntax (`@{ shape: … }`,
+`create`, `box`), forms a type's subset leaves out, malformed diagrams and diagrams past the
+limits (128 KiB of source, 1,000 nodes, 2,000 edges, 64 participants, 64 slices, among others)
+show their source as a code block, exactly as before 5.1. `--no-diagrams` (`PdfOptions::diagrams =
 false`; *Mermaid diagrams* in the desktop app's options) shows every block that way.
 
 ## Look
 
 Colours follow Mermaid's default theme; a [[Themes|theme]]'s `accent-color` colours the node
-borders and the first pie slice. The layout is RayoMD's own (a layered layout for flowcharts,
-lanes and rows for sequence diagrams), close to Mermaid's but not identical: long edges in dense
-graphs can pass near nodes, and an edge leaving a subgraph can cross its title.
+borders and the first pie slice, and *(since 5.4)* its Rayo palette (the `--rayo-*` keys, see
+[[Themes]]) colours every type: text, lines, nodes, groups, notes and the series of pies, charts,
+sections, branches and mind map branches. With `--black-text` diagrams are drawn in a grey
+palette whose series are eight distinct greys, so neighbouring slices and bars stay apart.
+
+The layout is RayoMD's own (a layered layout for flowcharts, state, class and ER diagrams, lanes
+and rows for sequence diagrams, time axes for gantt charts, a tidy tree for mind maps), close to
+Mermaid's but not identical: long edges in dense graphs can pass near nodes, an edge leaving a
+subgraph can cross its title, and edges into a namespace or a composite state can bend at its
+border.
 
 The complete contract, with every limit, is
 [`docs/development/native_mermaid.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_mermaid.md).

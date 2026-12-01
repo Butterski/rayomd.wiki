@@ -34,12 +34,29 @@ rayomd --export report.md report.pdf modern --theme=acme.theme --page-numbers
 | `header-left`, `header-center`, `header-right`, `footer-left`, `footer-center`, `footer-right` | Text in the top and bottom margin of every page, cut short with an ellipsis when it does not fit |
 | `logo` | A PNG, JPEG or SVG image, for `{logo}` and the cover |
 | `cover` | `yes` or `no`: a first page with the logo, title, subject, author and date |
+| `--rayo-fg` *(since 5.4)* | Body text, list bullets and table cells; diagram labels |
+| `--rayo-muted` *(since 5.4)* | The header and footer, the cover's subject and date, the contents' dots; secondary diagram text (axis ticks, dates, commit ids) |
+| `--rayo-surface` *(since 5.4)* | Code blocks, inline code and table headers; diagram nodes and participants |
+| `--rayo-border` *(since 5.4)* | Table borders; the borders of diagram nodes and groups |
+| `--rayo-line` *(since 5.4)* | Diagram edges, arrows, lifelines and slice borders |
+| `--rayo-surface-alt` *(since 5.4)* | Diagram groups (subgraphs, namespaces, composite states), edge label backgrounds, activations |
+| `--rayo-note` *(since 5.4)* | Diagram notes |
+| `--rayo-accent` *(since 5.4)* | Autonumber marks; the series colours left unset are derived from it |
+| `--rayo-critical` *(since 5.4)* | Critical gantt tasks |
+| `--rayo-series-1` … `--rayo-series-8` *(since 5.4)* | Pie slices, XY chart series, gantt sections, timeline sections and periods, git branches, mind map branches; from the ninth series on, lighter tints of them |
 
 Header and footer text can hold `{title}`, `{author}`, `{subject}`, `{date}` (from the YAML
 front matter; the title falls back to the first heading), `{page}` and `{pages}`. A field that
 is just `{logo}` shows the logo. With `--page-numbers` and no `footer-center`, the footer centre
 shows `{page}` (`{page} / {pages}` up to 5.3; set `footer-center = {page} / {pages}` for that).
 With a cover, `{page}` and `{pages}` count the pages after it.
+
+The `--rayo-*` keys are the Rayo palette, whose names other Rayo tools share; each takes a colour
+like the other colour keys. A key left out keeps today's colour, and a theme without any writes
+the same PDF bytes as before 5.4. Quotes, alerts and highlighted code keep their colours, and with
+`--black-text` diagrams take the grey print palette whatever the theme sets. The palette was
+inspired by Obsidian's [Pele](https://github.com/obsidianmd/pele), which themes Mermaid diagrams
+with CSS variables; no code is shared.
 
 Paths are relative to the theme file. Lines starting with `#` or `;` are comments, and values
 may be quoted. An unknown key, a malformed colour, an unreadable theme file, or `font-bold`,
