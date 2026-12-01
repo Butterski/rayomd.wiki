@@ -29,6 +29,8 @@ flowchart LR
 | Timelines (`timeline`) *(since 5.4)* | periods with their events, sections, `title` |
 | Quadrant charts (`quadrantChart`) *(since 5.4)* | the four quadrants' texts; x-axis and y-axis texts (the y-axis's turned); points from 0 to 1 with their own `radius`, `color`, `stroke-color` and `stroke-width`, or a `classDef` class's; `title` |
 | User journeys (`journey`) *(since 5.4)* | tasks with a score of 1 to 5, drawn as a face as high as the score, and the actors in them (a dot each, a legend); sections; `title` |
+| Kanban boards (`kanban`) *(since 5.4)* | columns and their cards by indentation; a card's `ticket`, `assigned` and `priority` (`Very High`, `High`, `Low`, `Very Low`, a bar on its edge) and `label` in `@{ … }` |
+| Packet diagrams (`packet-beta`, `packet`) *(since 5.4)* | fields of bit ranges (`0-15`), single bits and bit counts (`+8`), 32 bits a row with the bit numbers over each field; `title` |
 | Mind maps (`mindmap`) *(since 5.4)* | the tree by indentation; plain, square, rounded, circle, bang, cloud and hexagon nodes; long text wrapped |
 | Git graphs (`gitGraph`) *(since 5.4)* | commits with ids, tags and the `NORMAL`, `REVERSE` and `HIGHLIGHT` types; branches (with `order:`), checkouts, merges and cherry-picks; `LR`, `TB` and `BT` |
 
@@ -37,11 +39,11 @@ flowchart LR
 ## What shows as code
 
 Other diagram types (`sankey-beta`, C4 diagrams, `requirementDiagram`, `block-beta`,
-`packet-beta`, `kanban`, `architecture-beta`, `radar-beta`, …), the newer syntax (`@{ shape: … }`,
-`create`, `box`), forms a type's subset leaves out, malformed diagrams and diagrams past the
-limits (128 KiB of source, 1,000 nodes, 2,000 edges, 64 participants, 64 slices, among others)
-show their source as a code block, exactly as before 5.1. `--no-diagrams` (`PdfOptions::diagrams =
-false`; *Mermaid diagrams* in the desktop app's options) shows every block that way.
+`architecture-beta`, `radar-beta`, …), the newer syntax (`@{ shape: … }`, `create`, `box`), forms
+a type's subset leaves out, malformed diagrams and diagrams past the limits (128 KiB of source,
+1,000 nodes, 2,000 edges, 64 participants, 64 slices, among others) show their source as a code
+block, exactly as before 5.1. `--no-diagrams` (`PdfOptions::diagrams = false`; *Mermaid diagrams*
+in the desktop app's options) shows every block that way.
 
 ## Look
 
