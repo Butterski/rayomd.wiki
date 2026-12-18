@@ -39,6 +39,10 @@ different rendering scope and their runtimes age independently.
 
 ## Cross-tool archive
 
+- [[Markdown-to-EPUB and PDF Comparison 2026-12-18]] - RayoMD with EPUB output (`master` after
+  5.3.0) against Pandoc, Calibre and mdBook + mdbook-epub as EPUB (`tester.md` with and without
+  its PNG and a book of 32 files: time, memory, size, EPUBCheck), and against the PDF tools of
+  2026-10-20 at their current versions, on one and four cores.
 - [[Markdown-to-PDF Comparison 2026-10-20]] - RayoMD 5.2.5 against the same six tools in one
   session (`tester.md` with and without its PNG, one and four cores), RayoMD 4.6.0 against 5.2.5,
   and the README's release-by-release table (3.2.0 to 5.2.5).
