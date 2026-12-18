@@ -18,6 +18,7 @@ rayomd --version
 rayomd --doctor
 rayomd --export input.md output.pdf native elegant normal
 rayomd --export input.md output.epub --toc
+rayomd --export input.md output.docx --toc
 rayomd --export input.md reversible.pdf native elegant normal --embed-source
 rayomd --book docs/SUMMARY.md manual.pdf --toc
 rayomd --inspect-source reversible.pdf
@@ -25,6 +26,7 @@ rayomd --recover-source reversible.pdf recovered.md
 rayomd --stdin output.pdf native elegant normal
 rayomd --batch input-folder output-folder native modern normal --workers=4
 rayomd --batch input-folder output-folder --format=epub
+rayomd --batch input-folder output-folder --format=docx
 rayomd --stdin-batch output-folder native modern normal
 rayomd --serve output-folder native modern normal
 rayomd --serve --json native modern normal
@@ -95,16 +97,28 @@ Environment: `RAYOMD_FONT` names the font for text the standard PDF fonts cannot
 
 Output format *(after 5.3)*:
 
-- `--format=pdf|epub` writes a PDF or an EPUB 3. Without it, an output named `.pdf` or `.epub`
-  (any letter case) decides, else the build's first format (PDF); `--format=epub` with an output
-  named `.pdf` (and the mirror) is refused with exit code 2, and any other name gets the format's
-  extension. `--book`, `--batch`, `--stdin`, `--stdin-batch`, `--serve`, `--serve --json` and
-  `--bench` take it. Page options (`--page-size`, margins, styles, `--page-numbers`, `--compress`,
-  `--fast-images`, `--pdfa`, `--pdfua`, `--embed-source`, a theme's header and footer) apply to
-  PDFs only. A build without EPUB (`RAYOMD_FORMATS=pdf`) refuses `--format=epub` with exit code 2;
-  `--doctor` prints the built formats (`formats=pdf,epub`).
-- `--embed-fonts` embeds a theme's font files whole into an EPUB (32 MiB at most), which font
-  licences often forbid; without it the reading system's fonts are used.
+- `--format=pdf|epub|docx` writes a PDF, an EPUB 3 or a Word document (DOCX). Without it, an output
+  named `.pdf`, `.epub` or `.docx` (any letter case) decides, else the build's first format (PDF);
+  `--format=epub` with an output named `.pdf` (and every other mismatch) is refused with exit code
+  2, and any other name gets the format's extension. `--book`, `--batch`, `--stdin`,
+  `--stdin-batch`, `--serve`, `--serve --json` and `--bench` take it. A build without a format
+  (`RAYOMD_FORMATS=pdf`, `=epub`, `=docx` or two of them) refuses it with exit code 2; `--doctor`
+  prints the built formats (`formats=pdf,epub,docx`).
+- EPUB: the reading system lays the text out; `--page-size`, margins, styles, `--page-numbers` and
+  a theme's header, footer and logo do not apply (its colours, fonts and cover do).
+- DOCX: Word lays the text out in named styles (Heading 1 to 6, Quote, the code and table styles);
+  `--page-size`, margins, the style's text size, `--page-numbers` and a theme's font, colours,
+  header, footer, logo and cover set the document. Footnotes are Word's endnotes
+  (`--footnotes=page`: footnotes), the table of contents Word's TOC field already filled with linked
+  entries (Word offers to update it and adds the page numbers), formulas Word's own equations
+  (Office Math), diagrams and SVG images SVG pictures with a PNG RayoMD draws for older readers. A
+  theme font file that is no TrueType or OpenType font leaves Arial (the PDF refuses it, exit code
+  17). Format details: [`native_docx.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_docx.md).
+- PDF only: `--compress`, `--fast-images`, `--pdfa`, `--pdfua`, `--embed-source`.
+- `--embed-fonts` embeds a theme's font files whole into an EPUB, and a theme's TrueType faces
+  into a DOCX as Word embeds fonts (obfuscated `.odttf` parts; OpenType fonts with PostScript
+  outlines are not embedded), 32 MiB at most; font licences often forbid it. Without it the
+  reader's own fonts are used.
 
 Resources:
 
@@ -218,7 +232,7 @@ rayomd --serve --json [style] [margin] [export flags]
   | `input` | Path of a Markdown file |
   | `markdown` | The Markdown text instead of `input` (exactly one of the two) |
   | `source_path` | With `markdown`: the file the text stands for; relative images resolve from it, as for `--export` of that file |
-  | `output` | Path of the PDF; `.pdf` is appended when it does not end in it |
+  | `output` | Path of the output; the format's extension (`.pdf`, or as `--format` in `args` says) is appended when it does not end in it |
   | `args` | Optional array of strings: the export flags of the command line, style and margin included |
 
   ```json
@@ -266,7 +280,7 @@ rayomd --serve --json [style] [margin] [export flags]
 | `16` | Reversible PDF would exceed the 256 MiB recovery limit |
 | `17` | The theme's fonts cannot be read or are no TrueType or OpenType fonts; the message lists every font path of the theme *(since 3.2)* |
 | `18` | `--pdfa` or `--pdfua` without a TrueType or OpenType font to embed (set `RAYOMD_FONT`) *(since 3.2)* |
-| `20` | *After 5.3*: an EPUB would pass 1 GiB. Until 4.3.1: Pandoc export failed or was unsupported, and the Windows build's `--serve` ended with it after `quit` when a document had failed (*after 5.3* it ends with the last failed document's code, as on Linux; until then with 10 and the last build error) |
+| `20` | *After 5.3*: an EPUB or a DOCX would pass 1 GiB. Until 4.3.1: Pandoc export failed or was unsupported, and the Windows build's `--serve` ended with it after `quit` when a document had failed (*after 5.3* it ends with the last failed document's code, as on Linux; until then with 10 and the last build error) |
 | `30` | PDF has no reversible RayoMD profile |
 | `31` | Reversible profile version is unsupported |
 | `32` | PDF/profile is corrupt, invalid UTF-8, or fails validation |

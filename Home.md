@@ -1,8 +1,8 @@
 # RayoMD documentation
 
-RayoMD is a tiny native converter of Markdown to PDF and, after 5.3, EPUB 3, focused on fast
-startup, small packaged binaries, and predictable deployment. Its native renderer writes PDF and
-EPUB bytes directly from C++17 without requiring a browser, Pandoc, or LaTeX.
+RayoMD is a tiny native converter of Markdown to PDF and, after 5.3, EPUB 3 and DOCX, focused on
+fast startup, small packaged binaries, and predictable deployment. Its native renderer writes PDF,
+EPUB and DOCX bytes directly from C++17 without requiring a browser, Pandoc, LaTeX or Word.
 
 The current release is **4.7.0**: the same PDFs as 4.6, sooner. In batches, `--serve` and the
 app, tables with formulas take about 28 % less time, documents with formulas 11 %, highlighted

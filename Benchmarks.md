@@ -39,6 +39,9 @@ different rendering scope and their runtimes age independently.
 
 ## Cross-tool archive
 
+- [[Markdown-to-DOCX Comparison 2026-12-18]] - RayoMD with DOCX output (`master` after 5.3.0)
+  against Pandoc 3.14 (`tester.md` without images and the 43 pages of this wiki as one document:
+  time, memory, size, parts, the Open XML SDK's validator), on four cores.
 - [[Markdown-to-EPUB and PDF Comparison 2026-12-18]] - RayoMD with EPUB output (`master` after
   5.3.0) against Pandoc, Calibre and mdBook + mdbook-epub as EPUB (`tester.md` with and without
   its PNG and a book of 32 files: time, memory, size, EPUBCheck), and against the PDF tools of

@@ -33,6 +33,7 @@ are new in 3.2.0.
 | PDF/A-3b and PDF/UA-1 *(since 3.2)* | See [[Archival and Accessible PDFs]] |
 | Common status emoji | Normalized fallback text |
 | Exact source recovery | Optional reversible PDF profile; disabled by default |
+| EPUB 3 and DOCX *(after 5.3)* | The same parse as an EPUB (`--format=epub`: chapters that e-readers reflow, formulas and diagrams as SVG) or a Word document (`--format=docx`: named styles, Word's lists, endnotes and TOC field, formulas as Word's equations, diagrams and SVG images as SVG with a PNG for older readers); see [[CLI Reference]] and the contracts [`native_epub.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_epub.md) and [`native_docx.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_docx.md) |
 
 ## SVG images
 
