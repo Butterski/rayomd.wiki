@@ -17,12 +17,14 @@ rayomd --help
 rayomd --version
 rayomd --doctor
 rayomd --export input.md output.pdf native elegant normal
+rayomd --export input.md output.epub --toc
 rayomd --export input.md reversible.pdf native elegant normal --embed-source
 rayomd --book docs/SUMMARY.md manual.pdf --toc
 rayomd --inspect-source reversible.pdf
 rayomd --recover-source reversible.pdf recovered.md
 rayomd --stdin output.pdf native elegant normal
 rayomd --batch input-folder output-folder native modern normal --workers=4
+rayomd --batch input-folder output-folder --format=epub
 rayomd --stdin-batch output-folder native modern normal
 rayomd --serve output-folder native modern normal
 rayomd --serve --json native modern normal
@@ -90,6 +92,19 @@ Environment: `RAYOMD_FONT` names the font for text the standard PDF fonts cannot
 `--pdfa` and `--pdfua`; `RAYOMD_FALLBACK_FONT` a font for the characters that one lacks.
 
 ## Flags
+
+Output format *(after 5.3)*:
+
+- `--format=pdf|epub` writes a PDF or an EPUB 3. Without it, an output named `.pdf` or `.epub`
+  (any letter case) decides, else the build's first format (PDF); `--format=epub` with an output
+  named `.pdf` (and the mirror) is refused with exit code 2, and any other name gets the format's
+  extension. `--book`, `--batch`, `--stdin`, `--stdin-batch`, `--serve`, `--serve --json` and
+  `--bench` take it. Page options (`--page-size`, margins, styles, `--page-numbers`, `--compress`,
+  `--fast-images`, `--pdfa`, `--pdfua`, `--embed-source`, a theme's header and footer) apply to
+  PDFs only. A build without EPUB (`RAYOMD_FORMATS=pdf`) refuses `--format=epub` with exit code 2;
+  `--doctor` prints the built formats (`formats=pdf,epub`).
+- `--embed-fonts` embeds a theme's font files whole into an EPUB (32 MiB at most), which font
+  licences often forbid; without it the reading system's fonts are used.
 
 Resources:
 
@@ -251,7 +266,7 @@ rayomd --serve --json [style] [margin] [export flags]
 | `16` | Reversible PDF would exceed the 256 MiB recovery limit |
 | `17` | The theme's fonts cannot be read or are no TrueType or OpenType fonts; the message lists every font path of the theme *(since 3.2)* |
 | `18` | `--pdfa` or `--pdfua` without a TrueType or OpenType font to embed (set `RAYOMD_FONT`) *(since 3.2)* |
-| `20` | Until 4.3.1: Pandoc export failed or was unsupported, and the Windows build's `--serve` ended with it after `quit` when a document had failed (*after 5.3* it ends with the last failed document's code, as on Linux; until then with 10 and the last build error) |
+| `20` | *After 5.3*: an EPUB would pass 1 GiB. Until 4.3.1: Pandoc export failed or was unsupported, and the Windows build's `--serve` ended with it after `quit` when a document had failed (*after 5.3* it ends with the last failed document's code, as on Linux; until then with 10 and the last build error) |
 | `30` | PDF has no reversible RayoMD profile |
 | `31` | Reversible profile version is unsupported |
 | `32` | PDF/profile is corrupt, invalid UTF-8, or fails validation |
