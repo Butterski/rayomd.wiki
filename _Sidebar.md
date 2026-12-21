@@ -16,6 +16,7 @@
 - [[C++ API]]
 - [[Reversible PDFs]]
 - [[Benchmarks]]
+  - [[Markdown-to-PDF EPUB and DOCX Comparison 2026-12-21]]
   - [[Markdown-to-DOCX Comparison 2026-12-18]]
   - [[Markdown-to-EPUB and PDF Comparison 2026-12-18]]
   - [[RayoMD 2.6.0 Performance Snapshot]]

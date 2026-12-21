@@ -5,6 +5,11 @@ fonts, compiler, tool versions, and document shape all affect results.
 
 ## Current release
 
+- [[Markdown-to-PDF EPUB and DOCX Comparison 2026-12-21]] - RayoMD 6.0.0 against the PDF tools
+  (glu, Qt 6, Pandoc with Typst, WeasyPrint and XeLaTeX, md-to-pdf), the EPUB tools (Pandoc 3.15,
+  Calibre, mdBook + mdbook-epub) and the DOCX tools (Pandoc 3.15, Calibre) in one session, on one
+  and four cores: time, memory, size, EPUBCheck and the Open XML SDK's validator; RayoMD by format;
+  the README's release-by-release table, 3.2.0 to 6.0.0.
 - [[RayoMD 4.4.0 Speed 2026-10-13]] - one-shot and warm exports against 4.3.1: page faults,
   the dynamic loader, `libm.so`, the output write, the text paths and allocations, with the
   byte checks and what was measured and not taken.
@@ -75,7 +80,7 @@ different rendering scope and their runtimes age independently.
 
 ## Reading the numbers
 
-- Warm `--bench` timing measures repeated in-process PDF byte generation.
+- Warm `--bench` timing measures repeated in-process PDF, EPUB or DOCX byte generation.
 - Export and batch timing includes process and file I/O.
 - Synthetic inputs are not a representative customer corpus.
 - Linux/WSL storage matters: native ext4 can be dramatically faster than

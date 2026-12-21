@@ -4,7 +4,16 @@ RayoMD is a tiny native converter of Markdown to PDF and, since 6.0, EPUB 3 and 
 fast startup, small packaged binaries, and predictable deployment. Its native renderer writes PDF,
 EPUB and DOCX bytes directly from C++17 without requiring a browser, Pandoc, LaTeX or Word.
 
-The current release is **4.7.0**: the same PDFs as 4.6, sooner. In batches, `--serve` and the
+The current release is **6.0.0, More Formats**: EPUB 3 and DOCX output from the same parse
+(`--format=epub|docx`, or an output named `.epub` or `.docx`), twelve more Mermaid diagram types,
+the Rayo palette (`--rayo-*` theme keys) and `--help` by topic; against other tools in all three
+formats see [[Markdown-to-PDF EPUB and DOCX Comparison 2026-12-21]]. 5.3.0: `--serve --json` for
+editor plugins and agent tools, the Agent Skill and smaller packages. 5.1 and 5.2: Mermaid
+diagrams, Obsidian notes and their embeds, footnotes at the foot of the page, long pages and print
+output (see [[Diagrams]] and [[Obsidian Notes]]). 5.0.0: security and latency fixes, and
+`rayomd.exe` is the command line alone, the desktop app now
+[RayoMD GUI](https://github.com/Butterski/rayomd-gui). 4.7.0: the same PDFs as 4.6, sooner. In
+batches, `--serve` and the
 app, tables with formulas take about 28 % less time, documents with formulas 11 %, highlighted
 code 8 % and CJK text in a fallback font 28 %; one-shot exports of CJK text and of cached images
 15 to 28 % (see [[Performance History]]). `--fast-images` converts a new PNG with transparency
