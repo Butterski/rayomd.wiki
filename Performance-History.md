@@ -1965,3 +1965,85 @@ Left: deflate is now about half of a warm DOCX build of text (`ZlibCompress` 37 
 8 % on essay.md). A deflate of `document.xml` in segments on the helper threads would take a
 fixed segment size for its bytes to stay independent of the CPU count, and then costs one CPU the
 history it hashes again for every segment; not done.
+
+## DOCX, second pass, December 2026
+
+A second pass over DOCX output (`epub` branch, commits `c7df5c1` to `c39306d` after `531e710`),
+every DOCX stage this time: text escaping, numbers, links and notes, the heading index, pictures
+read from disk, the encoder, the package, formulas and drawn pictures. The same gates as the
+first pass (687 corpus files a format byte for byte, with the image cache's entries taken where
+option sets share pictures; warm instructions at most +0.3 %; fresh CPU within 1 % and faults
+within 0.5 % beside an A/A row), one Ryzen 5 PRO 4650GE core pinned, GCC 13, files under `/tmp`;
+four-CPU numbers with `taskset -c 0-3`.
+
+Pass against its base (`531e710`), warm builds on one CPU (instructions; time in parentheses):
+
+| Document | DOCX | EPUB | PDF |
+| --- | ---: | ---: | ---: |
+| cjk.md (Chinese prose) | -46.4 % (-28.5 %) | -24.1 % (-33.0 %) | 0.00 % |
+| tester.md (with its PNG) | -20.3 % (-40.3 %) | -7.3 % (-20.3 %) | 0.00 % |
+| footnotes.md | -9.5 % (-7.4 %) | -3.1 % (-3.1 %) | 0.00 % |
+| lists.md | -5.6 % (-1.9 %) | -2.8 % (-1.4 %) | 0.00 % |
+| tester.md without images | -5.4 % (-6.3 %) | -1.0 % (-2.3 %) | 0.00 % |
+| wiki-all.md (2.3 MB body) | -4.3 % (-4.2 %) | -4.2 % (-3.7 %) | -0.3 % |
+| polish.md | -4.0 % (-7.2 %) | -1.0 % (-5.7 %) | 0.00 % |
+| essay.md | -3.6 % (-4.7 %) | -1.6 % (-4.0 %) | 0.00 % |
+| README.md | -2.5 % (-5.5 %) | -1.8 % (-2.6 %) | -0.3 % |
+| table-heavy.md | -1.6 % (-3.0 %) | -1.1 % | -0.1 % |
+| geometric mean of 16 | -7.9 % (-8.2 %) | -3.4 % (-5.9 %) | -0.1 % |
+
+Fresh DOCX exports, `freshstat.py` on one CPU: essay.md -8.0 % CPU and -17.9 % faults, tester.md
+without images -4.0 % CPU and -8.2 % faults, diagrams.md -0.2 % CPU and -6.6 % faults. On four
+CPUs (median of 20):
+
+| Document | Before | After |
+| --- | ---: | ---: |
+| wiki-all.md | 18.88 ms | 13.89 ms (-26.4 %) |
+| lists.md | 5.44 ms | 4.50 ms (-17.3 %) |
+| code-heavy.md | 4.55 ms | 4.06 ms (-10.8 %) |
+| table-heavy.md | 6.65 ms | 6.05 ms (-9.1 %) |
+| README.md | 12.59 ms | 11.44 ms (-9.1 %) |
+| tester.md | 2.54 ms | 2.33 ms (-8.3 %) |
+| cjk.md | 2.87 ms | 2.65 ms (-7.9 %) |
+| footnotes.md | 5.12 ms | 4.76 ms (-6.9 %) |
+| performance.md | 5.58 ms | 5.22 ms (-6.5 %) |
+| essay.md | 2.17 ms | 2.05 ms (-5.6 %) |
+| diagrams.md | 28.35 ms | 26.91 ms (within noise; 60 runs) |
+
+A document exported again with the user cache directory (the command lines' default): diagrams.md
+60.0 → 5.9 ms on one CPU, 28.1 → 5.3 ms on four; README.md 15.8 → 3.5 ms and 11.8 → 3.3 ms. Its
+first export writes the entries, 2.0 ms and 0.6 ms more. The Linux binary is 12 KB larger
+(1,719,552 → 1,731,840 bytes), 8 KB of it the stream.
+
+The steps, each against the one before it:
+
+| Step | What | Measured |
+| --- | --- | --- |
+| `c7df5c1` | `AppendXmlText` copies a run of valid multi-byte UTF-8 in one loop (`KeptUtf8Run`) | cjk.md DOCX -46 % instructions |
+| `bcaed54` | numbers written through `XmlTail::Unsigned` | DOCX -0.1 to -3.1 % |
+| `4ffad3a` | links and notes written without temporary strings; a URL byte's rule from a table | footnotes.md -6.3 %, lists.md -3.1 %, wiki-all.md -2.7 % |
+| `86cf2c9` | one heading index; `HeadingSlug` writes into its room through a byte table | essay.md DOCX -2.0 %, PDF up to -0.8 % |
+| `303382e` | pictures read straight into their entry's string, no zero-filled vector or copy | tester.md DOCX -17 % instructions and -34 % time, EPUB -6.5 % |
+| `6e9a2bf` | DEFLATE tokens carry their distance symbol; their room is not zeroed | fresh essay.md DOCX -8.6 % CPU, -18 % faults |
+| `e05ae86` | from 128 KiB, `document.xml` deflated on a helper while it is written (`EntryStream`, `DeflateStream`) | four CPUs: wiki-all.md -25.5 %, lists.md -12.6 %, code-heavy.md -10.5 %; 220 KB bodies that compress 20 to 37 times up to +10 %; one CPU +0.0 to +0.3 % instructions |
+| `2432b85` | formula glyph programs found by a compile-time index | tester.md DOCX -2.1 %, EPUB -0.4 % |
+| `c39306d` | DOCX pictures kept between processes in the image cache directory | diagrams.md exported again 60 → 5.8 ms |
+
+Measured and not taken:
+
+- The stream from 256 KiB instead of 128: the gains on bodies of 470 KB to 1 MB shrank.
+- The stream copying the body to its helper: +8 % on repetitive bodies of a few hundred KB; the
+  builder hands its buffer over instead.
+- A DEFLATE block a call, out of line or inlined, for the stream and `ZlibCompress` alike: +1.2 %
+  and +0.5 % instructions on one CPU; the loop over blocks stays inside each caller.
+- The stream's bytes counted in `Stopped()`: +0.4 % instructions on lists.md; counted with the
+  media instead.
+- `src/hot.ld` regenerated after the pass: no fresh gain, two more faults on PDF and EPUB exports
+  of diagrams.md; the first pass's order kept.
+- No PNG helpers while diagrams are drawn ahead (each picture deflated as it is filtered): 29.3
+  against 30.9 ms on four CPUs, within noise.
+
+Left: a first export of diagrams.md spends 60 % of its 55 ms (one CPU) encoding PNGs and 37 %
+drawing them; on four CPUs a picture's work grows by about 40 % (each helper's buffers fault in
+fresh, the caches are shared). Drawing in bands would keep the canvas in cache, if a band's edge
+gives the coverage the whole canvas gives. Deflate is still about half of a warm DOCX build of text.
