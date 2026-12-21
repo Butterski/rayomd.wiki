@@ -4,7 +4,7 @@ Only the input path is required for a normal export:
 
 ```sh
 rayomd --export input.md output.pdf
-rayomd --export input.md            # input.pdf beside it (after 5.3)
+rayomd --export input.md            # input.pdf beside it (since 5.4)
 ```
 
 Windows uses `rayomd.exe`; Linux and WSL commonly use `./rayomd`. Options marked
@@ -35,28 +35,28 @@ rayomd --bench input.md bench-output-folder 5000 modern normal
 
 | Mode | Use case |
 |---|---|
-| `--help`, `-h` | Print every command and option by topic on standard output *(after 5.3.0)*; without arguments the help goes to standard error with exit code `2`, and an argument error ends with a line pointing to `--help` |
+| `--help`, `-h` | Print every command and option by topic on standard output *(since 5.4)*; without arguments the help goes to standard error with exit code `2`, and an argument error ends with a line pointing to `--help` |
 | `--version` | Print the compiled project version |
 | `--doctor` | Diagnose capabilities, fonts, temporary output, and a smoke export |
 | `--inspect-source` | Validate and describe an embedded RayoMD source profile |
 | `--recover-source` | Recover byte-exact Markdown from a validated reversible PDF |
-| `--export` | Convert one Markdown file; the output may be left out *(after 5.3)* |
+| `--export` | Convert one Markdown file; the output may be left out *(since 5.4)* |
 | `--book` | One PDF of several Markdown files *(since 3.2)*; see [[Books]] |
 | `--stdin` | Read Markdown from stdin and create one PDF |
-| `--batch` | Convert every `.md` file in a folder (and `.markdown`, in any letter case, after 5.3); see [[Batch Conversion]] |
+| `--batch` | Convert every `.md` file in a folder (and `.markdown`, in any letter case, since 5.4); see [[Batch Conversion]] |
 | `--stdin-batch` | Read Markdown file paths from stdin |
 | `--serve` | Keep one process warm and read paths from stdin |
 | `--serve --json` | Keep one process warm for a front end: one JSON request a line, each with its own input, output and flags; see [Serve protocol](#serve-protocol---serve---json) |
 | `--bench` | Measure native PDF generation time and output size |
 
 Styles are `elegant`, `modern`, and `tech`. Margins are `compact`, `normal`,
-`wide`, `margin=0.75in`, `margin=54pt`, or `margin=1.5cm` (cm and mm after 5.3).
+`wide`, `margin=0.75in`, `margin=54pt`, or `margin=1.5cm` (cm and mm since 5.4).
 
 The word `native` before the style is still accepted and changes nothing: RayoMD has one
 engine. Pandoc mode was removed in 4.4.0; `pandoc` in that place now fails with exit
 code `2`.
 
-## Paths, arguments and messages *(after 5.3)*
+## Paths, arguments and messages *(since 5.4)*
 
 Where `--export` writes:
 
@@ -95,7 +95,7 @@ Environment: `RAYOMD_FONT` names the font for text the standard PDF fonts cannot
 
 ## Flags
 
-Output format *(after 5.3)*:
+Output format *(since 5.4)*:
 
 - `--format=pdf|epub|docx` writes a PDF, an EPUB 3 or a Word document (DOCX). Without it, an output
   named `.pdf`, `.epub` or `.docx` (any letter case) decides, else the build's first format (PDF);
@@ -131,7 +131,7 @@ Resources:
   directory (`$XDG_CACHE_HOME/rayomd/images`, else `~/.cache/rayomd/images`; on Windows
   `%LOCALAPPDATA%\RayoMD\cache\images`), named by the SHA-256 of the PNG, so a later export
   of the same image, in any process, skips decoding it: the 1024x1024 mascot alone exports in
-  about 2 ms instead of 9 to 14. *After 5.3*, a DOCX's PNGs of its diagrams and SVG images
+  about 2 ms instead of 9 to 14. *Since 5.4*, a DOCX's PNGs of its diagrams and SVG images
   (32,768 pixels or more) are kept there too, named by the SHA-256 of what draws them (the
   fonts' files, the scale, the SVG): a document of 16 diagrams exports again in 5.8 ms instead of
   60. The output is the same either way. The directory holds at most about 256 MB, the least
@@ -273,16 +273,16 @@ rayomd --serve --json [style] [margin] [export flags]
 |---:|---|
 | `0` | Success |
 | `1` | `--doctor`: a check failed (`status=failed`) |
-| `2` | Missing or invalid arguments; *(after 5.3)* an output that would replace the input, or `-` while standard output is a terminal |
-| `3` | Input file or stdin could not be read; *(after 5.3)* a Markdown input that is a PDF; with `--book`, a file the book lists is missing or listed twice |
+| `2` | Missing or invalid arguments; *(since 5.4)* an output that would replace the input, or `-` while standard output is a terminal |
+| `3` | Input file or stdin could not be read; *(since 5.4)* a Markdown input that is a PDF; with `--book`, a file the book lists is missing or listed twice |
 | `11` | No longer returned since 3.1: without a usable system font, the document is drawn in the PDF standard fonts and a warning counts the characters they lack |
-| `12` | Native exporter could not write the PDF (or a batch report); *(after 5.3)* a batch's second input of one PDF (`a.md`, `a.markdown`) |
+| `12` | Native exporter could not write the PDF (or a batch report); *(since 5.4)* a batch's second input of one PDF (`a.md`, `a.markdown`) |
 | `14` | Embedded source exceeds 10 MiB |
 | `15` | Embedded source is not valid UTF-8 |
 | `16` | Reversible PDF would exceed the 256 MiB recovery limit |
 | `17` | The theme's fonts cannot be read or are no TrueType or OpenType fonts; the message lists every font path of the theme *(since 3.2)* |
 | `18` | `--pdfa` or `--pdfua` without a TrueType or OpenType font to embed (set `RAYOMD_FONT`) *(since 3.2)* |
-| `20` | *After 5.3*: an EPUB or a DOCX would pass 1 GiB. Until 4.3.1: Pandoc export failed or was unsupported, and the Windows build's `--serve` ended with it after `quit` when a document had failed (*after 5.3* it ends with the last failed document's code, as on Linux; until then with 10 and the last build error) |
+| `20` | *Since 5.4*: an EPUB or a DOCX would pass 1 GiB. Until 4.3.1: Pandoc export failed or was unsupported, and the Windows build's `--serve` ended with it after `quit` when a document had failed (*since 5.4* it ends with the last failed document's code, as on Linux; until then with 10 and the last build error) |
 | `30` | PDF has no reversible RayoMD profile |
 | `31` | Reversible profile version is unsupported |
 | `32` | PDF/profile is corrupt, invalid UTF-8, or fails validation |

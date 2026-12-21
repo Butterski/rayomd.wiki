@@ -23,7 +23,7 @@ are new in 3.2.0.
 | Math | Natively typeset TeX subset: `$...$`, `$$...$$`, and fenced `math` blocks, in text, lists, quotes, headings, and table cells. *(since 4.5)* Set in embedded fonts made from TeX Gyre Termes and Termes Math, subset per document, so formulas look the same in every viewer. See [`native_math.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_math.md) |
 | HTML | Comments are hidden, `<br>` breaks the line, character references (`&copy;`, `&#169;`, `&#xA9;`) show their character. *(since 4.6)* Inline tags and HTML blocks as GitHub shows them, see below |
 | Unicode | Embedded subset of a system font when needed: TrueType or *(since 4.5)* OpenType with CFF outlines (`.ttf`, `.otf`, `.ttc`; Noto Sans CJK is found where Arch, Debian/Ubuntu and Fedora install it), or one named by `RAYOMD_FONT` / `RAYOMD_FALLBACK_FONT`; Latin text stays on the PDF standard fonts. Without any usable font the text is drawn in the standard fonts and the CLI warns about the characters they lack |
-| Document metadata | The YAML front matter's `title:` (else the first heading), *(since 3.2)* `author:`, `subject:` (else `description:`), `keywords:` and `lang:` become the PDF's metadata; the front matter itself is not shown. *(after 5.3)* The Producer names the version: `RayoMD Native Standard PDF 5.x.y` |
+| Document metadata | The YAML front matter's `title:` (else the first heading), *(since 3.2)* `author:`, `subject:` (else `description:`), `keywords:` and `lang:` become the PDF's metadata; the front matter itself is not shown. *(since 5.4)* The Producer names the version: `RayoMD Native Standard PDF 5.x.y` |
 | Page numbers | Opt-in: "N" at the foot of every page (`--page-numbers`, `PdfOptions::pageNumbers`; "N / M" up to 5.3, now with a theme's `footer-center = {page} / {pages}`) |
 | Page sizes *(since 3.2)* | A4 by default; A3, A5, Letter, Legal, landscape, or any size (`--page-size`); *(since 5.2)* one long page per document for screens (`--page-size=210mmxauto`) |
 | Books *(since 3.2)* | One PDF of several files; see [[Books]] |
@@ -33,7 +33,7 @@ are new in 3.2.0.
 | PDF/A-3b and PDF/UA-1 *(since 3.2)* | See [[Archival and Accessible PDFs]] |
 | Common status emoji | Normalized fallback text |
 | Exact source recovery | Optional reversible PDF profile; disabled by default |
-| EPUB 3 and DOCX *(after 5.3)* | The same parse as an EPUB (`--format=epub`: chapters that e-readers reflow, formulas and diagrams as SVG) or a Word document (`--format=docx`: named styles, Word's lists, endnotes and TOC field, formulas as Word's equations, diagrams and SVG images as SVG with a PNG for older readers); see [[CLI Reference]] and the contracts [`native_epub.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_epub.md) and [`native_docx.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_docx.md) |
+| EPUB 3 and DOCX *(since 5.4)* | The same parse as an EPUB (`--format=epub`: chapters that e-readers reflow, formulas and diagrams as SVG) or a Word document (`--format=docx`: named styles, Word's lists, endnotes and TOC field, formulas as Word's equations, diagrams and SVG images as SVG with a PNG for older readers); see [[CLI Reference]] and the contracts [`native_epub.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_epub.md) and [`native_docx.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_docx.md) |
 
 ## SVG images
 
