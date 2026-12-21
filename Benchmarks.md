@@ -64,8 +64,9 @@ different rendering scope and their runtimes age independently.
 
 ## Engineering archive
 
-- [[Performance History]] - every performance change from the October 2026 engine pass to
-  4.3.1, dated, with its measurements, checks, and what was measured and not taken.
+- [[Performance History]] - every performance change from the October 2026 engine pass to the
+  DOCX pass of December 2026, dated, with its measurements, checks, and what was measured and not
+  taken.
 - [[Optimization Progress]] - accepted and rejected native-path experiments.
 - [[Optimization Research Notes]] - research sources and follow-up candidates.
 - [[EPUB Optimisation Research 2026-12-17]] - the literature on faster DEFLATE, parallel ZIP

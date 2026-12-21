@@ -1889,3 +1889,79 @@ slower warm (the stopped layout is nearly whole, then the source is scanned).
 Two smaller lessons: a function added to the parser's translation unit moved GCC's inlining of
 `ClassifyLine` (+2 %); and in the `-Os` CFF code `memcpy` of a few bytes is `rep movsb`, which
 made the flattener 8 % slower with 25 % fewer instructions until a byte loop replaced it.
+
+## DOCX, December 2026
+
+A measured pass over DOCX output (`epub` branch after the DOCX writer, commits `465878a` to
+`531e710`), each step one commit through the same gates: every DOCX, EPUB and PDF of the corpus
+(687 files each, six option sets) byte for byte the same; warm instructions by callgrind
+(`abbench.py`, at most +0.3 % on any fixture); fresh exports by `freshstat.py` (CPU within 1 %,
+page faults within 0.5 %, an A/A row beside each). One Ryzen 5 PRO 4650GE core pinned (CPU 3),
+GCC 13, Linux, files under `/tmp`; four-CPU numbers with `taskset -c 0-3`. Where a gate missed by
+code placement alone (equal instructions, fresh CPU moved by up to 1 %), the step was kept and
+the miss noted.
+
+Campaign against its base, warm DOCX builds (instructions; time in parentheses):
+
+| Document | Instructions | Time |
+| --- | ---: | ---: |
+| diagrams.md (16 diagrams), built again | -98.6 % | -97.9 % |
+| README.md (one diagram), built again | -95.7 % | -93.7 % |
+| code-heavy.md | -18.6 % | -12.0 % |
+| table-heavy.md | -18.3 % | -13.8 % |
+| essay.md | -16.9 % | -13.8 % |
+| native_math.md | -11.4 % | -6.8 % |
+| tester.md without images | -6.5 % | -2.6 % |
+| notes.md | -6.1 % | -3.8 % |
+| polish.md | -2.7 % | -1.2 % |
+
+Fresh exports (wall time, median of 30):
+
+| Document | Before, one CPU | After, one CPU | Before, four CPUs | After, four CPUs |
+| --- | ---: | ---: | ---: | ---: |
+| diagrams.md | 74.8 ms | 60.0 ms | 75.4 ms | 26.7 ms |
+| README.md | 19.0 ms | 15.3 ms | 19.1 ms | 11.9 ms |
+| table-heavy.md | | | 7.79 ms | 6.74 ms |
+| code-heavy.md | | | 5.09 ms | 4.59 ms |
+| essay.md | | | 2.35 ms | 2.20 ms |
+
+`freshstat.py` on one CPU: essay.md -4.1 % CPU and -3.8 % faults, tester.md without images
+-7.1 % CPU and -7.2 % faults, diagrams.md -19.8 % CPU with 31 % more faults (1,109 → 1,456: the
+encoders' kept memory on 2 MB pages and the kept pictures). EPUB warm instructions -1.0 to
++0.37 % (polish.md, 150 instructions a build), PDF unchanged. The Linux binary 36 KB larger
+(1,682,688 → 1,719,552 bytes), most of it the rasterizer's units at `-O2`.
+
+The steps, each against the one before it:
+
+| Step | What | Measured |
+| --- | --- | --- |
+| `465878a` | the rasterizer's kernels in SSE2 and AVX2, held byte for byte to the C++ references | diagrams.md -10.4 % instructions |
+| `096c4a9` | a PNG row that is clear or repeats the row above takes its filter without the heuristic's sums; an edge pixel unpremultiplied by a reciprocal | diagrams.md -3.8 % |
+| `4efb3cb`, `66cdb6f` | `src/hot.ld` placed for fresh PDF, EPUB and DOCX exports, the PDF's code first | fresh DOCX of tester.md without images -3.0 % CPU and -2.2 % faults, essay.md -1.3 %; fresh PDF and EPUB within -1.2 to +1.6 % |
+| `146510f` | an image segment's matches extended 16 bytes a step (SSE2) | diagrams.md -2.4 % |
+| `8a82b11` | a picture's PNG rows deflated on the helper threads while they are filtered (`ImagePlanesEncoder`), buffers kept for the thread | four CPUs: README.md -26.7 %, diagrams.md -29 % warm |
+| `0e6388f` | the picture interpreter, the sweep and the canvas at `-O2` (+17 KB) | diagrams.md -4.5 % time, -5 % fresh |
+| `58275cd` | an RGBA row scored and filtered over its span of pixels that are not clear | diagrams.md -6.5 % instructions |
+| `0aa7df6` | a run's last one to three pixels blended in SSE2 | diagrams.md -3.1 % |
+| `9f7b671` | drawn pictures kept for the process, their PNG shared with the package | built again: diagrams.md -98 %, README.md -93.5 %; fresh +0.4 % |
+| `ec6b2be` | the writer's runs found 16 bytes a step, literals of known length, digits by multiply | essay.md -11.4 %, table-heavy.md -7.1 % |
+| `4000c42` | a file's diagrams drawn ahead on the helper threads | four CPUs, fresh: diagrams.md -38 %, README.md -11 % |
+| `d512ade` | paragraphs, runs, cells and bookmarks written through a raw pointer (`XmlTail`); the ZIP writer's bodies grown without zero-fill | code-heavy.md -14.7 %, table-heavy.md -12.0 %, essay.md -6.2 % |
+| `531e710` | `src/hot.ld` regenerated after these steps | fresh DOCX of essay.md -4.9 % CPU, -2.2 % faults; PDF and EPUB within their A/A rows |
+
+Measured and not taken:
+
+- The 16-byte match extension in every DEFLATE stream: EPUB builds +0.3 to +1.6 % instructions
+  (text's matches are mostly shorter than a step); kept for image rows only.
+- Several spans of set pixels a row, packed: +7 % instructions at `-Os` (a `rep movs` and
+  `rep stos` a span); one bounding span kept.
+- The stroker, flattener and glyph readers at `-O2`: 1 % for 11 KB more.
+- Kept pictures copied into the package: +2.0 % fresh CPU and +18.8 % faults on diagrams.md;
+  shared instead.
+- EPUB's escaping through `XmlTail`: up to +0.9 % instructions on its builds (short runs of text
+  between tags); EPUB keeps `std::string::append` through a template of the same loop.
+
+Left: deflate is now about half of a warm DOCX build of text (`ZlibCompress` 37 %, `EmitTokens`
+8 % on essay.md). A deflate of `document.xml` in segments on the helper threads would take a
+fixed segment size for its bytes to stay independent of the CPU count, and then costs one CPU the
+history it hashes again for every segment; not done.
