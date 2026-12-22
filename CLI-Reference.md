@@ -19,8 +19,11 @@ rayomd --doctor
 rayomd --export input.md output.pdf native elegant normal
 rayomd --export input.md output.epub --toc
 rayomd --export input.md output.docx --toc
+rayomd --export deck.md deck.pptx
+rayomd --export input.md output.html --toc
 rayomd --export input.md reversible.pdf native elegant normal --embed-source
 rayomd --book docs/SUMMARY.md manual.pdf --toc
+rayomd --book docs/ site --format=html
 rayomd --inspect-source reversible.pdf
 rayomd --recover-source reversible.pdf recovered.md
 rayomd --stdin output.pdf native elegant normal
@@ -41,7 +44,7 @@ rayomd --bench input.md bench-output-folder 5000 modern normal
 | `--inspect-source` | Validate and describe an embedded RayoMD source profile |
 | `--recover-source` | Recover byte-exact Markdown from a validated reversible PDF |
 | `--export` | Convert one Markdown file; the output may be left out *(since 6.0)* |
-| `--book` | One PDF of several Markdown files *(since 3.2)*; see [[Books]] |
+| `--book` | One PDF of several Markdown files *(since 3.2)*, or with `--format=html` a folder of linked pages *(since 6.1)*; see [[Books]] |
 | `--stdin` | Read Markdown from stdin and create one PDF |
 | `--batch` | Convert every `.md` file in a folder (and `.markdown`, in any letter case, since 6.0); see [[Batch Conversion]] |
 | `--stdin-batch` | Read Markdown file paths from stdin |
@@ -67,6 +70,9 @@ Where `--export` writes:
 - `-`: the PDF on standard output, for `--export` and `--stdin` (`cat a.md | rayomd --stdin - | lp`);
   refused with exit code 2 while standard output is a terminal.
 - Any other name: as given, `.pdf` added unless it ends in `.pdf` in any letter case.
+- PNG images *(since 6.1)*: one page under the name given (`notes.png`); more as `notes-001.png`,
+  `notes-002.png`, … (three digits, more from 1,000 pages). Files of a longer earlier export stay.
+  `-` takes one page only (exit code 2 for more).
 - An output that would be the input itself is refused with exit code 2; so is a folder as
   `--stdin`'s output. A Markdown input whose bytes are a PDF's is refused with exit code 3.
 
@@ -90,20 +96,23 @@ cannot be read), images that could not be shown (with the flags that would admit
 standard input, a batch folder without Markdown files. `--stdin`, `--stdin-batch` and `--serve`
 say so when they read a terminal.
 
-Environment: `RAYOMD_FONT` names the font for text the standard PDF fonts cannot show and for
-`--pdfa` and `--pdfua`; `RAYOMD_FALLBACK_FONT` a font for the characters that one lacks.
+Environment: `RAYOMD_FONT` names the font for text the standard PDF fonts cannot show, for
+`--pdfa` and `--pdfua`, and for PNG images on a system without a face like Helvetica;
+`RAYOMD_FALLBACK_FONT` a font for the characters that one lacks.
 
 ## Flags
 
 Output format *(since 6.0)*:
 
-- `--format=pdf|epub|docx` writes a PDF, an EPUB 3 or a Word document (DOCX). Without it, an output
-  named `.pdf`, `.epub` or `.docx` (any letter case) decides, else the build's first format (PDF);
-  `--format=epub` with an output named `.pdf` (and every other mismatch) is refused with exit code
-  2, and any other name gets the format's extension. `--book`, `--batch`, `--stdin`,
-  `--stdin-batch`, `--serve`, `--serve --json` and `--bench` take it. A build without a format
-  (`RAYOMD_FORMATS=pdf`, `=epub`, `=docx` or two of them) refuses it with exit code 2; `--doctor`
-  prints the built formats (`formats=pdf,epub,docx`).
+- `--format=FORMAT` writes a PDF (`pdf`), an EPUB 3 (`epub`), a Word document (`docx`) and, *after
+  6.0*, PowerPoint slides (`pptx`), an OpenDocument text (`odt`), an HTML page (`html`) or PNG images
+  (`png`). Without it, an output named `.pdf`, `.epub`, `.docx`, `.pptx`, `.odt`, `.html` (also
+  `.htm`) or `.png` (any letter case) decides, else the build's first format (PDF); `--format=epub`
+  with an output named `.pdf` (and every other mismatch) is refused with exit code 2, and any other
+  name gets the format's extension. `--book`, `--batch`, `--stdin`, `--stdin-batch`, `--serve`,
+  `--serve --json` and `--bench` take it. A build without a format (`RAYOMD_FORMATS=pdf`, or any
+  list of `pdf;epub;docx;pptx;odt;html;png`) refuses it with exit code 2; `--doctor` prints the built
+  formats (`formats=pdf,epub,docx,pptx,odt,html,png`).
 - EPUB: the reading system lays the text out; `--page-size`, margins, styles, `--page-numbers` and
   a theme's header, footer and logo do not apply (its colours, fonts and cover do).
 - DOCX: Word lays the text out in named styles (Heading 1 to 6, Quote, the code and table styles);
@@ -114,11 +123,38 @@ Output format *(since 6.0)*:
   (Office Math), diagrams and SVG images SVG pictures with a PNG RayoMD draws for older readers. A
   theme font file that is no TrueType or OpenType font leaves Arial (the PDF refuses it, exit code
   17). Format details: [`native_docx.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_docx.md).
+- PPTX *(since 6.1)*: always slides, a deck in Marp's or Slidev's Markdown or any document divided at
+  its headings; see [[Slides]]. The deck decides the size; page options do not apply, a theme's font
+  and colours do. Not with `--book` or `--follow-links` (exit code 2). Format details:
+  [`native_pptx.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_pptx.md).
+- ODT *(since 6.1)*: LibreOffice lays the text out in named styles; the options of a DOCX apply in the
+  same way. The table of contents links to the headings and shows their pages, formulas are
+  LibreOffice Math objects (MathML with their StarMath source). Format details:
+  [`native_odt.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_odt.md).
+- HTML *(since 6.1)*: one page complete in itself (style, images as `data:` URIs, diagrams and formulas
+  as SVG; no script, nothing loaded). `--page-size`, margins, styles, `--page-numbers` and a theme's
+  header and footer do not apply; its colours, cover and fonts (`--embed-fonts`) do. Links to files
+  outside the document stay as written. `--book PATHS... FOLDER --format=html`, no path named as a
+  format's file, writes a folder: `index.html`, a page a file, `style.css`, `img/`; files already there
+  stay. Format details:
+  [`native_html.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_html.md).
+- PNG *(since 6.1)*: the pages a PDF of the same options has, or a deck's slides, an image each.
+  `--dpi=N` (36 to 600, default 144) sets the pixels an inch takes. Text in the PDF standard fonts is
+  drawn in the system's Liberation Sans, Arial, DejaVu Sans or the next it has. Format details:
+  [`native_png.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_png.md).
 - PDF only: `--compress`, `--fast-images`, `--pdfa`, `--pdfua`, `--embed-source`.
-- `--embed-fonts` embeds a theme's font files whole into an EPUB, and a theme's TrueType faces
-  into a DOCX as Word embeds fonts (obfuscated `.odttf` parts; OpenType fonts with PostScript
-  outlines are not embedded), 32 MiB at most; font licences often forbid it. Without it the
-  reader's own fonts are used.
+- `--embed-fonts` embeds a theme's font files whole into an EPUB or an HTML page, and a theme's
+  TrueType faces into a DOCX as Word embeds fonts (obfuscated `.odttf` parts; OpenType fonts with
+  PostScript outlines are not embedded) and into an ODT as they are, 32 MiB at most; font licences
+  often forbid it. Without it the reader's own fonts are used.
+
+Slides *(since 6.1; PDF, PPTX, PNG)*; see [[Slides]]:
+
+- A file with `marp: true` in its front matter is a deck: a page, a slide or an image a slide.
+- `--slides` reads a file without it as slides too, in the syntax its front matter and separators
+  show; `--slides=marp` and `--slides=slidev` name the syntax. Not with EPUB, DOCX, ODT or HTML
+  output, `--book`, `--follow-links` or `--pdfua` (exit code 2).
+- `--no-slides` prints a deck as the pages of an ordinary document (a PPTX is slides all the same).
 
 Resources:
 
@@ -132,7 +168,7 @@ Resources:
   `%LOCALAPPDATA%\RayoMD\cache\images`), named by the SHA-256 of the PNG, so a later export
   of the same image, in any process, skips decoding it: the 1024x1024 mascot alone exports in
   about 2 ms instead of 9 to 14. *Since 6.0*, a DOCX's PNGs of its diagrams and SVG images
-  (32,768 pixels or more) are kept there too, named by the SHA-256 of what draws them (the
+  (32,768 pixels or more; *since 6.1* a PPTX's and an ODT's) are kept there too, named by the SHA-256 of what draws them (the
   fonts' files, the scale, the SVG): a document of 16 diagrams exports again in 5.8 ms instead of
   60. The output is the same either way. The directory holds at most about 256 MB, the least
   recently used entries removed first; deleting it is always safe. `--bench` never uses it.
@@ -275,14 +311,14 @@ rayomd --serve --json [style] [margin] [export flags]
 | `1` | `--doctor`: a check failed (`status=failed`) |
 | `2` | Missing or invalid arguments; *(since 6.0)* an output that would replace the input, or `-` while standard output is a terminal |
 | `3` | Input file or stdin could not be read; *(since 6.0)* a Markdown input that is a PDF; with `--book`, a file the book lists is missing or listed twice |
-| `11` | No longer returned since 3.1: without a usable system font, the document is drawn in the PDF standard fonts and a warning counts the characters they lack |
+| `11` | *After 6.0*: PNG output without any font to draw text with (set `RAYOMD_FONT`). For PDFs no longer returned since 3.1: without a usable system font, the document is drawn in the PDF standard fonts and a warning counts the characters they lack |
 | `12` | Native exporter could not write the PDF (or a batch report); *(since 6.0)* a batch's second input of one PDF (`a.md`, `a.markdown`) |
 | `14` | Embedded source exceeds 10 MiB |
 | `15` | Embedded source is not valid UTF-8 |
 | `16` | Reversible PDF would exceed the 256 MiB recovery limit |
 | `17` | The theme's fonts cannot be read or are no TrueType or OpenType fonts; the message lists every font path of the theme *(since 3.2)* |
 | `18` | `--pdfa` or `--pdfua` without a TrueType or OpenType font to embed (set `RAYOMD_FONT`) *(since 3.2)* |
-| `20` | *Since 6.0*: an EPUB or a DOCX would pass 1 GiB. Until 4.3.1: Pandoc export failed or was unsupported, and the Windows build's `--serve` ended with it after `quit` when a document had failed (*since 6.0* it ends with the last failed document's code, as on Linux; until then with 10 and the last build error) |
+| `20` | *Since 6.0*: an EPUB or a DOCX (*since 6.1*: a PPTX, an ODT or HTML output; a PNG page's pixels) would pass 1 GiB or the memory there is. Until 4.3.1: Pandoc export failed or was unsupported, and the Windows build's `--serve` ended with it after `quit` when a document had failed (*since 6.0* it ends with the last failed document's code, as on Linux; until then with 10 and the last build error) |
 | `30` | PDF has no reversible RayoMD profile |
 | `31` | Reversible profile version is unsupported |
 | `32` | PDF/profile is corrupt, invalid UTF-8, or fails validation |

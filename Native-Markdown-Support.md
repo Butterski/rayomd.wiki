@@ -34,6 +34,8 @@ are new in 3.2.0.
 | Common status emoji | Normalized fallback text |
 | Exact source recovery | Optional reversible PDF profile; disabled by default |
 | EPUB 3 and DOCX *(since 6.0)* | The same parse as an EPUB (`--format=epub`: chapters that e-readers reflow, formulas and diagrams as SVG) or a Word document (`--format=docx`: named styles, Word's lists, endnotes and TOC field, formulas as Word's equations, diagrams and SVG images as SVG with a PNG for older readers); see [[CLI Reference]] and the contracts [`native_epub.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_epub.md) and [`native_docx.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_docx.md) |
+| Slides *(since 6.1)* | Decks in Marp's and Slidev's Markdown as a PDF, a PPTX or PNG images, in the tools' built-in themes; everything above works on a slide, but for page breaks and tables of contents. See [[Slides]] |
+| ODT, HTML and PNG *(since 6.1)* | The same parse as an OpenDocument text (`--format=odt`: named styles, formulas LibreOffice Math edits), one HTML page or a book's folder of pages (`--format=html`: diagrams and formulas as SVG, no script), or the PDF's pages as images (`--format=png`); see [[CLI Reference]] and the contracts [`native_odt.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_odt.md), [`native_html.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_html.md) and [`native_png.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_png.md) |
 
 ## SVG images
 

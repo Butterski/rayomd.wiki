@@ -44,3 +44,22 @@ of any book with "Linked from:" and links to the files that link to it. See [[Ob
 
 All other flags apply to the whole book: style, margin, `--page-size`, `--page-numbers`,
 `--compress`, `--theme`, `--pdfa`, `--pdfua`. In the [[C++ API]] a book is `BuildBookPdf`.
+
+## Other formats
+
+The output's name or `--format` makes a book an EPUB or a DOCX *(since 6.0)*, or an ODT, one HTML page
+or the PNG images of its pages *(since 6.1)*. A PPTX is made of one file.
+
+```sh
+rayomd --book docs/SUMMARY.md manual.epub
+rayomd --book docs/SUMMARY.md manual.odt --toc
+```
+
+## A book as HTML
+
+*(since 6.1)* `rayomd --book docs/ manual.html` writes one page: the table of contents, then each file.
+`rayomd --book docs/ site --format=html` writes a folder: `index.html` with the table of contents, a page
+for each file named after its path (`guide/setup.md` becomes `guide-setup.html`), `style.css` and the
+images. The index lists every file, one without a heading by its title or name. Each page links to the
+one before, the index and the next; links between the files go to their pages, others stay as written.
+Files already in the folder stay.

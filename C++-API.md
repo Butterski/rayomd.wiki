@@ -81,6 +81,43 @@ engine's sources (`rayomd::engine`).
 `fontBoldPath`, `fontItalicPath`, `fontBoldItalicPath`) fails with
 `BuildError::ThemeFontUnavailable`.
 
+## Other formats
+
+Each format has a function of its own, with the same `PdfOptions` and `BuildResult`; an option that
+does not apply to a format is ignored.
+
+| Function | Since | Output | `BuildResult::pages` |
+|---|---|---|---|
+| `BuildEpub`, `BuildBookEpub` | 6.0 | EPUB 3 | chapters |
+| `BuildDocx`, `BuildBookDocx` | 6.0 | Word document | 0, as Word decides the pages |
+| `BuildPptx` | 6.1 | PowerPoint slides; `slides` `Auto` and `Off` count as `On` | slides |
+| `BuildOdt`, `BuildBookOdt` | 6.1 | OpenDocument text | 0 |
+| `BuildHtml`, `BuildBookHtml` | 6.1 | one HTML page | 1 |
+| `BuildBookSite` | 6.1 | a folder of HTML pages, a `std::vector<OutputFile>` | the pages, the index too |
+| `BuildPng`, `BuildBookPng` | 6.1 | PNG images, given to a `PngPages` | pages |
+
+```cpp
+std::string html;
+TinyPdf::BuildResult result = TinyPdf::BuildHtml(markdownText, options, html);
+
+std::vector<TinyPdf::OutputFile> files;   // name ("index.html", "img/i0.png", ...) and bytes
+result = TinyPdf::BuildBookSite(book, options, files);
+
+struct Pages : TinyPdf::PngPages {
+    // Each page once, from several threads at once, in any order but the first page last; false ends the build.
+    bool Page(size_t index, size_t pages, const std::string& png) override;
+} pages;
+options.dpi = 144;                        // 36 to 600
+result = TinyPdf::BuildPng(markdownText, options, pages);
+```
+
+A failed build leaves the output empty; one that would pass 1 GiB is `BuildError::OutputTooLarge`. PNG
+output without any font for its text is `BuildError::FontUnavailable`.
+
+After 6.0, `slides` says when a document is a deck of slides (see [[Slides]]): `SlideSyntax::Auto` (the
+default: with `marp: true` in its front matter), `Off`, `On`, `Marp` or `Slidev`. `BuildPdf` and `BuildPng`
+read it.
+
 ## Books
 
 `BuildBookPdf(const Book&, const PdfOptions&, std::string&)` makes one PDF of several files

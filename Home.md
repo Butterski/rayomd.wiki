@@ -1,13 +1,17 @@
 # RayoMD documentation
 
-RayoMD is a tiny native converter of Markdown to PDF and, since 6.0, EPUB 3 and DOCX, focused on
-fast startup, small packaged binaries, and predictable deployment. Its native renderer writes PDF,
-EPUB and DOCX bytes directly from C++17 without requiring a browser, Pandoc, LaTeX or Word.
+RayoMD is a tiny native converter of Markdown to PDF, EPUB 3 and DOCX (since 6.0) and to PPTX, ODT,
+HTML and PNG (since 6.1), focused on fast startup, small packaged binaries, and predictable
+deployment. It writes the bytes of every format directly from C++17 without requiring a browser,
+Pandoc, LaTeX or an office suite.
 
-The current release is **6.0.0, More Formats**: EPUB 3 and DOCX output from the same parse
-(`--format=epub|docx`, or an output named `.epub` or `.docx`), twelve more Mermaid diagram types,
-the Rayo palette (`--rayo-*` theme keys) and `--help` by topic; against other tools in all three
-formats see [[Markdown-to-PDF EPUB and DOCX Comparison 2026-12-21]]. 5.3.0: `--serve --json` for
+The current release is **6.1.1, Slides**: [[Slides]] from Marp's and Slidev's Markdown as PDF, PPTX or
+PNG images, HTML pages and books as folders of them, ODT documents, and any PDF's pages as PNG images
+(see [[CLI Reference]]); against Marp CLI, Slidev and Pandoc see
+[[Slides HTML and ODT Comparison 2026-12-22]]. 6.0.0, More Formats: EPUB 3 and DOCX output from the same
+parse, twelve more Mermaid diagram types, the Rayo palette (`--rayo-*` theme keys) and `--help` by
+topic; against other tools in all three formats see
+[[Markdown-to-PDF EPUB and DOCX Comparison 2026-12-21]]. 5.3.0: `--serve --json` for
 editor plugins and agent tools, the Agent Skill and smaller packages. 5.1 and 5.2: Mermaid
 diagrams, Obsidian notes and their embeds, footnotes at the foot of the page, long pages and print
 output (see [[Diagrams]] and [[Obsidian Notes]]). 5.0.0: security and latency fixes, and
@@ -62,6 +66,7 @@ beside the code says how to measure and what is left to gain.
 - [[CLI Reference]] — export, book, batch, stdin, serve, and benchmark modes
 - [[Batch Conversion]] — folders, reports, and incremental runs
 - [[Books]] — one PDF of a `SUMMARY.md`, a folder, or files
+- [[Slides]] — decks in Marp's and Slidev's Markdown
 - [[Themes]] — company fonts, colours, headers, footers, and cover pages
 - [[Archival and Accessible PDFs]] — PDF/A-3b and tagged PDF/UA-1
 - [[Native Markdown Support]] — the supported subset and its boundaries

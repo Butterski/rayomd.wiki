@@ -38,6 +38,10 @@ the release files for that version.
   11 KB on Windows, the same PDFs. `--serve --json` then fails with exit code 2, and `--doctor`
   prints `serve_json=disabled`. The release artifacts keep it. The MCP server itself is a separate
   package (`rayomd-mcp`) and never part of the binary.
+- `-DRAYOMD_FORMATS=…` *(since 6.0; since 6.1 any list of `pdf;epub;docx;pptx;odt;html;png`, the
+  default)* compiles only the formats named: a binary of one format refuses the others (exit code 2)
+  and `--doctor` lists what it has. Releases have every format. A program that embeds the engine
+  (`rayomd::engine`) keeps its size by naming the formats it uses.
 - Built with GCC 13 or newer, the static edition skips libgcc's registration of `.eh_frame` at
   startup (it sorts every FDE then, about 0.4 M instructions a process): it links with
   `--eh-frame-hdr` and wraps the two calls into no-ops, so exceptions unwind through
