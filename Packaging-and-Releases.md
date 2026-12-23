@@ -2,12 +2,16 @@
 
 RayoMD's default packages keep the native path dependency-light.
 
-| Artifact | Size (4.7.0) | Contents |
+| Artifact | Size (6.2.0) | Contents |
 |---|---:|---|
-| `rayomd-<version>-windows-x64.zip` | 1,598 KB | Windows Dear ImGui app and CLI modes in `rayomd.exe` |
-| `rayomd-<version>-linux-x64.tar.gz` | 787 KB | Portable Linux CLI without a libcurl runtime dependency |
-| `rayomd-<version>-linux-x64-curl.tar.gz` | 789 KB | Linux CLI with HTTP/HTTPS image fetching through libcurl |
-| `rayomd-<version>-linux-x64-static.tar.gz` *(since 4.0)* | 1,187 KB | Fully static Linux CLI: no runtime dependency, starts about 0.3 ms sooner |
+| `rayomd-<version>-windows-x64.zip` | 1,460 KB | Windows CLI, `rayomd.exe` (up to 4.7.0 with a desktop app, now [RayoMD GUI](https://github.com/Butterski/rayomd-gui)) |
+| `rayomd-<version>-linux-x64.tar.gz` | 1,345 KB | Portable Linux CLI without a libcurl runtime dependency |
+| `rayomd-<version>-linux-x64-curl.tar.gz` | 1,347 KB | Linux CLI with HTTP/HTTPS image fetching through libcurl |
+| `rayomd-<version>-linux-x64-static.tar.gz` *(since 4.0)* | 1,731 KB | Fully static Linux CLI: no runtime dependency, starts about 0.3 ms sooner |
+
+6.1.1 was 1,151 KB on Linux and 1,269 KB on Windows, 6.0.0 944 KB and 1,062 KB. Most of what 6.2 adds is
+the faster drawing and encoding of PNG pages, the layout of slides, the parts of EPUB, DOCX, PPTX and ODT
+files that are kept ready in the binary, and the columns of tables.
 
 The release workflow publishes packages when `VERSION` changes on `master`, for
 a matching `v<VERSION>` tag, or through manual dispatch. Manual reruns replace

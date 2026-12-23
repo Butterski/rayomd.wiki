@@ -6,20 +6,20 @@ are new in 3.2.0.
 
 | Feature | Native support |
 |---|---|
-| Headings and paragraphs | ATX and Setext headings. Headings become PDF bookmarks and the targets of `#anchor` links (GitHub's anchor rules); a heading never ends a page |
-| Bullet and numbered lists | Yes, nested; GitHub task lists (`- [ ]`, `- [x]`) show a checkbox. *(since 4.5)* Bullets are drawn as markers by depth (a filled disc, a circle one level in, filled squares deeper) with a hanging indent; numbered and task items and bullets inside block quotes keep text markers |
-| Block quotes | Yes, nested; GitHub alerts (`> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`) get a coloured bar and title |
-| Code | Fenced and indented blocks, matching-run code spans. *(since 3.2)* Fenced code in one of 29 languages is coloured as on GitHub: shell and console, PowerShell, batch, JavaScript, TypeScript, Python, C, C++, C#, Java, Kotlin, Go, Rust, Swift, PHP, Ruby, SQL, HTML, XML, CSS, SCSS, JSON, YAML, TOML, INI, Dockerfile, diff; `--no-highlight` keeps one colour |
+| Headings and paragraphs | ATX and Setext headings. Headings become PDF bookmarks and the targets of `#anchor` links (GitHub's anchor rules); a heading never ends a page, *since 6.2* not before an image, a diagram or a table either |
+| Bullet and numbered lists | Yes, nested; GitHub task lists (`- [ ]`, `- [x]`) show a checkbox. *(since 4.5)* Bullets are drawn as markers by depth (a filled disc, a circle one level in, filled squares deeper) with a hanging indent; *(since 6.2)* everything in an item stands on one edge, its number or checkbox before it |
+| Block quotes | Yes, nested; GitHub alerts (`> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`) get a coloured bar and title. *(since 6.2)* In a PDF one panel a page, with its lists, code and tables in it |
+| Code | Fenced and indented blocks, matching-run code spans. *(since 3.2)* Fenced code in one of 29 languages is coloured as on GitHub: shell and console, PowerShell, batch, JavaScript, TypeScript, Python, C, C++, C#, Java, Kotlin, Go, Rust, Swift, PHP, Ruby, SQL, HTML, XML, CSS, SCSS, JSON, YAML, TOML, INI, Dockerfile, diff; `--no-highlight` keeps one colour. *(since 6.2)* A tab goes to the next stop of four characters, and a line too long for a PDF's page breaks at a blank, a `/` or a `-` and goes on at its own indent |
 | Mermaid diagrams *(since 5.1)* | A ` ```mermaid ` block is drawn as vector graphics, laid out natively in the document's font: flowcharts (`flowchart`/`graph`, all shapes and link types, subgraphs, `classDef`/`class`/`style`), sequence diagrams (participants, actors, messages, activations, notes, frames, `autonumber`), pie charts and, *since 6.0*, state, class and ER diagrams, XY and gantt charts, timelines, quadrant charts, user journeys, kanban boards, packet diagrams, mind maps and git graphs, each a subset. Other types (`sankey-beta`, C4, `block-beta`, …), newer syntax and anything past the limits show their source as a code block, as all do with `--no-diagrams`. See [[Diagrams]] |
-| Pipe tables | Alignment and inline Markdown in cells; the header row repeats on every page a table reaches |
+| Pipe tables | Alignment and inline Markdown in cells; the header row repeats on every page a table reaches. *(since 6.2)* Columns are as wide as their content wants; where the words of a table do not fit side by side, a DOCX, an ODT, an EPUB and a printed HTML page set it smaller before they break one, and an HTML page scrolls it; separators of one dash (`\|-\|-\|`) and tables of one column are read as on GitHub |
 | Footnotes *(since 3.2)* | As on GitHub: `[^label]` and `[^label]:` definitions (also in quotes and list items), numbered by first reference, set after the text with links both ways; *(since 5.2)* with `--footnotes=page` at the foot of the page of their first reference |
-| Table of contents *(since 3.2)* | At a `[TOC]` or `[[_TOC_]]` paragraph, or first with `--toc`; dot leaders, page numbers and links; `--toc-depth=N`. *(since 5.1)* `--number-headings[=N]` numbers the headings 1, 1.1, 1.1.1 in the text, the table and the bookmarks (a title heading and `#links` unchanged) |
+| Table of contents *(since 3.2)* | At a `[TOC]` or `[[_TOC_]]` paragraph, or first with `--toc`; dot leaders, page numbers and links; `--toc-depth=N`. *(since 5.1)* `--number-headings[=N]` numbers the headings 1, 1.1, 1.1.1 in the text, the table and the bookmarks (a title heading and `#links` unchanged). *(since 6.2)* A formula in a heading is typeset in the table, and plain text in the bookmarks |
 | Obsidian notes *(since 5.1)* | With `--dialect=obsidian`: callouts of all of Obsidian's types with their own titles, folded (printed unfolded) and nested; `==highlights==`; `%%comments%%` left out; `[[note#heading\|text]]` wiki links (to `note.md`, in a book to the note of that name wherever it is); `![[image.png\|300]]` images, sized when on a line of their own. *(since 5.2)* `![[Note]]` on a line of its own prints the note (`#heading` its section, `#^id` its block), found in the vault (`--vault`); block ids left out; `--hide-tags`; `--follow-links=N` and `--backlinks` for a note with the notes it links to. See [[Obsidian Notes]] |
 | Horizontal rules | Yes |
 | Explicit page breaks | `\pagebreak`, `\newpage`, and `<!-- pagebreak -->`. *(since 5.1)* Also the HTML page breaks other tools are given: an element whose `style` forces one (`page-break-before`/`page-break-after: always`, `break-before`/`break-after: page`) or of class `page-break`, `pagebreak` or `new-page`; `--page-break-before=h1` (or `h2` … `h6`) starts a page before each heading of those levels |
 | Inline emphasis | Bold, italic, strikethrough, code spans, and backslash escapes |
 | Links | Inline and reference-style (full, collapsed, and shortcut `[label]`), `<…>` autolinks, and bare `http://`, `https://` URLs and email addresses, as clickable PDF annotations |
-| Images | Local PNG and JPEG images; opt-in URL images; alt-text fallback. *(since 3.2)* SVG images drawn as vectors, see below |
+| Images | Local PNG and JPEG images; opt-in URL images; alt-text fallback. *(since 3.2)* SVG images drawn as vectors, see below. *(since 6.2)* An image inside a sentence, a list item or a cell stands there in EPUB, DOCX, ODT and HTML; a PDF, its PNG pages and slides print `image: ALT` |
 | Math | Natively typeset TeX subset: `$...$`, `$$...$$`, and fenced `math` blocks, in text, lists, quotes, headings, and table cells. *(since 4.5)* Set in embedded fonts made from TeX Gyre Termes and Termes Math, subset per document, so formulas look the same in every viewer. See [`native_math.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_math.md) |
 | HTML | Comments are hidden, `<br>` breaks the line, character references (`&copy;`, `&#169;`, `&#xA9;`) show their character. *(since 4.6)* Inline tags and HTML blocks as GitHub shows them, see below |
 | Unicode | Embedded subset of a system font when needed: TrueType or *(since 4.5)* OpenType with CFF outlines (`.ttf`, `.otf`, `.ttc`; Noto Sans CJK is found where Arch, Debian/Ubuntu and Fedora install it), or one named by `RAYOMD_FONT` / `RAYOMD_FALLBACK_FONT`; Latin text stays on the PDF standard fonts. Without any usable font the text is drawn in the standard fonts and the CLI warns about the characters they lack |
@@ -58,7 +58,7 @@ shows its alt text instead, as do malformed files and files past the converter's
 
 - **Inline tags**: `<b>`/`<strong>`, `<i>`/`<em>`, `<s>`/`<del>`, `<code>`/`<kbd>`/`<samp>`/`<tt>`,
   `<u>`/`<ins>` (underlined), `<mark>` (highlighted), `<sup>` and `<sub>` (raised and lowered,
-  smaller), `<a href>`, `<q>` (quotation marks), `<br>`, and `<img>` as its alt text. Other
+  smaller), `<a href>`, `<q>` (quotation marks), `<br>`, and `<img>` as an image among text above. Other
   tags are removed and their text kept.
 - **HTML blocks**, as CommonMark ends them: `align="center"`/`"right"` (also on `<p>`, `<div>`,
   headings and table cells) and `<center>` place text, headings and images; an element left
@@ -83,8 +83,9 @@ colours and fonts come from the theme.
 
 Native mode does not provide full CommonMark/Pandoc compatibility, complete LaTeX
 math (packages, macros, automatic numbering), highlighting for every language, citations,
-Pandoc filters/templates, right-to-left scripts (Arabic and Hebrew are drawn left to right,
-unshaped), complete SVG, or HTML/CSS layout fidelity (inline styles and CSS are not read).
+Pandoc filters/templates, right-to-left scripts in a PDF, slides, DOCX or ODT (a PDF draws Arabic and
+Hebrew left to right, unshaped; *since 6.2* an EPUB and an HTML page run from the right where the
+document's `lang:` or its first letter does, code never), complete SVG, or HTML/CSS layout fidelity (inline styles and CSS are not read).
 
 Missing or unsupported images degrade to useful fallback text instead of
 failing the conversion. Unknown or malformed math degrades to readable output.

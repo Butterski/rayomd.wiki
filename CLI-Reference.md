@@ -124,8 +124,8 @@ Output format *(since 6.0)*:
   theme font file that is no TrueType or OpenType font leaves Arial (the PDF refuses it, exit code
   17). Format details: [`native_docx.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_docx.md).
 - PPTX *(since 6.1)*: always slides, a deck in Marp's or Slidev's Markdown or any document divided at
-  its headings; see [[Slides]]. The deck decides the size; page options do not apply, a theme's font
-  and colours do. Not with `--book` or `--follow-links` (exit code 2). Format details:
+  its headings; see [[Slides]]. The deck decides the size; page options do not apply, a theme's font,
+  colours and, *since 6.2*, header, footer and logo do. Not with `--book` or `--follow-links` (exit code 2). Format details:
   [`native_pptx.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_pptx.md).
 - ODT *(since 6.1)*: LibreOffice lays the text out in named styles; the options of a DOCX apply in the
   same way. The table of contents links to the headings and shows their pages, formulas are

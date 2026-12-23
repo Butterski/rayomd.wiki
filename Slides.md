@@ -25,10 +25,11 @@ Two sample decks show everything below:
 | `--no-slides` | pages | slides |
 
 EPUB, DOCX, ODT and HTML read a deck as an ordinary document. `--slides` takes one file, not a book,
-and slides have no PDF/UA tags (both exit code 2).
+and slides have no PDF/UA tags (both exit code 2). *(since 6.2)* A Slidev deck exported as pages gets a
+note on standard error that `--slides` makes slides of it.
 
-Without `--slides=marp` or `--slides=slidev` the file shows its syntax: `marp:` in the front matter is
-Marp's; Slidev's own keys there (`layout`, `transition`, `colorSchema`, `canvasWidth`, …), a line such
+Without `--slides=marp` or `--slides=slidev` the file shows its syntax: `marp:` in the front matter, or
+another key or theme only Marp has (`paginate`, `headingDivider`, `gaia`, …), is Marp's; Slidev's own keys there (`layout`, `transition`, `colorSchema`, `canvasWidth`, …), a line such
 as `::right::` or a front matter inside the file is Slidev's; else it is read as Marp's. A document
 without a `---` rule is divided at its level 1 and 2 headings, so any report gives a first set of slides.
 
@@ -124,14 +125,18 @@ A line `---` parts the slides, the lines after it up to the next `---` are the s
 
 All of [[Native Markdown Support]]: highlighted code, tables, formulas, [[Diagrams]], alerts, footnotes
 (at the foot of the slide that refers to them first), HTML, links to a heading (`#agenda`) or a slide
-(`#3`). A slide with more on it than fits is drawn smaller until it does, pictures and diagrams first;
-code with long lines is drawn smaller before its lines break.
+(`#3`). A slide with more on it than fits is drawn smaller until it does, pictures and diagrams first,
+and *(since 6.2)* a long list stands in two or three columns before its text gets small; code with long
+lines is drawn smaller before its lines break. *(since 6.2)* Type, spaces, tables, quotes and lists are
+the themes' own, measured against Marp's and Slidev's output, seriph in Times; a deck in any alphabet has
+real bold, italic and monospaced letters where the system has such fonts.
 
 A slide is 960 × 540 points (16:9), 720 × 540 (4:3) or of the ratio `aspectRatio` gives; PNGs have
 1920 × 1080 pixels at the default `--dpi=144`.
 
-`--theme=FILE` (see [[Themes]]) gives slides the company's font and its colours in the light look; a
-PDF or PNG its header, footer, logo and cover too. `--black-text` prints every slide black on white.
+`--theme=FILE` (see [[Themes]]) gives slides the company's font, its colours in the light look and,
+where the deck sets none, its header, footer and logo (*since 6.2* in a PPTX too); a PDF or PNG its cover,
+*since 6.2* only before a deck without a title slide of its own. `--black-text` prints every slide black on white.
 The deck decides its pages: style and margin words, `--page-size`, `--toc`, `--number-headings`,
 `--page-break-before` and `--footnotes=page` have no effect.
 
@@ -143,9 +148,9 @@ with a PNG for Office before 2019), links between slides, page numbers as fields
 their slides, and a master for each look of the deck, so that a slide added in PowerPoint matches.
 
 Formulas are equations PowerPoint 2010 and later edits. Programs that do not read them there
-(LibreOffice, Google Slides) show a picture of a display formula and the TeX of one in a line.
-Text is in Arial, whose letters are as wide as the Helvetica the layout measured, or in the theme's
-font; for other scripts PowerPoint picks its own font and may break lines elsewhere, which the text
+(LibreOffice, Google Slides) show a picture of a display formula and, of one in a line, its letters
+with raised and lowered scripts (6.1: its TeX). Text is in Arial, whose letters are as wide as the
+Helvetica the layout measured, in seriph in Times New Roman, or in the theme's font; for other scripts PowerPoint picks its own font and may break lines elsewhere, which the text
 boxes' shrinking takes up.
 
 ## Not supported

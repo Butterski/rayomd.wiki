@@ -5,10 +5,15 @@ HTML and PNG (since 6.1), focused on fast startup, small packaged binaries, and 
 deployment. It writes the bytes of every format directly from C++17 without requiring a browser,
 Pandoc, LaTeX or an office suite.
 
-The current release is **6.1.1, Slides**: [[Slides]] from Marp's and Slidev's Markdown as PDF, PPTX or
-PNG images, HTML pages and books as folders of them, ODT documents, and any PDF's pages as PNG images
-(see [[CLI Reference]]); against Marp CLI, Slidev and Pandoc see
-[[Slides HTML and ODT Comparison 2026-12-22]]. 6.0.0, More Formats: EPUB 3 and DOCX output from the same
+The current release is **6.2.0, Faster Formats**: an EPUB, DOCX, ODT or PPTX takes a fifth to two thirds
+less time than in 6.1 and PNG pages a third to three quarters less, in files up to three times smaller
+([by format](https://github.com/Butterski/rayomd#by-format)); tables have columns as wide as their
+content wants, images stand inside sentences and cells in EPUB, DOCX, ODT and HTML, Arabic and Hebrew
+run from the right in EPUB and HTML, a quote in a PDF is one panel with real bullets, and slides are
+closer to Marp's and Slidev's own (see [[Native Markdown Support]] and [[Slides]]). 6.1, Slides:
+[[Slides]] from Marp's and Slidev's Markdown as PDF, PPTX or PNG images, HTML pages and books as folders
+of them, ODT documents, and any PDF's pages as PNG images (see [[CLI Reference]]); against Marp CLI,
+Slidev and Pandoc see [[Slides HTML and ODT Comparison 2026-12-22]]. 6.0.0, More Formats: EPUB 3 and DOCX output from the same
 parse, twelve more Mermaid diagram types, the Rayo palette (`--rayo-*` theme keys) and `--help` by
 topic; against other tools in all three formats see
 [[Markdown-to-PDF EPUB and DOCX Comparison 2026-12-21]]. 5.3.0: `--serve --json` for

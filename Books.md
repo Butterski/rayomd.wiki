@@ -60,6 +60,7 @@ rayomd --book docs/SUMMARY.md manual.odt --toc
 *(since 6.1)* `rayomd --book docs/ manual.html` writes one page: the table of contents, then each file.
 `rayomd --book docs/ site --format=html` writes a folder: `index.html` with the table of contents, a page
 for each file named after its path (`guide/setup.md` becomes `guide-setup.html`), `style.css` and the
-images. The index lists every file, one without a heading by its title or name. Each page links to the
+images. *(since 6.2)* A book without a title is named after its folder, or after its first file where that
+is a README. The index lists every file, one without a heading by its title or name. Each page links to the
 one before, the index and the next; links between the files go to their pages, others stay as written.
 Files already in the folder stay.

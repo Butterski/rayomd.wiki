@@ -5,6 +5,11 @@ fonts, compiler, tool versions, and document shape all affect results.
 
 ## Current release
 
+- 6.2.0 by itself, in all seven formats beside 6.1.0: the README's
+  [by format](https://github.com/Butterski/rayomd#by-format), and with 160 KB of tables, README.md, batches,
+  memory and file sizes, what each step gained and what lost:
+  [`performance.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/performance.md).
+  The comparisons below ran 6.0.0 and 6.1.0; a PDF takes as long as theirs, every other format less.
 - [[Markdown-to-PDF EPUB and DOCX Comparison 2026-12-21]] - RayoMD 6.0.0 against the PDF tools
   (glu, Qt 6, Pandoc with Typst, WeasyPrint and XeLaTeX, md-to-pdf), the EPUB tools (Pandoc 3.15,
   Calibre, mdBook + mdbook-epub) and the DOCX tools (Pandoc 3.15, Calibre) in one session, on one
