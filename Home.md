@@ -5,7 +5,7 @@ HTML and PNG (since 6.1), focused on fast startup, small packaged binaries, and 
 deployment. It writes the bytes of every format directly from C++17 without requiring a browser,
 Pandoc, LaTeX or an office suite.
 
-The current release is **6.2.0, Faster Formats**: an EPUB, DOCX, ODT or PPTX takes a fifth to two thirds
+The current release is **6.2.1, Faster Formats**: an EPUB, DOCX, ODT or PPTX takes a fifth to two thirds
 less time than in 6.1 and PNG pages a third to three quarters less, in files up to three times smaller
 ([by format](https://github.com/Butterski/rayomd#by-format)); tables have columns as wide as their
 content wants, images stand inside sentences and cells in EPUB, DOCX, ODT and HTML, Arabic and Hebrew
