@@ -131,6 +131,9 @@ lines is drawn smaller before its lines break. *(since 6.2)* Type, spaces, table
 the themes' own, measured against Marp's and Slidev's output, seriph in Times; a deck in any alphabet has
 real bold, italic and monospaced letters where the system has such fonts.
 
+*(after 6.2.1)* Persian, Arabic, Hebrew and Urdu stand at the right in a PDF and in PNG images, bullets, numbers, quotes and
+tables with them; see [[Native Markdown Support]]. A PPTX leaves that to PowerPoint.
+
 A slide is 960 × 540 points (16:9), 720 × 540 (4:3) or of the ratio `aspectRatio` gives; PNGs have
 1920 × 1080 pixels at the default `--dpi=144`.
 

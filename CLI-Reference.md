@@ -98,7 +98,8 @@ say so when they read a terminal.
 
 Environment: `RAYOMD_FONT` names the font for text the standard PDF fonts cannot show, for
 `--pdfa` and `--pdfua`, and for PNG images on a system without a face like Helvetica;
-`RAYOMD_FALLBACK_FONT` a font for the characters that one lacks.
+`RAYOMD_FALLBACK_FONT` a font for the characters that one lacks. *(after 6.2.1)* A font without Latin letters, as most
+Arabic ones are, shows as `RAYOMD_FONT` the letters it has, and the system's font the rest.
 
 ## Flags
 
@@ -316,7 +317,7 @@ rayomd --serve --json [style] [margin] [export flags]
 | `14` | Embedded source exceeds 10 MiB |
 | `15` | Embedded source is not valid UTF-8 |
 | `16` | Reversible PDF would exceed the 256 MiB recovery limit |
-| `17` | The theme's fonts cannot be read or are no TrueType or OpenType fonts; the message lists every font path of the theme *(since 3.2)* |
+| `17` | The theme's fonts cannot be read, are no TrueType or OpenType fonts or have no Latin letters; the message lists every font path of the theme *(since 3.2)* |
 | `18` | `--pdfa` or `--pdfua` without a TrueType or OpenType font to embed (set `RAYOMD_FONT`) *(since 3.2)* |
 | `20` | *Since 6.0*: an EPUB or a DOCX (*since 6.1*: a PPTX, an ODT or HTML output; a PNG page's pixels) would pass 1 GiB or the memory there is. Until 4.3.1: Pandoc export failed or was unsupported, and the Windows build's `--serve` ended with it after `quit` when a document had failed (*since 6.0* it ends with the last failed document's code, as on Linux; until then with 10 and the last build error) |
 | `30` | PDF has no reversible RayoMD profile |

@@ -23,7 +23,8 @@ are new in 3.2.0.
 | Math | Natively typeset TeX subset: `$...$`, `$$...$$`, and fenced `math` blocks, in text, lists, quotes, headings, and table cells. *(since 4.5)* Set in embedded fonts made from TeX Gyre Termes and Termes Math, subset per document, so formulas look the same in every viewer. See [`native_math.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_math.md) |
 | HTML | Comments are hidden, `<br>` breaks the line, character references (`&copy;`, `&#169;`, `&#xA9;`) show their character. *(since 4.6)* Inline tags and HTML blocks as GitHub shows them, see below |
 | Unicode | Embedded subset of a system font when needed: TrueType or *(since 4.5)* OpenType with CFF outlines (`.ttf`, `.otf`, `.ttc`; Noto Sans CJK is found where Arch, Debian/Ubuntu and Fedora install it), or one named by `RAYOMD_FONT` / `RAYOMD_FALLBACK_FONT`; Latin text stays on the PDF standard fonts. Without any usable font the text is drawn in the standard fonts and the CLI warns about the characters they lack |
-| Document metadata | The YAML front matter's `title:` (else the first heading), *(since 3.2)* `author:`, `subject:` (else `description:`), `keywords:` and `lang:` become the PDF's metadata; the front matter itself is not shown. *(since 6.0)* The Producer names the version: `RayoMD Native Standard PDF 5.x.y` |
+| Persian, Arabic, Hebrew, Urdu | *(after 6.2.1)* Set from the right in a PDF, PNG images and slides, as *since 6.2* in EPUB and HTML: letters joined and vowel signs placed by the font's own tables, English words, numbers, links and code in their own order within a line, blocks with their bullets, numbers, bars and columns on the right. See [below](#text-from-the-right) |
+| Document metadata | The YAML front matter's `title:` (else the first heading), *(since 3.2)* `author:`, `subject:` (else `description:`), `keywords:` and `lang:` become the PDF's metadata; the front matter itself is not shown. *(after 6.2.1)* `dir: rtl` or `ltr` is the way the text runs where its language does not say it. *(since 6.0)* The Producer names the version: `RayoMD Native Standard PDF 5.x.y` |
 | Page numbers | Opt-in: "N" at the foot of every page (`--page-numbers`, `PdfOptions::pageNumbers`; "N / M" up to 5.3, now with a theme's `footer-center = {page} / {pages}`) |
 | Page sizes *(since 3.2)* | A4 by default; A3, A5, Letter, Legal, landscape, or any size (`--page-size`); *(since 5.2)* one long page per document for screens (`--page-size=210mmxauto`) |
 | Books *(since 3.2)* | One PDF of several files; see [[Books]] |
@@ -51,6 +52,29 @@ markers, filters and masks are not drawn; italic text stands upright. An SVG tha
 script, HTML (`foreignObject`), or a style rule RayoMD cannot match (the SVG files Mermaid writes)
 shows its alt text instead, as do malformed files and files past the converter's safety limits.
 *(since 5.1)* A Mermaid diagram written as a ` ```mermaid ` block is drawn natively, see above.
+
+## Text from the right
+
+*(after 6.2.1 in PDF, PNG and slides; since 6.2 in EPUB and HTML)* Nothing has to be switched on. A document runs from the right by
+`dir: rtl` or a `lang` such as `fa`, `ar`, `he` or `ur` in its front matter, else by its first letter; a heading, paragraph, list, quote
+or table by its own first letter. In a document from the right one that begins with a Latin word still runs from the right unless more
+of its words are Latin, so that a Persian paragraph may begin with an English name. `dir="rtl"` or `dir="ltr"` on an HTML element says it for that block.
+
+- **A line** is put in order by the Unicode Bidirectional Algorithm, as in a browser. Inline code and links in Latin letters keep their
+  order, and `C++`, `C#` and `.NET` their signs. `&lrm;`, `&rlm;` and `&zwnj;`, or the characters themselves, work as there.
+- **Letters** are joined and marks placed as the font asks (OpenType's GSUB, GPOS and GDEF), Nastaliq too. Lines stand further apart
+  where the letters need it.
+- **Fonts**: the text's font shows the letters it has, an installed one the others: DejaVu Sans, Noto Naskh Arabic, Noto Sans
+  Hebrew, Vazirmatn, Amiri, on Windows Segoe UI or Arial, or any found in the font folders. `RAYOMD_FONT` names one, also a font without Latin
+  letters, which are then in the system's; so does a [[theme|Themes]], for all text. Without any the letters are `?` and the CLI
+  counts them.
+- **In the PDF** each letter is the letter that was written, so words can be searched and copied. Some readers put a blank or a Latin
+  word of such a line in another place when they copy it, whatever the PDF holds.
+- Lines are not justified. In a DOCX, an ODT and a PPTX the letters are Word's, LibreOffice's or PowerPoint's to join and order, and
+  no paragraph is marked as running from the right.
+
+Rules, limits and how it works: [`native_rtl.md`](https://github.com/Butterski/rayomd/blob/master/docs/development/native_rtl.md); what was
+measured: [[Right-to-Left Text Research 2026-12-23]].
 
 ## HTML in Markdown
 
@@ -83,9 +107,8 @@ colours and fonts come from the theme.
 
 Native mode does not provide full CommonMark/Pandoc compatibility, complete LaTeX
 math (packages, macros, automatic numbering), highlighting for every language, citations,
-Pandoc filters/templates, right-to-left scripts in a PDF, slides, DOCX or ODT (a PDF draws Arabic and
-Hebrew left to right, unshaped; *since 6.2* an EPUB and an HTML page run from the right where the
-document's `lang:` or its first letter does, code never), complete SVG, or HTML/CSS layout fidelity (inline styles and CSS are not read).
+Pandoc filters/templates, paragraphs from the right in a DOCX, an ODT or a PPTX (up to 6.2.1 also in a PDF, its PNG pages and
+slides, where Arabic and Hebrew are drawn left to right, unjoined), justified lines, complete SVG, or HTML/CSS layout fidelity (inline styles and CSS are not read).
 
 Missing or unsupported images degrade to useful fallback text instead of
 failing the conversion. Unknown or malformed math degrades to readable output.

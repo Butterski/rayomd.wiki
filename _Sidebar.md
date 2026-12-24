@@ -11,6 +11,7 @@
 - [[Native Markdown Support]]
   - [[Obsidian Notes]]
   - [[Diagrams]]
+  - [[Right-to-Left Text Research 2026-12-23]]
   - [[Markdown-to-PDF Market Needs 2026-10-17]]
   - [[Markdown-to-PDF Requests Obsidian and Tools 2026-10-17]]
   - [[CLI Quality Review 2026-11-17]]
